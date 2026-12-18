@@ -432,14 +432,14 @@ namespace Reacon.Sdk.Api
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="capability"></param>
         /// <param name="executeIntegrationCapabilityRequest"></param>
-        /// <param name="xLumenreachIntegration">Optional origin signing profile. If any origin header is present, all five are required. (optional)</param>
-        /// <param name="xLumenreachInstallId">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
-        /// <param name="xLumenreachTimestamp">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
-        /// <param name="xLumenreachEventId">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
-        /// <param name="xLumenreachSignature">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
+        /// <param name="xReaconIntegration">Optional origin signing profile. If any origin header is present, all five are required. (optional)</param>
+        /// <param name="xReaconInstallId">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
+        /// <param name="xReaconTimestamp">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
+        /// <param name="xReaconEventId">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
+        /// <param name="xReaconSignature">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IExecuteIntegrationCapabilityApiResponse"/>&gt;</returns>
-        Task<IExecuteIntegrationCapabilityApiResponse> ExecuteIntegrationCapabilityAsync(string capability, ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, Option<string> xLumenreachIntegration = default, Option<string> xLumenreachInstallId = default, Option<string> xLumenreachTimestamp = default, Option<string> xLumenreachEventId = default, Option<string> xLumenreachSignature = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IExecuteIntegrationCapabilityApiResponse> ExecuteIntegrationCapabilityAsync(string capability, ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, Option<string> xReaconIntegration = default, Option<string> xReaconInstallId = default, Option<string> xReaconTimestamp = default, Option<string> xReaconEventId = default, Option<string> xReaconSignature = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Execute an integration capability
@@ -449,14 +449,14 @@ namespace Reacon.Sdk.Api
         /// </remarks>
         /// <param name="capability"></param>
         /// <param name="executeIntegrationCapabilityRequest"></param>
-        /// <param name="xLumenreachIntegration">Optional origin signing profile. If any origin header is present, all five are required. (optional)</param>
-        /// <param name="xLumenreachInstallId">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
-        /// <param name="xLumenreachTimestamp">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
-        /// <param name="xLumenreachEventId">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
-        /// <param name="xLumenreachSignature">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
+        /// <param name="xReaconIntegration">Optional origin signing profile. If any origin header is present, all five are required. (optional)</param>
+        /// <param name="xReaconInstallId">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
+        /// <param name="xReaconTimestamp">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
+        /// <param name="xReaconEventId">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
+        /// <param name="xReaconSignature">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IExecuteIntegrationCapabilityApiResponse"/>?&gt;</returns>
-        Task<IExecuteIntegrationCapabilityApiResponse?> ExecuteIntegrationCapabilityOrDefaultAsync(string capability, ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, Option<string> xLumenreachIntegration = default, Option<string> xLumenreachInstallId = default, Option<string> xLumenreachTimestamp = default, Option<string> xLumenreachEventId = default, Option<string> xLumenreachSignature = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IExecuteIntegrationCapabilityApiResponse?> ExecuteIntegrationCapabilityOrDefaultAsync(string capability, ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, Option<string> xReaconIntegration = default, Option<string> xReaconInstallId = default, Option<string> xReaconTimestamp = default, Option<string> xReaconEventId = default, Option<string> xReaconSignature = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get Airtable mapping options
@@ -14704,20 +14704,20 @@ namespace Reacon.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatExecuteIntegrationCapability(ref string capability, ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, ref Option<string> xLumenreachIntegration, ref Option<string> xLumenreachInstallId, ref Option<string> xLumenreachTimestamp, ref Option<string> xLumenreachEventId, ref Option<string> xLumenreachSignature);
+        partial void FormatExecuteIntegrationCapability(ref string capability, ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, ref Option<string> xReaconIntegration, ref Option<string> xReaconInstallId, ref Option<string> xReaconTimestamp, ref Option<string> xReaconEventId, ref Option<string> xReaconSignature);
 
         /// <summary>
         /// Validates the request parameters
         /// </summary>
         /// <param name="capability"></param>
         /// <param name="executeIntegrationCapabilityRequest"></param>
-        /// <param name="xLumenreachIntegration"></param>
-        /// <param name="xLumenreachInstallId"></param>
-        /// <param name="xLumenreachTimestamp"></param>
-        /// <param name="xLumenreachEventId"></param>
-        /// <param name="xLumenreachSignature"></param>
+        /// <param name="xReaconIntegration"></param>
+        /// <param name="xReaconInstallId"></param>
+        /// <param name="xReaconTimestamp"></param>
+        /// <param name="xReaconEventId"></param>
+        /// <param name="xReaconSignature"></param>
         /// <returns></returns>
-        private void ValidateExecuteIntegrationCapability(string capability, ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, Option<string> xLumenreachIntegration, Option<string> xLumenreachInstallId, Option<string> xLumenreachTimestamp, Option<string> xLumenreachEventId, Option<string> xLumenreachSignature)
+        private void ValidateExecuteIntegrationCapability(string capability, ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, Option<string> xReaconIntegration, Option<string> xReaconInstallId, Option<string> xReaconTimestamp, Option<string> xReaconEventId, Option<string> xReaconSignature)
         {
             if (capability == null)
                 throw new ArgumentNullException(nameof(capability));
@@ -14725,20 +14725,20 @@ namespace Reacon.Sdk.Api
             if (executeIntegrationCapabilityRequest == null)
                 throw new ArgumentNullException(nameof(executeIntegrationCapabilityRequest));
 
-            if (xLumenreachIntegration.IsSet && xLumenreachIntegration.Value == null)
-                throw new ArgumentNullException(nameof(xLumenreachIntegration));
+            if (xReaconIntegration.IsSet && xReaconIntegration.Value == null)
+                throw new ArgumentNullException(nameof(xReaconIntegration));
 
-            if (xLumenreachInstallId.IsSet && xLumenreachInstallId.Value == null)
-                throw new ArgumentNullException(nameof(xLumenreachInstallId));
+            if (xReaconInstallId.IsSet && xReaconInstallId.Value == null)
+                throw new ArgumentNullException(nameof(xReaconInstallId));
 
-            if (xLumenreachTimestamp.IsSet && xLumenreachTimestamp.Value == null)
-                throw new ArgumentNullException(nameof(xLumenreachTimestamp));
+            if (xReaconTimestamp.IsSet && xReaconTimestamp.Value == null)
+                throw new ArgumentNullException(nameof(xReaconTimestamp));
 
-            if (xLumenreachEventId.IsSet && xLumenreachEventId.Value == null)
-                throw new ArgumentNullException(nameof(xLumenreachEventId));
+            if (xReaconEventId.IsSet && xReaconEventId.Value == null)
+                throw new ArgumentNullException(nameof(xReaconEventId));
 
-            if (xLumenreachSignature.IsSet && xLumenreachSignature.Value == null)
-                throw new ArgumentNullException(nameof(xLumenreachSignature));
+            if (xReaconSignature.IsSet && xReaconSignature.Value == null)
+                throw new ArgumentNullException(nameof(xReaconSignature));
         }
 
         /// <summary>
@@ -14747,15 +14747,15 @@ namespace Reacon.Sdk.Api
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="capability"></param>
         /// <param name="executeIntegrationCapabilityRequest"></param>
-        /// <param name="xLumenreachIntegration"></param>
-        /// <param name="xLumenreachInstallId"></param>
-        /// <param name="xLumenreachTimestamp"></param>
-        /// <param name="xLumenreachEventId"></param>
-        /// <param name="xLumenreachSignature"></param>
-        private void AfterExecuteIntegrationCapabilityDefaultImplementation(IExecuteIntegrationCapabilityApiResponse apiResponseLocalVar, string capability, ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, Option<string> xLumenreachIntegration, Option<string> xLumenreachInstallId, Option<string> xLumenreachTimestamp, Option<string> xLumenreachEventId, Option<string> xLumenreachSignature)
+        /// <param name="xReaconIntegration"></param>
+        /// <param name="xReaconInstallId"></param>
+        /// <param name="xReaconTimestamp"></param>
+        /// <param name="xReaconEventId"></param>
+        /// <param name="xReaconSignature"></param>
+        private void AfterExecuteIntegrationCapabilityDefaultImplementation(IExecuteIntegrationCapabilityApiResponse apiResponseLocalVar, string capability, ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, Option<string> xReaconIntegration, Option<string> xReaconInstallId, Option<string> xReaconTimestamp, Option<string> xReaconEventId, Option<string> xReaconSignature)
         {
             bool suppressDefaultLog = false;
-            AfterExecuteIntegrationCapability(ref suppressDefaultLog, apiResponseLocalVar, capability, executeIntegrationCapabilityRequest, xLumenreachIntegration, xLumenreachInstallId, xLumenreachTimestamp, xLumenreachEventId, xLumenreachSignature);
+            AfterExecuteIntegrationCapability(ref suppressDefaultLog, apiResponseLocalVar, capability, executeIntegrationCapabilityRequest, xReaconIntegration, xReaconInstallId, xReaconTimestamp, xReaconEventId, xReaconSignature);
             if (!suppressDefaultLog)
                 Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -14767,12 +14767,12 @@ namespace Reacon.Sdk.Api
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="capability"></param>
         /// <param name="executeIntegrationCapabilityRequest"></param>
-        /// <param name="xLumenreachIntegration"></param>
-        /// <param name="xLumenreachInstallId"></param>
-        /// <param name="xLumenreachTimestamp"></param>
-        /// <param name="xLumenreachEventId"></param>
-        /// <param name="xLumenreachSignature"></param>
-        partial void AfterExecuteIntegrationCapability(ref bool suppressDefaultLog, IExecuteIntegrationCapabilityApiResponse apiResponseLocalVar, string capability, ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, Option<string> xLumenreachIntegration, Option<string> xLumenreachInstallId, Option<string> xLumenreachTimestamp, Option<string> xLumenreachEventId, Option<string> xLumenreachSignature);
+        /// <param name="xReaconIntegration"></param>
+        /// <param name="xReaconInstallId"></param>
+        /// <param name="xReaconTimestamp"></param>
+        /// <param name="xReaconEventId"></param>
+        /// <param name="xReaconSignature"></param>
+        partial void AfterExecuteIntegrationCapability(ref bool suppressDefaultLog, IExecuteIntegrationCapabilityApiResponse apiResponseLocalVar, string capability, ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, Option<string> xReaconIntegration, Option<string> xReaconInstallId, Option<string> xReaconTimestamp, Option<string> xReaconEventId, Option<string> xReaconSignature);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -14782,15 +14782,15 @@ namespace Reacon.Sdk.Api
         /// <param name="pathLocalVar"></param>
         /// <param name="capability"></param>
         /// <param name="executeIntegrationCapabilityRequest"></param>
-        /// <param name="xLumenreachIntegration"></param>
-        /// <param name="xLumenreachInstallId"></param>
-        /// <param name="xLumenreachTimestamp"></param>
-        /// <param name="xLumenreachEventId"></param>
-        /// <param name="xLumenreachSignature"></param>
-        private void OnErrorExecuteIntegrationCapabilityDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string capability, ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, Option<string> xLumenreachIntegration, Option<string> xLumenreachInstallId, Option<string> xLumenreachTimestamp, Option<string> xLumenreachEventId, Option<string> xLumenreachSignature)
+        /// <param name="xReaconIntegration"></param>
+        /// <param name="xReaconInstallId"></param>
+        /// <param name="xReaconTimestamp"></param>
+        /// <param name="xReaconEventId"></param>
+        /// <param name="xReaconSignature"></param>
+        private void OnErrorExecuteIntegrationCapabilityDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string capability, ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, Option<string> xReaconIntegration, Option<string> xReaconInstallId, Option<string> xReaconTimestamp, Option<string> xReaconEventId, Option<string> xReaconSignature)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorExecuteIntegrationCapability(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, capability, executeIntegrationCapabilityRequest, xLumenreachIntegration, xLumenreachInstallId, xLumenreachTimestamp, xLumenreachEventId, xLumenreachSignature);
+            OnErrorExecuteIntegrationCapability(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, capability, executeIntegrationCapabilityRequest, xReaconIntegration, xReaconInstallId, xReaconTimestamp, xReaconEventId, xReaconSignature);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -14804,30 +14804,30 @@ namespace Reacon.Sdk.Api
         /// <param name="pathLocalVar"></param>
         /// <param name="capability"></param>
         /// <param name="executeIntegrationCapabilityRequest"></param>
-        /// <param name="xLumenreachIntegration"></param>
-        /// <param name="xLumenreachInstallId"></param>
-        /// <param name="xLumenreachTimestamp"></param>
-        /// <param name="xLumenreachEventId"></param>
-        /// <param name="xLumenreachSignature"></param>
-        partial void OnErrorExecuteIntegrationCapability(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string capability, ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, Option<string> xLumenreachIntegration, Option<string> xLumenreachInstallId, Option<string> xLumenreachTimestamp, Option<string> xLumenreachEventId, Option<string> xLumenreachSignature);
+        /// <param name="xReaconIntegration"></param>
+        /// <param name="xReaconInstallId"></param>
+        /// <param name="xReaconTimestamp"></param>
+        /// <param name="xReaconEventId"></param>
+        /// <param name="xReaconSignature"></param>
+        partial void OnErrorExecuteIntegrationCapability(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string capability, ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, Option<string> xReaconIntegration, Option<string> xReaconInstallId, Option<string> xReaconTimestamp, Option<string> xReaconEventId, Option<string> xReaconSignature);
 
         /// <summary>
         /// Execute an integration capability Runs email.find, email.verify or domain.search against existing revealed/cached data without charging credits. mode defaults to live; preview returns output null. email.find input uses firstName, lastName and domain; email.verify uses email; domain.search uses domain and limit (1–100), with optional company. idempotencyKey is required by HTTP validation in both modes. replay describes invocation recording and must not be treated as permission to automatically replay execution. Segment-signed requests must supply all five origin headers and use segment:SHA256(capability + \&quot;:\&quot; + eventId) as idempotencyKey.
         /// </summary>
         /// <param name="capability"></param>
         /// <param name="executeIntegrationCapabilityRequest"></param>
-        /// <param name="xLumenreachIntegration">Optional origin signing profile. If any origin header is present, all five are required. (optional)</param>
-        /// <param name="xLumenreachInstallId">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
-        /// <param name="xLumenreachTimestamp">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
-        /// <param name="xLumenreachEventId">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
-        /// <param name="xLumenreachSignature">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
+        /// <param name="xReaconIntegration">Optional origin signing profile. If any origin header is present, all five are required. (optional)</param>
+        /// <param name="xReaconInstallId">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
+        /// <param name="xReaconTimestamp">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
+        /// <param name="xReaconEventId">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
+        /// <param name="xReaconSignature">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IExecuteIntegrationCapabilityApiResponse"/>&gt;</returns>
-        public async Task<IExecuteIntegrationCapabilityApiResponse?> ExecuteIntegrationCapabilityOrDefaultAsync(string capability, ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, Option<string> xLumenreachIntegration = default, Option<string> xLumenreachInstallId = default, Option<string> xLumenreachTimestamp = default, Option<string> xLumenreachEventId = default, Option<string> xLumenreachSignature = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IExecuteIntegrationCapabilityApiResponse?> ExecuteIntegrationCapabilityOrDefaultAsync(string capability, ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, Option<string> xReaconIntegration = default, Option<string> xReaconInstallId = default, Option<string> xReaconTimestamp = default, Option<string> xReaconEventId = default, Option<string> xReaconSignature = default, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await ExecuteIntegrationCapabilityAsync(capability, executeIntegrationCapabilityRequest, xLumenreachIntegration, xLumenreachInstallId, xLumenreachTimestamp, xLumenreachEventId, xLumenreachSignature, cancellationToken).ConfigureAwait(false);
+                return await ExecuteIntegrationCapabilityAsync(capability, executeIntegrationCapabilityRequest, xReaconIntegration, xReaconInstallId, xReaconTimestamp, xReaconEventId, xReaconSignature, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -14841,22 +14841,22 @@ namespace Reacon.Sdk.Api
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="capability"></param>
         /// <param name="executeIntegrationCapabilityRequest"></param>
-        /// <param name="xLumenreachIntegration">Optional origin signing profile. If any origin header is present, all five are required. (optional)</param>
-        /// <param name="xLumenreachInstallId">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
-        /// <param name="xLumenreachTimestamp">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
-        /// <param name="xLumenreachEventId">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
-        /// <param name="xLumenreachSignature">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
+        /// <param name="xReaconIntegration">Optional origin signing profile. If any origin header is present, all five are required. (optional)</param>
+        /// <param name="xReaconInstallId">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
+        /// <param name="xReaconTimestamp">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
+        /// <param name="xReaconEventId">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
+        /// <param name="xReaconSignature">Required together with the other Segment origin headers when origin signing is used. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IExecuteIntegrationCapabilityApiResponse"/>&gt;</returns>
-        public async Task<IExecuteIntegrationCapabilityApiResponse> ExecuteIntegrationCapabilityAsync(string capability, ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, Option<string> xLumenreachIntegration = default, Option<string> xLumenreachInstallId = default, Option<string> xLumenreachTimestamp = default, Option<string> xLumenreachEventId = default, Option<string> xLumenreachSignature = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IExecuteIntegrationCapabilityApiResponse> ExecuteIntegrationCapabilityAsync(string capability, ExecuteIntegrationCapabilityRequest executeIntegrationCapabilityRequest, Option<string> xReaconIntegration = default, Option<string> xReaconInstallId = default, Option<string> xReaconTimestamp = default, Option<string> xReaconEventId = default, Option<string> xReaconSignature = default, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
             try
             {
-                ValidateExecuteIntegrationCapability(capability, executeIntegrationCapabilityRequest, xLumenreachIntegration, xLumenreachInstallId, xLumenreachTimestamp, xLumenreachEventId, xLumenreachSignature);
+                ValidateExecuteIntegrationCapability(capability, executeIntegrationCapabilityRequest, xReaconIntegration, xReaconInstallId, xReaconTimestamp, xReaconEventId, xReaconSignature);
 
-                FormatExecuteIntegrationCapability(ref capability, executeIntegrationCapabilityRequest, ref xLumenreachIntegration, ref xLumenreachInstallId, ref xLumenreachTimestamp, ref xLumenreachEventId, ref xLumenreachSignature);
+                FormatExecuteIntegrationCapability(ref capability, executeIntegrationCapabilityRequest, ref xReaconIntegration, ref xReaconInstallId, ref xReaconTimestamp, ref xReaconEventId, ref xReaconSignature);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -14872,68 +14872,68 @@ namespace Reacon.Sdk.Api
                         ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
                         : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(executeIntegrationCapabilityRequest, _jsonSerializerOptions));
 
-                    if (xLumenreachIntegration.IsSet)
+                    if (xReaconIntegration.IsSet)
                     {
-                      // Set client side default value of Header Param "x-lumenreach-integration".                    
-                      if (ClientUtils.IsContentHeader("x-lumenreach-integration"))
+                      // Set client side default value of Header Param "x-reacon-integration".                    
+                      if (ClientUtils.IsContentHeader("x-reacon-integration"))
                       {
-                          httpRequestMessageLocalVar.Content?.Headers.Add("x-lumenreach-integration", ClientUtils.ParameterToString(xLumenreachIntegration.Value));
+                          httpRequestMessageLocalVar.Content?.Headers.Add("x-reacon-integration", ClientUtils.ParameterToString(xReaconIntegration.Value));
                       }
                       else
                       {
-                          httpRequestMessageLocalVar.Headers.Add("x-lumenreach-integration", ClientUtils.ParameterToString(xLumenreachIntegration.Value));
+                          httpRequestMessageLocalVar.Headers.Add("x-reacon-integration", ClientUtils.ParameterToString(xReaconIntegration.Value));
                       }
                     }
 
-                    if (xLumenreachInstallId.IsSet)
+                    if (xReaconInstallId.IsSet)
                     {
-                      // Set client side default value of Header Param "x-lumenreach-install-id".                    
-                      if (ClientUtils.IsContentHeader("x-lumenreach-install-id"))
+                      // Set client side default value of Header Param "x-reacon-install-id".                    
+                      if (ClientUtils.IsContentHeader("x-reacon-install-id"))
                       {
-                          httpRequestMessageLocalVar.Content?.Headers.Add("x-lumenreach-install-id", ClientUtils.ParameterToString(xLumenreachInstallId.Value));
+                          httpRequestMessageLocalVar.Content?.Headers.Add("x-reacon-install-id", ClientUtils.ParameterToString(xReaconInstallId.Value));
                       }
                       else
                       {
-                          httpRequestMessageLocalVar.Headers.Add("x-lumenreach-install-id", ClientUtils.ParameterToString(xLumenreachInstallId.Value));
+                          httpRequestMessageLocalVar.Headers.Add("x-reacon-install-id", ClientUtils.ParameterToString(xReaconInstallId.Value));
                       }
                     }
 
-                    if (xLumenreachTimestamp.IsSet)
+                    if (xReaconTimestamp.IsSet)
                     {
-                      // Set client side default value of Header Param "x-lumenreach-timestamp".                    
-                      if (ClientUtils.IsContentHeader("x-lumenreach-timestamp"))
+                      // Set client side default value of Header Param "x-reacon-timestamp".                    
+                      if (ClientUtils.IsContentHeader("x-reacon-timestamp"))
                       {
-                          httpRequestMessageLocalVar.Content?.Headers.Add("x-lumenreach-timestamp", ClientUtils.ParameterToString(xLumenreachTimestamp.Value));
+                          httpRequestMessageLocalVar.Content?.Headers.Add("x-reacon-timestamp", ClientUtils.ParameterToString(xReaconTimestamp.Value));
                       }
                       else
                       {
-                          httpRequestMessageLocalVar.Headers.Add("x-lumenreach-timestamp", ClientUtils.ParameterToString(xLumenreachTimestamp.Value));
+                          httpRequestMessageLocalVar.Headers.Add("x-reacon-timestamp", ClientUtils.ParameterToString(xReaconTimestamp.Value));
                       }
                     }
 
-                    if (xLumenreachEventId.IsSet)
+                    if (xReaconEventId.IsSet)
                     {
-                      // Set client side default value of Header Param "x-lumenreach-event-id".                    
-                      if (ClientUtils.IsContentHeader("x-lumenreach-event-id"))
+                      // Set client side default value of Header Param "x-reacon-event-id".                    
+                      if (ClientUtils.IsContentHeader("x-reacon-event-id"))
                       {
-                          httpRequestMessageLocalVar.Content?.Headers.Add("x-lumenreach-event-id", ClientUtils.ParameterToString(xLumenreachEventId.Value));
+                          httpRequestMessageLocalVar.Content?.Headers.Add("x-reacon-event-id", ClientUtils.ParameterToString(xReaconEventId.Value));
                       }
                       else
                       {
-                          httpRequestMessageLocalVar.Headers.Add("x-lumenreach-event-id", ClientUtils.ParameterToString(xLumenreachEventId.Value));
+                          httpRequestMessageLocalVar.Headers.Add("x-reacon-event-id", ClientUtils.ParameterToString(xReaconEventId.Value));
                       }
                     }
 
-                    if (xLumenreachSignature.IsSet)
+                    if (xReaconSignature.IsSet)
                     {
-                      // Set client side default value of Header Param "x-lumenreach-signature".                    
-                      if (ClientUtils.IsContentHeader("x-lumenreach-signature"))
+                      // Set client side default value of Header Param "x-reacon-signature".                    
+                      if (ClientUtils.IsContentHeader("x-reacon-signature"))
                       {
-                          httpRequestMessageLocalVar.Content?.Headers.Add("x-lumenreach-signature", ClientUtils.ParameterToString(xLumenreachSignature.Value));
+                          httpRequestMessageLocalVar.Content?.Headers.Add("x-reacon-signature", ClientUtils.ParameterToString(xReaconSignature.Value));
                       }
                       else
                       {
-                          httpRequestMessageLocalVar.Headers.Add("x-lumenreach-signature", ClientUtils.ParameterToString(xLumenreachSignature.Value));
+                          httpRequestMessageLocalVar.Headers.Add("x-reacon-signature", ClientUtils.ParameterToString(xReaconSignature.Value));
                       }
                     }
 
@@ -14979,7 +14979,7 @@ namespace Reacon.Sdk.Api
                             }
                         }
 
-                        AfterExecuteIntegrationCapabilityDefaultImplementation(apiResponseLocalVar, capability, executeIntegrationCapabilityRequest, xLumenreachIntegration, xLumenreachInstallId, xLumenreachTimestamp, xLumenreachEventId, xLumenreachSignature);
+                        AfterExecuteIntegrationCapabilityDefaultImplementation(apiResponseLocalVar, capability, executeIntegrationCapabilityRequest, xReaconIntegration, xReaconInstallId, xReaconTimestamp, xReaconEventId, xReaconSignature);
 
                         Events.ExecuteOnExecuteIntegrationCapability(apiResponseLocalVar);
 
@@ -14993,7 +14993,7 @@ namespace Reacon.Sdk.Api
             }
             catch(Exception e)
             {
-                OnErrorExecuteIntegrationCapabilityDefaultImplementation(e, "/v1/actions/{capability}", uriBuilderLocalVar.Path, capability, executeIntegrationCapabilityRequest, xLumenreachIntegration, xLumenreachInstallId, xLumenreachTimestamp, xLumenreachEventId, xLumenreachSignature);
+                OnErrorExecuteIntegrationCapabilityDefaultImplementation(e, "/v1/actions/{capability}", uriBuilderLocalVar.Path, capability, executeIntegrationCapabilityRequest, xReaconIntegration, xReaconInstallId, xReaconTimestamp, xReaconEventId, xReaconSignature);
                 Events.ExecuteOnErrorExecuteIntegrationCapability(e);
                 throw;
             }
