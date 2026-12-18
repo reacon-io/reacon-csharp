@@ -1,6 +1,6 @@
 # Reacon .NET SDK
 
-Package `Reacon.Sdk`, version `10.0.0-beta.1`.
+Package `Reacon.Sdk`, version `10.0.0-beta.4`.
 
 Minimum runtime: **.NET 8.0**.
 
@@ -27,7 +27,7 @@ For reproducible deployments, commit your dependency lockfile or pin the package
 ## Installation
 
 ```sh
-dotnet add package Reacon.Sdk --version 10.0.0-beta.1
+dotnet add package Reacon.Sdk --version 10.0.0-beta.4
 ```
 
 The service URL is fixed to https://api.reacon.io. SDKs do not accept a service URL override.
