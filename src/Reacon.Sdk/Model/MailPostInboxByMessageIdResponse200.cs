@@ -35,7 +35,7 @@ namespace Reacon.Sdk.Model
         /// </summary>
         /// <param name="message">message</param>
         [JsonConstructor]
-        public MailPostInboxByMessageIdResponse200(MailInboxMessageRecord? message)
+        public MailPostInboxByMessageIdResponse200(MailInboxMessageRecord message)
         {
             Message = message;
             OnCreated();
@@ -47,7 +47,7 @@ namespace Reacon.Sdk.Model
         /// Gets or Sets Message
         /// </summary>
         [JsonPropertyName("message")]
-        public MailInboxMessageRecord? Message { get; set; }
+        public MailInboxMessageRecord Message { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -144,6 +144,8 @@ namespace Reacon.Sdk.Model
             if (!message.IsSet)
                 throw new ArgumentException("Property is required for class MailPostInboxByMessageIdResponse200.", nameof(message));
 
+            if (message.IsSet && message.Value == null)
+                throw new ArgumentNullException(nameof(message), "Property is not nullable for class MailPostInboxByMessageIdResponse200.");
 
             var reaconModelResult = new MailPostInboxByMessageIdResponse200(message.Value!);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
@@ -174,6 +176,8 @@ namespace Reacon.Sdk.Model
         /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, MailPostInboxByMessageIdResponse200 mailPostInboxByMessageIdResponse200, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (mailPostInboxByMessageIdResponse200.Message == null)
+                throw new ArgumentNullException(nameof(mailPostInboxByMessageIdResponse200.Message), "Property is required for class MailPostInboxByMessageIdResponse200.");
 
             writer.WritePropertyName("message");
             JsonSerializer.Serialize(writer, mailPostInboxByMessageIdResponse200.Message, jsonSerializerOptions);

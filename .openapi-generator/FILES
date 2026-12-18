@@ -418,7 +418,6 @@ src/Reacon.Sdk/Model/MailPostInboxByMessageIdReplyRequest.cs
 src/Reacon.Sdk/Model/MailPostInboxByMessageIdReplyResponse200.cs
 src/Reacon.Sdk/Model/MailPostInboxByMessageIdRequest.cs
 src/Reacon.Sdk/Model/MailPostInboxByMessageIdResponse200.cs
-src/Reacon.Sdk/Model/MailPostInboxByMessageIdResponse200Message.cs
 src/Reacon.Sdk/Model/MailPostMailboxesManualRequest.cs
 src/Reacon.Sdk/Model/MailPostMailboxesManualRequestImap.cs
 src/Reacon.Sdk/Model/MailPostMailboxesManualRequestSmtp.cs
