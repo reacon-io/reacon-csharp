@@ -415,7 +415,6 @@ namespace Reacon.Sdk.Client
             _jsonOptions.Converters.Add(new MailPostInboxByMessageIdReplyResponse200JsonConverter());
             _jsonOptions.Converters.Add(new MailPostInboxByMessageIdRequestJsonConverter());
             _jsonOptions.Converters.Add(new MailPostInboxByMessageIdResponse200JsonConverter());
-            _jsonOptions.Converters.Add(new MailPostInboxByMessageIdResponse200MessageJsonConverter());
             _jsonOptions.Converters.Add(new MailPostMailboxesManualRequestJsonConverter());
             _jsonOptions.Converters.Add(new MailPostMailboxesManualRequestImapJsonConverter());
             _jsonOptions.Converters.Add(new MailPostMailboxesManualRequestSmtpJsonConverter());

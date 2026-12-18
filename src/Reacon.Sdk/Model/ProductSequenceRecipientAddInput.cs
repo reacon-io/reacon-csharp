@@ -111,7 +111,7 @@ namespace Reacon.Sdk.Model
 
             if (this.Email != null) {
                 // Email (string) pattern
-                Regex regexEmail = new Regex(@"^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$", RegexOptions.CultureInvariant);
+                Regex regexEmail = new Regex(@"^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$", RegexOptions.CultureInvariant);
 
                 if (!regexEmail.Match(this.Email).Success)
                 {
