@@ -645,10 +645,10 @@ namespace Reacon.Sdk.Api
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
-        /// <param name="linkMcpIdentityRequest"> (optional)</param>
+        /// <param name="linkMcpIdentityRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="ILinkMcpIdentityApiResponse"/>&gt;</returns>
-        Task<ILinkMcpIdentityApiResponse> LinkMcpIdentityAsync(Guid teamId, Option<LinkMcpIdentityRequest> linkMcpIdentityRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<ILinkMcpIdentityApiResponse> LinkMcpIdentityAsync(Guid teamId, LinkMcpIdentityRequest linkMcpIdentityRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Link an MCP identity
@@ -657,10 +657,10 @@ namespace Reacon.Sdk.Api
         /// Requires X-API-Key and a separate verified OIDC token in Authorization: Bearer. Requested scopes must be a subset of the verified token scopes. Omission uses the token scopes. Returns 503 when MCP OIDC is not configured.
         /// </remarks>
         /// <param name="teamId"></param>
-        /// <param name="linkMcpIdentityRequest"> (optional)</param>
+        /// <param name="linkMcpIdentityRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="ILinkMcpIdentityApiResponse"/>?&gt;</returns>
-        Task<ILinkMcpIdentityApiResponse?> LinkMcpIdentityOrDefaultAsync(Guid teamId, Option<LinkMcpIdentityRequest> linkMcpIdentityRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<ILinkMcpIdentityApiResponse?> LinkMcpIdentityOrDefaultAsync(Guid teamId, LinkMcpIdentityRequest linkMcpIdentityRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List integration connections
@@ -792,10 +792,10 @@ namespace Reacon.Sdk.Api
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="workflowId"></param>
-        /// <param name="previewSheetWorkflowRequest"> (optional)</param>
+        /// <param name="previewSheetWorkflowRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IPreviewSheetWorkflowApiResponse"/>&gt;</returns>
-        Task<IPreviewSheetWorkflowApiResponse> PreviewSheetWorkflowAsync(string teamId, string workflowId, Option<PreviewSheetWorkflowRequest> previewSheetWorkflowRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IPreviewSheetWorkflowApiResponse> PreviewSheetWorkflowAsync(string teamId, string workflowId, PreviewSheetWorkflowRequest previewSheetWorkflowRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Preview spreadsheet workflow inputs
@@ -805,10 +805,10 @@ namespace Reacon.Sdk.Api
         /// </remarks>
         /// <param name="teamId"></param>
         /// <param name="workflowId"></param>
-        /// <param name="previewSheetWorkflowRequest"> (optional)</param>
+        /// <param name="previewSheetWorkflowRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IPreviewSheetWorkflowApiResponse"/>?&gt;</returns>
-        Task<IPreviewSheetWorkflowApiResponse?> PreviewSheetWorkflowOrDefaultAsync(string teamId, string workflowId, Option<PreviewSheetWorkflowRequest> previewSheetWorkflowRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IPreviewSheetWorkflowApiResponse?> PreviewSheetWorkflowOrDefaultAsync(string teamId, string workflowId, PreviewSheetWorkflowRequest previewSheetWorkflowRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Queue lead export to an integration
@@ -819,10 +819,10 @@ namespace Reacon.Sdk.Api
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="connectionId"></param>
-        /// <param name="queueIntegrationLeadExportRequest"> (optional)</param>
+        /// <param name="queueIntegrationLeadExportRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IQueueIntegrationLeadExportApiResponse"/>&gt;</returns>
-        Task<IQueueIntegrationLeadExportApiResponse> QueueIntegrationLeadExportAsync(string teamId, string connectionId, Option<QueueIntegrationLeadExportRequest?> queueIntegrationLeadExportRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IQueueIntegrationLeadExportApiResponse> QueueIntegrationLeadExportAsync(string teamId, string connectionId, QueueIntegrationLeadExportRequest? queueIntegrationLeadExportRequest = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Queue lead export to an integration
@@ -832,10 +832,10 @@ namespace Reacon.Sdk.Api
         /// </remarks>
         /// <param name="teamId"></param>
         /// <param name="connectionId"></param>
-        /// <param name="queueIntegrationLeadExportRequest"> (optional)</param>
+        /// <param name="queueIntegrationLeadExportRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IQueueIntegrationLeadExportApiResponse"/>?&gt;</returns>
-        Task<IQueueIntegrationLeadExportApiResponse?> QueueIntegrationLeadExportOrDefaultAsync(string teamId, string connectionId, Option<QueueIntegrationLeadExportRequest?> queueIntegrationLeadExportRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IQueueIntegrationLeadExportApiResponse?> QueueIntegrationLeadExportOrDefaultAsync(string teamId, string connectionId, QueueIntegrationLeadExportRequest? queueIntegrationLeadExportRequest = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Queue a test notification
@@ -846,10 +846,10 @@ namespace Reacon.Sdk.Api
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="connectionId"></param>
-        /// <param name="queueNotificationTestRequest"> (optional)</param>
+        /// <param name="queueNotificationTestRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IQueueNotificationTestApiResponse"/>&gt;</returns>
-        Task<IQueueNotificationTestApiResponse> QueueNotificationTestAsync(string teamId, string connectionId, Option<QueueNotificationTestRequest> queueNotificationTestRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IQueueNotificationTestApiResponse> QueueNotificationTestAsync(string teamId, string connectionId, QueueNotificationTestRequest queueNotificationTestRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Queue a test notification
@@ -859,10 +859,10 @@ namespace Reacon.Sdk.Api
         /// </remarks>
         /// <param name="teamId"></param>
         /// <param name="connectionId"></param>
-        /// <param name="queueNotificationTestRequest"> (optional)</param>
+        /// <param name="queueNotificationTestRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IQueueNotificationTestApiResponse"/>?&gt;</returns>
-        Task<IQueueNotificationTestApiResponse?> QueueNotificationTestOrDefaultAsync(string teamId, string connectionId, Option<QueueNotificationTestRequest> queueNotificationTestRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IQueueNotificationTestApiResponse?> QueueNotificationTestOrDefaultAsync(string teamId, string connectionId, QueueNotificationTestRequest queueNotificationTestRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Rotate a Coda credential
@@ -927,10 +927,10 @@ namespace Reacon.Sdk.Api
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="workflowId"></param>
-        /// <param name="runSheetWorkflowRequest"> (optional)</param>
+        /// <param name="runSheetWorkflowRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IRunSheetWorkflowApiResponse"/>&gt;</returns>
-        Task<IRunSheetWorkflowApiResponse> RunSheetWorkflowAsync(string teamId, string workflowId, Option<RunSheetWorkflowRequest> runSheetWorkflowRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IRunSheetWorkflowApiResponse> RunSheetWorkflowAsync(string teamId, string workflowId, RunSheetWorkflowRequest runSheetWorkflowRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Queue a spreadsheet workflow
@@ -940,10 +940,10 @@ namespace Reacon.Sdk.Api
         /// </remarks>
         /// <param name="teamId"></param>
         /// <param name="workflowId"></param>
-        /// <param name="runSheetWorkflowRequest"> (optional)</param>
+        /// <param name="runSheetWorkflowRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IRunSheetWorkflowApiResponse"/>?&gt;</returns>
-        Task<IRunSheetWorkflowApiResponse?> RunSheetWorkflowOrDefaultAsync(string teamId, string workflowId, Option<RunSheetWorkflowRequest> runSheetWorkflowRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IRunSheetWorkflowApiResponse?> RunSheetWorkflowOrDefaultAsync(string teamId, string workflowId, RunSheetWorkflowRequest runSheetWorkflowRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create or update a spreadsheet workflow
@@ -978,10 +978,10 @@ namespace Reacon.Sdk.Api
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
-        /// <param name="startAttioOAuthRequest"> (optional)</param>
+        /// <param name="startAttioOAuthRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IStartAttioOAuthApiResponse"/>&gt;</returns>
-        Task<IStartAttioOAuthApiResponse> StartAttioOAuthAsync(string teamId, Option<StartAttioOAuthRequest> startAttioOAuthRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IStartAttioOAuthApiResponse> StartAttioOAuthAsync(string teamId, StartAttioOAuthRequest startAttioOAuthRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Start Attio authorization
@@ -990,10 +990,10 @@ namespace Reacon.Sdk.Api
         /// Creates an authorization transaction and returns its URL and expiry. Complete consent in a browser.
         /// </remarks>
         /// <param name="teamId"></param>
-        /// <param name="startAttioOAuthRequest"> (optional)</param>
+        /// <param name="startAttioOAuthRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IStartAttioOAuthApiResponse"/>?&gt;</returns>
-        Task<IStartAttioOAuthApiResponse?> StartAttioOAuthOrDefaultAsync(string teamId, Option<StartAttioOAuthRequest> startAttioOAuthRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IStartAttioOAuthApiResponse?> StartAttioOAuthOrDefaultAsync(string teamId, StartAttioOAuthRequest startAttioOAuthRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Start Google Sheets authorization
@@ -1003,10 +1003,10 @@ namespace Reacon.Sdk.Api
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
-        /// <param name="startGoogleSheetsOAuthRequest"> (optional)</param>
+        /// <param name="startGoogleSheetsOAuthRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IStartGoogleSheetsOAuthApiResponse"/>&gt;</returns>
-        Task<IStartGoogleSheetsOAuthApiResponse> StartGoogleSheetsOAuthAsync(string teamId, Option<StartGoogleSheetsOAuthRequest> startGoogleSheetsOAuthRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IStartGoogleSheetsOAuthApiResponse> StartGoogleSheetsOAuthAsync(string teamId, StartGoogleSheetsOAuthRequest startGoogleSheetsOAuthRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Start Google Sheets authorization
@@ -1015,10 +1015,10 @@ namespace Reacon.Sdk.Api
         /// Creates a short-lived authorization transaction. Open authorizationUrl in a browser to complete provider consent before using the resulting connection.
         /// </remarks>
         /// <param name="teamId"></param>
-        /// <param name="startGoogleSheetsOAuthRequest"> (optional)</param>
+        /// <param name="startGoogleSheetsOAuthRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IStartGoogleSheetsOAuthApiResponse"/>?&gt;</returns>
-        Task<IStartGoogleSheetsOAuthApiResponse?> StartGoogleSheetsOAuthOrDefaultAsync(string teamId, Option<StartGoogleSheetsOAuthRequest> startGoogleSheetsOAuthRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IStartGoogleSheetsOAuthApiResponse?> StartGoogleSheetsOAuthOrDefaultAsync(string teamId, StartGoogleSheetsOAuthRequest startGoogleSheetsOAuthRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Start provider authorization
@@ -1029,10 +1029,10 @@ namespace Reacon.Sdk.Api
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="provider"></param>
-        /// <param name="startIntegrationOAuthRequest"> (optional)</param>
+        /// <param name="startIntegrationOAuthRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IStartIntegrationOAuthApiResponse"/>&gt;</returns>
-        Task<IStartIntegrationOAuthApiResponse> StartIntegrationOAuthAsync(string teamId, string provider, Option<StartIntegrationOAuthRequest> startIntegrationOAuthRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IStartIntegrationOAuthApiResponse> StartIntegrationOAuthAsync(string teamId, string provider, StartIntegrationOAuthRequest startIntegrationOAuthRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Start provider authorization
@@ -1042,10 +1042,10 @@ namespace Reacon.Sdk.Api
         /// </remarks>
         /// <param name="teamId"></param>
         /// <param name="provider"></param>
-        /// <param name="startIntegrationOAuthRequest"> (optional)</param>
+        /// <param name="startIntegrationOAuthRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IStartIntegrationOAuthApiResponse"/>?&gt;</returns>
-        Task<IStartIntegrationOAuthApiResponse?> StartIntegrationOAuthOrDefaultAsync(string teamId, string provider, Option<StartIntegrationOAuthRequest> startIntegrationOAuthRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IStartIntegrationOAuthApiResponse?> StartIntegrationOAuthOrDefaultAsync(string teamId, string provider, StartIntegrationOAuthRequest startIntegrationOAuthRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Test an integration connection
@@ -20281,16 +20281,16 @@ namespace Reacon.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatLinkMcpIdentity(ref Guid teamId, Option<LinkMcpIdentityRequest> linkMcpIdentityRequest);
+        partial void FormatLinkMcpIdentity(ref Guid teamId, LinkMcpIdentityRequest linkMcpIdentityRequest);
 
         /// <summary>
         /// Validates the request parameters
         /// </summary>
         /// <param name="linkMcpIdentityRequest"></param>
         /// <returns></returns>
-        private void ValidateLinkMcpIdentity(Option<LinkMcpIdentityRequest> linkMcpIdentityRequest)
+        private void ValidateLinkMcpIdentity(LinkMcpIdentityRequest linkMcpIdentityRequest)
         {
-            if (linkMcpIdentityRequest.IsSet && linkMcpIdentityRequest.Value == null)
+            if (linkMcpIdentityRequest == null)
                 throw new ArgumentNullException(nameof(linkMcpIdentityRequest));
         }
 
@@ -20300,7 +20300,7 @@ namespace Reacon.Sdk.Api
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="teamId"></param>
         /// <param name="linkMcpIdentityRequest"></param>
-        private void AfterLinkMcpIdentityDefaultImplementation(ILinkMcpIdentityApiResponse apiResponseLocalVar, Guid teamId, Option<LinkMcpIdentityRequest> linkMcpIdentityRequest)
+        private void AfterLinkMcpIdentityDefaultImplementation(ILinkMcpIdentityApiResponse apiResponseLocalVar, Guid teamId, LinkMcpIdentityRequest linkMcpIdentityRequest)
         {
             bool suppressDefaultLog = false;
             AfterLinkMcpIdentity(ref suppressDefaultLog, apiResponseLocalVar, teamId, linkMcpIdentityRequest);
@@ -20315,7 +20315,7 @@ namespace Reacon.Sdk.Api
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="teamId"></param>
         /// <param name="linkMcpIdentityRequest"></param>
-        partial void AfterLinkMcpIdentity(ref bool suppressDefaultLog, ILinkMcpIdentityApiResponse apiResponseLocalVar, Guid teamId, Option<LinkMcpIdentityRequest> linkMcpIdentityRequest);
+        partial void AfterLinkMcpIdentity(ref bool suppressDefaultLog, ILinkMcpIdentityApiResponse apiResponseLocalVar, Guid teamId, LinkMcpIdentityRequest linkMcpIdentityRequest);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -20325,7 +20325,7 @@ namespace Reacon.Sdk.Api
         /// <param name="pathLocalVar"></param>
         /// <param name="teamId"></param>
         /// <param name="linkMcpIdentityRequest"></param>
-        private void OnErrorLinkMcpIdentityDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Guid teamId, Option<LinkMcpIdentityRequest> linkMcpIdentityRequest)
+        private void OnErrorLinkMcpIdentityDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Guid teamId, LinkMcpIdentityRequest linkMcpIdentityRequest)
         {
             bool suppressDefaultLogLocalVar = false;
             OnErrorLinkMcpIdentity(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, teamId, linkMcpIdentityRequest);
@@ -20342,16 +20342,16 @@ namespace Reacon.Sdk.Api
         /// <param name="pathLocalVar"></param>
         /// <param name="teamId"></param>
         /// <param name="linkMcpIdentityRequest"></param>
-        partial void OnErrorLinkMcpIdentity(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Guid teamId, Option<LinkMcpIdentityRequest> linkMcpIdentityRequest);
+        partial void OnErrorLinkMcpIdentity(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Guid teamId, LinkMcpIdentityRequest linkMcpIdentityRequest);
 
         /// <summary>
         /// Link an MCP identity Requires X-API-Key and a separate verified OIDC token in Authorization: Bearer. Requested scopes must be a subset of the verified token scopes. Omission uses the token scopes. Returns 503 when MCP OIDC is not configured.
         /// </summary>
         /// <param name="teamId"></param>
-        /// <param name="linkMcpIdentityRequest"> (optional)</param>
+        /// <param name="linkMcpIdentityRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="ILinkMcpIdentityApiResponse"/>&gt;</returns>
-        public async Task<ILinkMcpIdentityApiResponse?> LinkMcpIdentityOrDefaultAsync(Guid teamId, Option<LinkMcpIdentityRequest> linkMcpIdentityRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<ILinkMcpIdentityApiResponse?> LinkMcpIdentityOrDefaultAsync(Guid teamId, LinkMcpIdentityRequest linkMcpIdentityRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
@@ -20368,10 +20368,10 @@ namespace Reacon.Sdk.Api
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
-        /// <param name="linkMcpIdentityRequest"> (optional)</param>
+        /// <param name="linkMcpIdentityRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="ILinkMcpIdentityApiResponse"/>&gt;</returns>
-        public async Task<ILinkMcpIdentityApiResponse> LinkMcpIdentityAsync(Guid teamId, Option<LinkMcpIdentityRequest> linkMcpIdentityRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<ILinkMcpIdentityApiResponse> LinkMcpIdentityAsync(Guid teamId, LinkMcpIdentityRequest linkMcpIdentityRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
@@ -20391,12 +20391,9 @@ namespace Reacon.Sdk.Api
                         : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/v1/teams/{teamId}/integrations/mcp-identities");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7BteamId%7D", Uri.EscapeDataString(teamId.ToString()));
 
-                    if (linkMcpIdentityRequest.IsSet)
-                    {
-                      httpRequestMessageLocalVar.Content = (linkMcpIdentityRequest.Value as object) is Reacon.Sdk.Client.FileParameter fileParameterLocalVar
+                    httpRequestMessageLocalVar.Content = (linkMcpIdentityRequest as object) is Reacon.Sdk.Client.FileParameter fileParameterLocalVar
                         ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
-                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(linkMcpIdentityRequest.Value, _jsonSerializerOptions));
-                    }
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(linkMcpIdentityRequest, _jsonSerializerOptions));
 
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
                     ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await (ApiKeyProvider ?? throw new InvalidOperationException("Configure ApiKeyProvider for this operation")).GetAsync("X-API-Key", cancellationToken).ConfigureAwait(false);
@@ -24092,7 +24089,7 @@ namespace Reacon.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatPreviewSheetWorkflow(ref string teamId, ref string workflowId, Option<PreviewSheetWorkflowRequest> previewSheetWorkflowRequest);
+        partial void FormatPreviewSheetWorkflow(ref string teamId, ref string workflowId, PreviewSheetWorkflowRequest previewSheetWorkflowRequest);
 
         /// <summary>
         /// Validates the request parameters
@@ -24101,7 +24098,7 @@ namespace Reacon.Sdk.Api
         /// <param name="workflowId"></param>
         /// <param name="previewSheetWorkflowRequest"></param>
         /// <returns></returns>
-        private void ValidatePreviewSheetWorkflow(string teamId, string workflowId, Option<PreviewSheetWorkflowRequest> previewSheetWorkflowRequest)
+        private void ValidatePreviewSheetWorkflow(string teamId, string workflowId, PreviewSheetWorkflowRequest previewSheetWorkflowRequest)
         {
             if (teamId == null)
                 throw new ArgumentNullException(nameof(teamId));
@@ -24109,7 +24106,7 @@ namespace Reacon.Sdk.Api
             if (workflowId == null)
                 throw new ArgumentNullException(nameof(workflowId));
 
-            if (previewSheetWorkflowRequest.IsSet && previewSheetWorkflowRequest.Value == null)
+            if (previewSheetWorkflowRequest == null)
                 throw new ArgumentNullException(nameof(previewSheetWorkflowRequest));
         }
 
@@ -24120,7 +24117,7 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="workflowId"></param>
         /// <param name="previewSheetWorkflowRequest"></param>
-        private void AfterPreviewSheetWorkflowDefaultImplementation(IPreviewSheetWorkflowApiResponse apiResponseLocalVar, string teamId, string workflowId, Option<PreviewSheetWorkflowRequest> previewSheetWorkflowRequest)
+        private void AfterPreviewSheetWorkflowDefaultImplementation(IPreviewSheetWorkflowApiResponse apiResponseLocalVar, string teamId, string workflowId, PreviewSheetWorkflowRequest previewSheetWorkflowRequest)
         {
             bool suppressDefaultLog = false;
             AfterPreviewSheetWorkflow(ref suppressDefaultLog, apiResponseLocalVar, teamId, workflowId, previewSheetWorkflowRequest);
@@ -24136,7 +24133,7 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="workflowId"></param>
         /// <param name="previewSheetWorkflowRequest"></param>
-        partial void AfterPreviewSheetWorkflow(ref bool suppressDefaultLog, IPreviewSheetWorkflowApiResponse apiResponseLocalVar, string teamId, string workflowId, Option<PreviewSheetWorkflowRequest> previewSheetWorkflowRequest);
+        partial void AfterPreviewSheetWorkflow(ref bool suppressDefaultLog, IPreviewSheetWorkflowApiResponse apiResponseLocalVar, string teamId, string workflowId, PreviewSheetWorkflowRequest previewSheetWorkflowRequest);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -24147,7 +24144,7 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="workflowId"></param>
         /// <param name="previewSheetWorkflowRequest"></param>
-        private void OnErrorPreviewSheetWorkflowDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, string workflowId, Option<PreviewSheetWorkflowRequest> previewSheetWorkflowRequest)
+        private void OnErrorPreviewSheetWorkflowDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, string workflowId, PreviewSheetWorkflowRequest previewSheetWorkflowRequest)
         {
             bool suppressDefaultLogLocalVar = false;
             OnErrorPreviewSheetWorkflow(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, teamId, workflowId, previewSheetWorkflowRequest);
@@ -24165,17 +24162,17 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="workflowId"></param>
         /// <param name="previewSheetWorkflowRequest"></param>
-        partial void OnErrorPreviewSheetWorkflow(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, string workflowId, Option<PreviewSheetWorkflowRequest> previewSheetWorkflowRequest);
+        partial void OnErrorPreviewSheetWorkflow(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, string workflowId, PreviewSheetWorkflowRequest previewSheetWorkflowRequest);
 
         /// <summary>
         /// Preview spreadsheet workflow inputs Reads rows and validates the layout without executing the capability. Also updates workflow validation state. rowLimit defaults to 20 and is bounded to 1–50.
         /// </summary>
         /// <param name="teamId"></param>
         /// <param name="workflowId"></param>
-        /// <param name="previewSheetWorkflowRequest"> (optional)</param>
+        /// <param name="previewSheetWorkflowRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IPreviewSheetWorkflowApiResponse"/>&gt;</returns>
-        public async Task<IPreviewSheetWorkflowApiResponse?> PreviewSheetWorkflowOrDefaultAsync(string teamId, string workflowId, Option<PreviewSheetWorkflowRequest> previewSheetWorkflowRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IPreviewSheetWorkflowApiResponse?> PreviewSheetWorkflowOrDefaultAsync(string teamId, string workflowId, PreviewSheetWorkflowRequest previewSheetWorkflowRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
@@ -24193,10 +24190,10 @@ namespace Reacon.Sdk.Api
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="workflowId"></param>
-        /// <param name="previewSheetWorkflowRequest"> (optional)</param>
+        /// <param name="previewSheetWorkflowRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IPreviewSheetWorkflowApiResponse"/>&gt;</returns>
-        public async Task<IPreviewSheetWorkflowApiResponse> PreviewSheetWorkflowAsync(string teamId, string workflowId, Option<PreviewSheetWorkflowRequest> previewSheetWorkflowRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IPreviewSheetWorkflowApiResponse> PreviewSheetWorkflowAsync(string teamId, string workflowId, PreviewSheetWorkflowRequest previewSheetWorkflowRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
@@ -24217,12 +24214,9 @@ namespace Reacon.Sdk.Api
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7BteamId%7D", Uri.EscapeDataString(teamId.ToString()));
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7BworkflowId%7D", Uri.EscapeDataString(workflowId.ToString()));
 
-                    if (previewSheetWorkflowRequest.IsSet)
-                    {
-                      httpRequestMessageLocalVar.Content = (previewSheetWorkflowRequest.Value as object) is Reacon.Sdk.Client.FileParameter fileParameterLocalVar
+                    httpRequestMessageLocalVar.Content = (previewSheetWorkflowRequest as object) is Reacon.Sdk.Client.FileParameter fileParameterLocalVar
                         ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
-                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(previewSheetWorkflowRequest.Value, _jsonSerializerOptions));
-                    }
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(previewSheetWorkflowRequest, _jsonSerializerOptions));
 
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
                     ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await (ApiKeyProvider ?? throw new InvalidOperationException("Configure ApiKeyProvider for this operation")).GetAsync("X-API-Key", cancellationToken).ConfigureAwait(false);
@@ -24791,7 +24785,7 @@ namespace Reacon.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatQueueIntegrationLeadExport(ref string teamId, ref string connectionId, Option<QueueIntegrationLeadExportRequest?> queueIntegrationLeadExportRequest);
+        partial void FormatQueueIntegrationLeadExport(ref string teamId, ref string connectionId, QueueIntegrationLeadExportRequest? queueIntegrationLeadExportRequest);
 
         /// <summary>
         /// Validates the request parameters
@@ -24815,7 +24809,7 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="connectionId"></param>
         /// <param name="queueIntegrationLeadExportRequest"></param>
-        private void AfterQueueIntegrationLeadExportDefaultImplementation(IQueueIntegrationLeadExportApiResponse apiResponseLocalVar, string teamId, string connectionId, Option<QueueIntegrationLeadExportRequest?> queueIntegrationLeadExportRequest)
+        private void AfterQueueIntegrationLeadExportDefaultImplementation(IQueueIntegrationLeadExportApiResponse apiResponseLocalVar, string teamId, string connectionId, QueueIntegrationLeadExportRequest? queueIntegrationLeadExportRequest)
         {
             bool suppressDefaultLog = false;
             AfterQueueIntegrationLeadExport(ref suppressDefaultLog, apiResponseLocalVar, teamId, connectionId, queueIntegrationLeadExportRequest);
@@ -24831,7 +24825,7 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="connectionId"></param>
         /// <param name="queueIntegrationLeadExportRequest"></param>
-        partial void AfterQueueIntegrationLeadExport(ref bool suppressDefaultLog, IQueueIntegrationLeadExportApiResponse apiResponseLocalVar, string teamId, string connectionId, Option<QueueIntegrationLeadExportRequest?> queueIntegrationLeadExportRequest);
+        partial void AfterQueueIntegrationLeadExport(ref bool suppressDefaultLog, IQueueIntegrationLeadExportApiResponse apiResponseLocalVar, string teamId, string connectionId, QueueIntegrationLeadExportRequest? queueIntegrationLeadExportRequest);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -24842,7 +24836,7 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="connectionId"></param>
         /// <param name="queueIntegrationLeadExportRequest"></param>
-        private void OnErrorQueueIntegrationLeadExportDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, string connectionId, Option<QueueIntegrationLeadExportRequest?> queueIntegrationLeadExportRequest)
+        private void OnErrorQueueIntegrationLeadExportDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, string connectionId, QueueIntegrationLeadExportRequest? queueIntegrationLeadExportRequest)
         {
             bool suppressDefaultLogLocalVar = false;
             OnErrorQueueIntegrationLeadExport(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, teamId, connectionId, queueIntegrationLeadExportRequest);
@@ -24860,17 +24854,17 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="connectionId"></param>
         /// <param name="queueIntegrationLeadExportRequest"></param>
-        partial void OnErrorQueueIntegrationLeadExport(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, string connectionId, Option<QueueIntegrationLeadExportRequest?> queueIntegrationLeadExportRequest);
+        partial void OnErrorQueueIntegrationLeadExport(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, string connectionId, QueueIntegrationLeadExportRequest? queueIntegrationLeadExportRequest);
 
         /// <summary>
         /// Queue lead export to an integration Queues selected leads for provider export and returns their count. Supply a stable requestId for request identification. A 202 response acknowledges queuing; poll getIntegrationJob for completion.
         /// </summary>
         /// <param name="teamId"></param>
         /// <param name="connectionId"></param>
-        /// <param name="queueIntegrationLeadExportRequest"> (optional)</param>
+        /// <param name="queueIntegrationLeadExportRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IQueueIntegrationLeadExportApiResponse"/>&gt;</returns>
-        public async Task<IQueueIntegrationLeadExportApiResponse?> QueueIntegrationLeadExportOrDefaultAsync(string teamId, string connectionId, Option<QueueIntegrationLeadExportRequest?> queueIntegrationLeadExportRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IQueueIntegrationLeadExportApiResponse?> QueueIntegrationLeadExportOrDefaultAsync(string teamId, string connectionId, QueueIntegrationLeadExportRequest? queueIntegrationLeadExportRequest = default, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
@@ -24888,10 +24882,10 @@ namespace Reacon.Sdk.Api
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="connectionId"></param>
-        /// <param name="queueIntegrationLeadExportRequest"> (optional)</param>
+        /// <param name="queueIntegrationLeadExportRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IQueueIntegrationLeadExportApiResponse"/>&gt;</returns>
-        public async Task<IQueueIntegrationLeadExportApiResponse> QueueIntegrationLeadExportAsync(string teamId, string connectionId, Option<QueueIntegrationLeadExportRequest?> queueIntegrationLeadExportRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IQueueIntegrationLeadExportApiResponse> QueueIntegrationLeadExportAsync(string teamId, string connectionId, QueueIntegrationLeadExportRequest? queueIntegrationLeadExportRequest = default, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
@@ -24912,12 +24906,9 @@ namespace Reacon.Sdk.Api
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7BteamId%7D", Uri.EscapeDataString(teamId.ToString()));
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7BconnectionId%7D", Uri.EscapeDataString(connectionId.ToString()));
 
-                    if (queueIntegrationLeadExportRequest.IsSet)
-                    {
-                      httpRequestMessageLocalVar.Content = (queueIntegrationLeadExportRequest.Value as object) is Reacon.Sdk.Client.FileParameter fileParameterLocalVar
+                    httpRequestMessageLocalVar.Content = (queueIntegrationLeadExportRequest as object) is Reacon.Sdk.Client.FileParameter fileParameterLocalVar
                         ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
-                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(queueIntegrationLeadExportRequest.Value, _jsonSerializerOptions));
-                    }
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(queueIntegrationLeadExportRequest, _jsonSerializerOptions));
 
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
                     ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await (ApiKeyProvider ?? throw new InvalidOperationException("Configure ApiKeyProvider for this operation")).GetAsync("X-API-Key", cancellationToken).ConfigureAwait(false);
@@ -25486,7 +25477,7 @@ namespace Reacon.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatQueueNotificationTest(ref string teamId, ref string connectionId, Option<QueueNotificationTestRequest> queueNotificationTestRequest);
+        partial void FormatQueueNotificationTest(ref string teamId, ref string connectionId, QueueNotificationTestRequest queueNotificationTestRequest);
 
         /// <summary>
         /// Validates the request parameters
@@ -25495,7 +25486,7 @@ namespace Reacon.Sdk.Api
         /// <param name="connectionId"></param>
         /// <param name="queueNotificationTestRequest"></param>
         /// <returns></returns>
-        private void ValidateQueueNotificationTest(string teamId, string connectionId, Option<QueueNotificationTestRequest> queueNotificationTestRequest)
+        private void ValidateQueueNotificationTest(string teamId, string connectionId, QueueNotificationTestRequest queueNotificationTestRequest)
         {
             if (teamId == null)
                 throw new ArgumentNullException(nameof(teamId));
@@ -25503,7 +25494,7 @@ namespace Reacon.Sdk.Api
             if (connectionId == null)
                 throw new ArgumentNullException(nameof(connectionId));
 
-            if (queueNotificationTestRequest.IsSet && queueNotificationTestRequest.Value == null)
+            if (queueNotificationTestRequest == null)
                 throw new ArgumentNullException(nameof(queueNotificationTestRequest));
         }
 
@@ -25514,7 +25505,7 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="connectionId"></param>
         /// <param name="queueNotificationTestRequest"></param>
-        private void AfterQueueNotificationTestDefaultImplementation(IQueueNotificationTestApiResponse apiResponseLocalVar, string teamId, string connectionId, Option<QueueNotificationTestRequest> queueNotificationTestRequest)
+        private void AfterQueueNotificationTestDefaultImplementation(IQueueNotificationTestApiResponse apiResponseLocalVar, string teamId, string connectionId, QueueNotificationTestRequest queueNotificationTestRequest)
         {
             bool suppressDefaultLog = false;
             AfterQueueNotificationTest(ref suppressDefaultLog, apiResponseLocalVar, teamId, connectionId, queueNotificationTestRequest);
@@ -25530,7 +25521,7 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="connectionId"></param>
         /// <param name="queueNotificationTestRequest"></param>
-        partial void AfterQueueNotificationTest(ref bool suppressDefaultLog, IQueueNotificationTestApiResponse apiResponseLocalVar, string teamId, string connectionId, Option<QueueNotificationTestRequest> queueNotificationTestRequest);
+        partial void AfterQueueNotificationTest(ref bool suppressDefaultLog, IQueueNotificationTestApiResponse apiResponseLocalVar, string teamId, string connectionId, QueueNotificationTestRequest queueNotificationTestRequest);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -25541,7 +25532,7 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="connectionId"></param>
         /// <param name="queueNotificationTestRequest"></param>
-        private void OnErrorQueueNotificationTestDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, string connectionId, Option<QueueNotificationTestRequest> queueNotificationTestRequest)
+        private void OnErrorQueueNotificationTestDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, string connectionId, QueueNotificationTestRequest queueNotificationTestRequest)
         {
             bool suppressDefaultLogLocalVar = false;
             OnErrorQueueNotificationTest(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, teamId, connectionId, queueNotificationTestRequest);
@@ -25559,17 +25550,17 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="connectionId"></param>
         /// <param name="queueNotificationTestRequest"></param>
-        partial void OnErrorQueueNotificationTest(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, string connectionId, Option<QueueNotificationTestRequest> queueNotificationTestRequest);
+        partial void OnErrorQueueNotificationTest(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, string connectionId, QueueNotificationTestRequest queueNotificationTestRequest);
 
         /// <summary>
         /// Queue a test notification Queues a provider test notification and returns 202. Poll getIntegrationJob for completion. This can send a message to the configured destination.
         /// </summary>
         /// <param name="teamId"></param>
         /// <param name="connectionId"></param>
-        /// <param name="queueNotificationTestRequest"> (optional)</param>
+        /// <param name="queueNotificationTestRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IQueueNotificationTestApiResponse"/>&gt;</returns>
-        public async Task<IQueueNotificationTestApiResponse?> QueueNotificationTestOrDefaultAsync(string teamId, string connectionId, Option<QueueNotificationTestRequest> queueNotificationTestRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IQueueNotificationTestApiResponse?> QueueNotificationTestOrDefaultAsync(string teamId, string connectionId, QueueNotificationTestRequest queueNotificationTestRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
@@ -25587,10 +25578,10 @@ namespace Reacon.Sdk.Api
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="connectionId"></param>
-        /// <param name="queueNotificationTestRequest"> (optional)</param>
+        /// <param name="queueNotificationTestRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IQueueNotificationTestApiResponse"/>&gt;</returns>
-        public async Task<IQueueNotificationTestApiResponse> QueueNotificationTestAsync(string teamId, string connectionId, Option<QueueNotificationTestRequest> queueNotificationTestRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IQueueNotificationTestApiResponse> QueueNotificationTestAsync(string teamId, string connectionId, QueueNotificationTestRequest queueNotificationTestRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
@@ -25611,12 +25602,9 @@ namespace Reacon.Sdk.Api
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7BteamId%7D", Uri.EscapeDataString(teamId.ToString()));
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7BconnectionId%7D", Uri.EscapeDataString(connectionId.ToString()));
 
-                    if (queueNotificationTestRequest.IsSet)
-                    {
-                      httpRequestMessageLocalVar.Content = (queueNotificationTestRequest.Value as object) is Reacon.Sdk.Client.FileParameter fileParameterLocalVar
+                    httpRequestMessageLocalVar.Content = (queueNotificationTestRequest as object) is Reacon.Sdk.Client.FileParameter fileParameterLocalVar
                         ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
-                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(queueNotificationTestRequest.Value, _jsonSerializerOptions));
-                    }
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(queueNotificationTestRequest, _jsonSerializerOptions));
 
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
                     ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await (ApiKeyProvider ?? throw new InvalidOperationException("Configure ApiKeyProvider for this operation")).GetAsync("X-API-Key", cancellationToken).ConfigureAwait(false);
@@ -27577,7 +27565,7 @@ namespace Reacon.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatRunSheetWorkflow(ref string teamId, ref string workflowId, Option<RunSheetWorkflowRequest> runSheetWorkflowRequest);
+        partial void FormatRunSheetWorkflow(ref string teamId, ref string workflowId, RunSheetWorkflowRequest runSheetWorkflowRequest);
 
         /// <summary>
         /// Validates the request parameters
@@ -27586,7 +27574,7 @@ namespace Reacon.Sdk.Api
         /// <param name="workflowId"></param>
         /// <param name="runSheetWorkflowRequest"></param>
         /// <returns></returns>
-        private void ValidateRunSheetWorkflow(string teamId, string workflowId, Option<RunSheetWorkflowRequest> runSheetWorkflowRequest)
+        private void ValidateRunSheetWorkflow(string teamId, string workflowId, RunSheetWorkflowRequest runSheetWorkflowRequest)
         {
             if (teamId == null)
                 throw new ArgumentNullException(nameof(teamId));
@@ -27594,7 +27582,7 @@ namespace Reacon.Sdk.Api
             if (workflowId == null)
                 throw new ArgumentNullException(nameof(workflowId));
 
-            if (runSheetWorkflowRequest.IsSet && runSheetWorkflowRequest.Value == null)
+            if (runSheetWorkflowRequest == null)
                 throw new ArgumentNullException(nameof(runSheetWorkflowRequest));
         }
 
@@ -27605,7 +27593,7 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="workflowId"></param>
         /// <param name="runSheetWorkflowRequest"></param>
-        private void AfterRunSheetWorkflowDefaultImplementation(IRunSheetWorkflowApiResponse apiResponseLocalVar, string teamId, string workflowId, Option<RunSheetWorkflowRequest> runSheetWorkflowRequest)
+        private void AfterRunSheetWorkflowDefaultImplementation(IRunSheetWorkflowApiResponse apiResponseLocalVar, string teamId, string workflowId, RunSheetWorkflowRequest runSheetWorkflowRequest)
         {
             bool suppressDefaultLog = false;
             AfterRunSheetWorkflow(ref suppressDefaultLog, apiResponseLocalVar, teamId, workflowId, runSheetWorkflowRequest);
@@ -27621,7 +27609,7 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="workflowId"></param>
         /// <param name="runSheetWorkflowRequest"></param>
-        partial void AfterRunSheetWorkflow(ref bool suppressDefaultLog, IRunSheetWorkflowApiResponse apiResponseLocalVar, string teamId, string workflowId, Option<RunSheetWorkflowRequest> runSheetWorkflowRequest);
+        partial void AfterRunSheetWorkflow(ref bool suppressDefaultLog, IRunSheetWorkflowApiResponse apiResponseLocalVar, string teamId, string workflowId, RunSheetWorkflowRequest runSheetWorkflowRequest);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -27632,7 +27620,7 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="workflowId"></param>
         /// <param name="runSheetWorkflowRequest"></param>
-        private void OnErrorRunSheetWorkflowDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, string workflowId, Option<RunSheetWorkflowRequest> runSheetWorkflowRequest)
+        private void OnErrorRunSheetWorkflowDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, string workflowId, RunSheetWorkflowRequest runSheetWorkflowRequest)
         {
             bool suppressDefaultLogLocalVar = false;
             OnErrorRunSheetWorkflow(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, teamId, workflowId, runSheetWorkflowRequest);
@@ -27650,17 +27638,17 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="workflowId"></param>
         /// <param name="runSheetWorkflowRequest"></param>
-        partial void OnErrorRunSheetWorkflow(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, string workflowId, Option<RunSheetWorkflowRequest> runSheetWorkflowRequest);
+        partial void OnErrorRunSheetWorkflow(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, string workflowId, RunSheetWorkflowRequest runSheetWorkflowRequest);
 
         /// <summary>
         /// Queue a spreadsheet workflow Queues writeback and returns 202, not completion. Supply a stable requestId to identify this workflow revision and request; omission creates a new request ID. Poll getIntegrationJob for completion.
         /// </summary>
         /// <param name="teamId"></param>
         /// <param name="workflowId"></param>
-        /// <param name="runSheetWorkflowRequest"> (optional)</param>
+        /// <param name="runSheetWorkflowRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IRunSheetWorkflowApiResponse"/>&gt;</returns>
-        public async Task<IRunSheetWorkflowApiResponse?> RunSheetWorkflowOrDefaultAsync(string teamId, string workflowId, Option<RunSheetWorkflowRequest> runSheetWorkflowRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IRunSheetWorkflowApiResponse?> RunSheetWorkflowOrDefaultAsync(string teamId, string workflowId, RunSheetWorkflowRequest runSheetWorkflowRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
@@ -27678,10 +27666,10 @@ namespace Reacon.Sdk.Api
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="workflowId"></param>
-        /// <param name="runSheetWorkflowRequest"> (optional)</param>
+        /// <param name="runSheetWorkflowRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IRunSheetWorkflowApiResponse"/>&gt;</returns>
-        public async Task<IRunSheetWorkflowApiResponse> RunSheetWorkflowAsync(string teamId, string workflowId, Option<RunSheetWorkflowRequest> runSheetWorkflowRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IRunSheetWorkflowApiResponse> RunSheetWorkflowAsync(string teamId, string workflowId, RunSheetWorkflowRequest runSheetWorkflowRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
@@ -27702,12 +27690,9 @@ namespace Reacon.Sdk.Api
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7BteamId%7D", Uri.EscapeDataString(teamId.ToString()));
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7BworkflowId%7D", Uri.EscapeDataString(workflowId.ToString()));
 
-                    if (runSheetWorkflowRequest.IsSet)
-                    {
-                      httpRequestMessageLocalVar.Content = (runSheetWorkflowRequest.Value as object) is Reacon.Sdk.Client.FileParameter fileParameterLocalVar
+                    httpRequestMessageLocalVar.Content = (runSheetWorkflowRequest as object) is Reacon.Sdk.Client.FileParameter fileParameterLocalVar
                         ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
-                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(runSheetWorkflowRequest.Value, _jsonSerializerOptions));
-                    }
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(runSheetWorkflowRequest, _jsonSerializerOptions));
 
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
                     ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await (ApiKeyProvider ?? throw new InvalidOperationException("Configure ApiKeyProvider for this operation")).GetAsync("X-API-Key", cancellationToken).ConfigureAwait(false);
@@ -29011,7 +28996,7 @@ namespace Reacon.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatStartAttioOAuth(ref string teamId, Option<StartAttioOAuthRequest> startAttioOAuthRequest);
+        partial void FormatStartAttioOAuth(ref string teamId, StartAttioOAuthRequest startAttioOAuthRequest);
 
         /// <summary>
         /// Validates the request parameters
@@ -29019,12 +29004,12 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="startAttioOAuthRequest"></param>
         /// <returns></returns>
-        private void ValidateStartAttioOAuth(string teamId, Option<StartAttioOAuthRequest> startAttioOAuthRequest)
+        private void ValidateStartAttioOAuth(string teamId, StartAttioOAuthRequest startAttioOAuthRequest)
         {
             if (teamId == null)
                 throw new ArgumentNullException(nameof(teamId));
 
-            if (startAttioOAuthRequest.IsSet && startAttioOAuthRequest.Value == null)
+            if (startAttioOAuthRequest == null)
                 throw new ArgumentNullException(nameof(startAttioOAuthRequest));
         }
 
@@ -29034,7 +29019,7 @@ namespace Reacon.Sdk.Api
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="teamId"></param>
         /// <param name="startAttioOAuthRequest"></param>
-        private void AfterStartAttioOAuthDefaultImplementation(IStartAttioOAuthApiResponse apiResponseLocalVar, string teamId, Option<StartAttioOAuthRequest> startAttioOAuthRequest)
+        private void AfterStartAttioOAuthDefaultImplementation(IStartAttioOAuthApiResponse apiResponseLocalVar, string teamId, StartAttioOAuthRequest startAttioOAuthRequest)
         {
             bool suppressDefaultLog = false;
             AfterStartAttioOAuth(ref suppressDefaultLog, apiResponseLocalVar, teamId, startAttioOAuthRequest);
@@ -29049,7 +29034,7 @@ namespace Reacon.Sdk.Api
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="teamId"></param>
         /// <param name="startAttioOAuthRequest"></param>
-        partial void AfterStartAttioOAuth(ref bool suppressDefaultLog, IStartAttioOAuthApiResponse apiResponseLocalVar, string teamId, Option<StartAttioOAuthRequest> startAttioOAuthRequest);
+        partial void AfterStartAttioOAuth(ref bool suppressDefaultLog, IStartAttioOAuthApiResponse apiResponseLocalVar, string teamId, StartAttioOAuthRequest startAttioOAuthRequest);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -29059,7 +29044,7 @@ namespace Reacon.Sdk.Api
         /// <param name="pathLocalVar"></param>
         /// <param name="teamId"></param>
         /// <param name="startAttioOAuthRequest"></param>
-        private void OnErrorStartAttioOAuthDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, Option<StartAttioOAuthRequest> startAttioOAuthRequest)
+        private void OnErrorStartAttioOAuthDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, StartAttioOAuthRequest startAttioOAuthRequest)
         {
             bool suppressDefaultLogLocalVar = false;
             OnErrorStartAttioOAuth(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, teamId, startAttioOAuthRequest);
@@ -29076,16 +29061,16 @@ namespace Reacon.Sdk.Api
         /// <param name="pathLocalVar"></param>
         /// <param name="teamId"></param>
         /// <param name="startAttioOAuthRequest"></param>
-        partial void OnErrorStartAttioOAuth(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, Option<StartAttioOAuthRequest> startAttioOAuthRequest);
+        partial void OnErrorStartAttioOAuth(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, StartAttioOAuthRequest startAttioOAuthRequest);
 
         /// <summary>
         /// Start Attio authorization Creates an authorization transaction and returns its URL and expiry. Complete consent in a browser.
         /// </summary>
         /// <param name="teamId"></param>
-        /// <param name="startAttioOAuthRequest"> (optional)</param>
+        /// <param name="startAttioOAuthRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IStartAttioOAuthApiResponse"/>&gt;</returns>
-        public async Task<IStartAttioOAuthApiResponse?> StartAttioOAuthOrDefaultAsync(string teamId, Option<StartAttioOAuthRequest> startAttioOAuthRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IStartAttioOAuthApiResponse?> StartAttioOAuthOrDefaultAsync(string teamId, StartAttioOAuthRequest startAttioOAuthRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
@@ -29102,10 +29087,10 @@ namespace Reacon.Sdk.Api
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
-        /// <param name="startAttioOAuthRequest"> (optional)</param>
+        /// <param name="startAttioOAuthRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IStartAttioOAuthApiResponse"/>&gt;</returns>
-        public async Task<IStartAttioOAuthApiResponse> StartAttioOAuthAsync(string teamId, Option<StartAttioOAuthRequest> startAttioOAuthRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IStartAttioOAuthApiResponse> StartAttioOAuthAsync(string teamId, StartAttioOAuthRequest startAttioOAuthRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
@@ -29125,12 +29110,9 @@ namespace Reacon.Sdk.Api
                         : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/v1/teams/{teamId}/integrations/attio/oauth/start");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7BteamId%7D", Uri.EscapeDataString(teamId.ToString()));
 
-                    if (startAttioOAuthRequest.IsSet)
-                    {
-                      httpRequestMessageLocalVar.Content = (startAttioOAuthRequest.Value as object) is Reacon.Sdk.Client.FileParameter fileParameterLocalVar
+                    httpRequestMessageLocalVar.Content = (startAttioOAuthRequest as object) is Reacon.Sdk.Client.FileParameter fileParameterLocalVar
                         ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
-                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(startAttioOAuthRequest.Value, _jsonSerializerOptions));
-                    }
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(startAttioOAuthRequest, _jsonSerializerOptions));
 
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
                     ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await (ApiKeyProvider ?? throw new InvalidOperationException("Configure ApiKeyProvider for this operation")).GetAsync("X-API-Key", cancellationToken).ConfigureAwait(false);
@@ -29699,7 +29681,7 @@ namespace Reacon.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatStartGoogleSheetsOAuth(ref string teamId, Option<StartGoogleSheetsOAuthRequest> startGoogleSheetsOAuthRequest);
+        partial void FormatStartGoogleSheetsOAuth(ref string teamId, StartGoogleSheetsOAuthRequest startGoogleSheetsOAuthRequest);
 
         /// <summary>
         /// Validates the request parameters
@@ -29707,12 +29689,12 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="startGoogleSheetsOAuthRequest"></param>
         /// <returns></returns>
-        private void ValidateStartGoogleSheetsOAuth(string teamId, Option<StartGoogleSheetsOAuthRequest> startGoogleSheetsOAuthRequest)
+        private void ValidateStartGoogleSheetsOAuth(string teamId, StartGoogleSheetsOAuthRequest startGoogleSheetsOAuthRequest)
         {
             if (teamId == null)
                 throw new ArgumentNullException(nameof(teamId));
 
-            if (startGoogleSheetsOAuthRequest.IsSet && startGoogleSheetsOAuthRequest.Value == null)
+            if (startGoogleSheetsOAuthRequest == null)
                 throw new ArgumentNullException(nameof(startGoogleSheetsOAuthRequest));
         }
 
@@ -29722,7 +29704,7 @@ namespace Reacon.Sdk.Api
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="teamId"></param>
         /// <param name="startGoogleSheetsOAuthRequest"></param>
-        private void AfterStartGoogleSheetsOAuthDefaultImplementation(IStartGoogleSheetsOAuthApiResponse apiResponseLocalVar, string teamId, Option<StartGoogleSheetsOAuthRequest> startGoogleSheetsOAuthRequest)
+        private void AfterStartGoogleSheetsOAuthDefaultImplementation(IStartGoogleSheetsOAuthApiResponse apiResponseLocalVar, string teamId, StartGoogleSheetsOAuthRequest startGoogleSheetsOAuthRequest)
         {
             bool suppressDefaultLog = false;
             AfterStartGoogleSheetsOAuth(ref suppressDefaultLog, apiResponseLocalVar, teamId, startGoogleSheetsOAuthRequest);
@@ -29737,7 +29719,7 @@ namespace Reacon.Sdk.Api
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="teamId"></param>
         /// <param name="startGoogleSheetsOAuthRequest"></param>
-        partial void AfterStartGoogleSheetsOAuth(ref bool suppressDefaultLog, IStartGoogleSheetsOAuthApiResponse apiResponseLocalVar, string teamId, Option<StartGoogleSheetsOAuthRequest> startGoogleSheetsOAuthRequest);
+        partial void AfterStartGoogleSheetsOAuth(ref bool suppressDefaultLog, IStartGoogleSheetsOAuthApiResponse apiResponseLocalVar, string teamId, StartGoogleSheetsOAuthRequest startGoogleSheetsOAuthRequest);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -29747,7 +29729,7 @@ namespace Reacon.Sdk.Api
         /// <param name="pathLocalVar"></param>
         /// <param name="teamId"></param>
         /// <param name="startGoogleSheetsOAuthRequest"></param>
-        private void OnErrorStartGoogleSheetsOAuthDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, Option<StartGoogleSheetsOAuthRequest> startGoogleSheetsOAuthRequest)
+        private void OnErrorStartGoogleSheetsOAuthDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, StartGoogleSheetsOAuthRequest startGoogleSheetsOAuthRequest)
         {
             bool suppressDefaultLogLocalVar = false;
             OnErrorStartGoogleSheetsOAuth(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, teamId, startGoogleSheetsOAuthRequest);
@@ -29764,16 +29746,16 @@ namespace Reacon.Sdk.Api
         /// <param name="pathLocalVar"></param>
         /// <param name="teamId"></param>
         /// <param name="startGoogleSheetsOAuthRequest"></param>
-        partial void OnErrorStartGoogleSheetsOAuth(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, Option<StartGoogleSheetsOAuthRequest> startGoogleSheetsOAuthRequest);
+        partial void OnErrorStartGoogleSheetsOAuth(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, StartGoogleSheetsOAuthRequest startGoogleSheetsOAuthRequest);
 
         /// <summary>
         /// Start Google Sheets authorization Creates a short-lived authorization transaction. Open authorizationUrl in a browser to complete provider consent before using the resulting connection.
         /// </summary>
         /// <param name="teamId"></param>
-        /// <param name="startGoogleSheetsOAuthRequest"> (optional)</param>
+        /// <param name="startGoogleSheetsOAuthRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IStartGoogleSheetsOAuthApiResponse"/>&gt;</returns>
-        public async Task<IStartGoogleSheetsOAuthApiResponse?> StartGoogleSheetsOAuthOrDefaultAsync(string teamId, Option<StartGoogleSheetsOAuthRequest> startGoogleSheetsOAuthRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IStartGoogleSheetsOAuthApiResponse?> StartGoogleSheetsOAuthOrDefaultAsync(string teamId, StartGoogleSheetsOAuthRequest startGoogleSheetsOAuthRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
@@ -29790,10 +29772,10 @@ namespace Reacon.Sdk.Api
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
-        /// <param name="startGoogleSheetsOAuthRequest"> (optional)</param>
+        /// <param name="startGoogleSheetsOAuthRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IStartGoogleSheetsOAuthApiResponse"/>&gt;</returns>
-        public async Task<IStartGoogleSheetsOAuthApiResponse> StartGoogleSheetsOAuthAsync(string teamId, Option<StartGoogleSheetsOAuthRequest> startGoogleSheetsOAuthRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IStartGoogleSheetsOAuthApiResponse> StartGoogleSheetsOAuthAsync(string teamId, StartGoogleSheetsOAuthRequest startGoogleSheetsOAuthRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
@@ -29813,12 +29795,9 @@ namespace Reacon.Sdk.Api
                         : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/v1/teams/{teamId}/integrations/google-sheets/oauth/start");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7BteamId%7D", Uri.EscapeDataString(teamId.ToString()));
 
-                    if (startGoogleSheetsOAuthRequest.IsSet)
-                    {
-                      httpRequestMessageLocalVar.Content = (startGoogleSheetsOAuthRequest.Value as object) is Reacon.Sdk.Client.FileParameter fileParameterLocalVar
+                    httpRequestMessageLocalVar.Content = (startGoogleSheetsOAuthRequest as object) is Reacon.Sdk.Client.FileParameter fileParameterLocalVar
                         ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
-                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(startGoogleSheetsOAuthRequest.Value, _jsonSerializerOptions));
-                    }
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(startGoogleSheetsOAuthRequest, _jsonSerializerOptions));
 
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
                     ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await (ApiKeyProvider ?? throw new InvalidOperationException("Configure ApiKeyProvider for this operation")).GetAsync("X-API-Key", cancellationToken).ConfigureAwait(false);
@@ -30387,7 +30366,7 @@ namespace Reacon.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatStartIntegrationOAuth(ref string teamId, ref string provider, Option<StartIntegrationOAuthRequest> startIntegrationOAuthRequest);
+        partial void FormatStartIntegrationOAuth(ref string teamId, ref string provider, StartIntegrationOAuthRequest startIntegrationOAuthRequest);
 
         /// <summary>
         /// Validates the request parameters
@@ -30396,7 +30375,7 @@ namespace Reacon.Sdk.Api
         /// <param name="provider"></param>
         /// <param name="startIntegrationOAuthRequest"></param>
         /// <returns></returns>
-        private void ValidateStartIntegrationOAuth(string teamId, string provider, Option<StartIntegrationOAuthRequest> startIntegrationOAuthRequest)
+        private void ValidateStartIntegrationOAuth(string teamId, string provider, StartIntegrationOAuthRequest startIntegrationOAuthRequest)
         {
             if (teamId == null)
                 throw new ArgumentNullException(nameof(teamId));
@@ -30404,7 +30383,7 @@ namespace Reacon.Sdk.Api
             if (provider == null)
                 throw new ArgumentNullException(nameof(provider));
 
-            if (startIntegrationOAuthRequest.IsSet && startIntegrationOAuthRequest.Value == null)
+            if (startIntegrationOAuthRequest == null)
                 throw new ArgumentNullException(nameof(startIntegrationOAuthRequest));
         }
 
@@ -30415,7 +30394,7 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="provider"></param>
         /// <param name="startIntegrationOAuthRequest"></param>
-        private void AfterStartIntegrationOAuthDefaultImplementation(IStartIntegrationOAuthApiResponse apiResponseLocalVar, string teamId, string provider, Option<StartIntegrationOAuthRequest> startIntegrationOAuthRequest)
+        private void AfterStartIntegrationOAuthDefaultImplementation(IStartIntegrationOAuthApiResponse apiResponseLocalVar, string teamId, string provider, StartIntegrationOAuthRequest startIntegrationOAuthRequest)
         {
             bool suppressDefaultLog = false;
             AfterStartIntegrationOAuth(ref suppressDefaultLog, apiResponseLocalVar, teamId, provider, startIntegrationOAuthRequest);
@@ -30431,7 +30410,7 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="provider"></param>
         /// <param name="startIntegrationOAuthRequest"></param>
-        partial void AfterStartIntegrationOAuth(ref bool suppressDefaultLog, IStartIntegrationOAuthApiResponse apiResponseLocalVar, string teamId, string provider, Option<StartIntegrationOAuthRequest> startIntegrationOAuthRequest);
+        partial void AfterStartIntegrationOAuth(ref bool suppressDefaultLog, IStartIntegrationOAuthApiResponse apiResponseLocalVar, string teamId, string provider, StartIntegrationOAuthRequest startIntegrationOAuthRequest);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -30442,7 +30421,7 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="provider"></param>
         /// <param name="startIntegrationOAuthRequest"></param>
-        private void OnErrorStartIntegrationOAuthDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, string provider, Option<StartIntegrationOAuthRequest> startIntegrationOAuthRequest)
+        private void OnErrorStartIntegrationOAuthDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, string provider, StartIntegrationOAuthRequest startIntegrationOAuthRequest)
         {
             bool suppressDefaultLogLocalVar = false;
             OnErrorStartIntegrationOAuth(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, teamId, provider, startIntegrationOAuthRequest);
@@ -30460,17 +30439,17 @@ namespace Reacon.Sdk.Api
         /// <param name="teamId"></param>
         /// <param name="provider"></param>
         /// <param name="startIntegrationOAuthRequest"></param>
-        partial void OnErrorStartIntegrationOAuth(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, string provider, Option<StartIntegrationOAuthRequest> startIntegrationOAuthRequest);
+        partial void OnErrorStartIntegrationOAuth(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, string provider, StartIntegrationOAuthRequest startIntegrationOAuthRequest);
 
         /// <summary>
         /// Start provider authorization Starts authorization for the supported provider. Complete consent at authorizationUrl before configuring the connection. Provider-specific authorizationServer and resourceUrl inputs are validated by the server.
         /// </summary>
         /// <param name="teamId"></param>
         /// <param name="provider"></param>
-        /// <param name="startIntegrationOAuthRequest"> (optional)</param>
+        /// <param name="startIntegrationOAuthRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IStartIntegrationOAuthApiResponse"/>&gt;</returns>
-        public async Task<IStartIntegrationOAuthApiResponse?> StartIntegrationOAuthOrDefaultAsync(string teamId, string provider, Option<StartIntegrationOAuthRequest> startIntegrationOAuthRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IStartIntegrationOAuthApiResponse?> StartIntegrationOAuthOrDefaultAsync(string teamId, string provider, StartIntegrationOAuthRequest startIntegrationOAuthRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
@@ -30488,10 +30467,10 @@ namespace Reacon.Sdk.Api
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="provider"></param>
-        /// <param name="startIntegrationOAuthRequest"> (optional)</param>
+        /// <param name="startIntegrationOAuthRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IStartIntegrationOAuthApiResponse"/>&gt;</returns>
-        public async Task<IStartIntegrationOAuthApiResponse> StartIntegrationOAuthAsync(string teamId, string provider, Option<StartIntegrationOAuthRequest> startIntegrationOAuthRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IStartIntegrationOAuthApiResponse> StartIntegrationOAuthAsync(string teamId, string provider, StartIntegrationOAuthRequest startIntegrationOAuthRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
@@ -30512,12 +30491,9 @@ namespace Reacon.Sdk.Api
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7BteamId%7D", Uri.EscapeDataString(teamId.ToString()));
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bprovider%7D", Uri.EscapeDataString(provider.ToString()));
 
-                    if (startIntegrationOAuthRequest.IsSet)
-                    {
-                      httpRequestMessageLocalVar.Content = (startIntegrationOAuthRequest.Value as object) is Reacon.Sdk.Client.FileParameter fileParameterLocalVar
+                    httpRequestMessageLocalVar.Content = (startIntegrationOAuthRequest as object) is Reacon.Sdk.Client.FileParameter fileParameterLocalVar
                         ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
-                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(startIntegrationOAuthRequest.Value, _jsonSerializerOptions));
-                    }
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(startIntegrationOAuthRequest, _jsonSerializerOptions));
 
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
                     ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await (ApiKeyProvider ?? throw new InvalidOperationException("Configure ApiKeyProvider for this operation")).GetAsync("X-API-Key", cancellationToken).ConfigureAwait(false);

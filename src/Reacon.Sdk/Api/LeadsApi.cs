@@ -187,10 +187,10 @@ namespace Reacon.Sdk.Api
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="leadId"></param>
-        /// <param name="updateLeadRequest"> (optional)</param>
+        /// <param name="updateLeadRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IUpdateLeadApiResponse"/>&gt;</returns>
-        Task<IUpdateLeadApiResponse> UpdateLeadAsync(string leadId, Option<UpdateLeadRequest> updateLeadRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IUpdateLeadApiResponse> UpdateLeadAsync(string leadId, UpdateLeadRequest updateLeadRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update a lead
@@ -199,10 +199,10 @@ namespace Reacon.Sdk.Api
         /// Updates a lead visible to the authenticated team and returns the updated lead envelope. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
         /// </remarks>
         /// <param name="leadId"></param>
-        /// <param name="updateLeadRequest"> (optional)</param>
+        /// <param name="updateLeadRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IUpdateLeadApiResponse"/>?&gt;</returns>
-        Task<IUpdateLeadApiResponse?> UpdateLeadOrDefaultAsync(string leadId, Option<UpdateLeadRequest> updateLeadRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IUpdateLeadApiResponse?> UpdateLeadOrDefaultAsync(string leadId, UpdateLeadRequest updateLeadRequest, System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>
@@ -3838,7 +3838,7 @@ namespace Reacon.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatUpdateLead(ref string leadId, Option<UpdateLeadRequest> updateLeadRequest);
+        partial void FormatUpdateLead(ref string leadId, UpdateLeadRequest updateLeadRequest);
 
         /// <summary>
         /// Validates the request parameters
@@ -3846,12 +3846,12 @@ namespace Reacon.Sdk.Api
         /// <param name="leadId"></param>
         /// <param name="updateLeadRequest"></param>
         /// <returns></returns>
-        private void ValidateUpdateLead(string leadId, Option<UpdateLeadRequest> updateLeadRequest)
+        private void ValidateUpdateLead(string leadId, UpdateLeadRequest updateLeadRequest)
         {
             if (leadId == null)
                 throw new ArgumentNullException(nameof(leadId));
 
-            if (updateLeadRequest.IsSet && updateLeadRequest.Value == null)
+            if (updateLeadRequest == null)
                 throw new ArgumentNullException(nameof(updateLeadRequest));
         }
 
@@ -3861,7 +3861,7 @@ namespace Reacon.Sdk.Api
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="leadId"></param>
         /// <param name="updateLeadRequest"></param>
-        private void AfterUpdateLeadDefaultImplementation(IUpdateLeadApiResponse apiResponseLocalVar, string leadId, Option<UpdateLeadRequest> updateLeadRequest)
+        private void AfterUpdateLeadDefaultImplementation(IUpdateLeadApiResponse apiResponseLocalVar, string leadId, UpdateLeadRequest updateLeadRequest)
         {
             bool suppressDefaultLog = false;
             AfterUpdateLead(ref suppressDefaultLog, apiResponseLocalVar, leadId, updateLeadRequest);
@@ -3876,7 +3876,7 @@ namespace Reacon.Sdk.Api
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="leadId"></param>
         /// <param name="updateLeadRequest"></param>
-        partial void AfterUpdateLead(ref bool suppressDefaultLog, IUpdateLeadApiResponse apiResponseLocalVar, string leadId, Option<UpdateLeadRequest> updateLeadRequest);
+        partial void AfterUpdateLead(ref bool suppressDefaultLog, IUpdateLeadApiResponse apiResponseLocalVar, string leadId, UpdateLeadRequest updateLeadRequest);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -3886,7 +3886,7 @@ namespace Reacon.Sdk.Api
         /// <param name="pathLocalVar"></param>
         /// <param name="leadId"></param>
         /// <param name="updateLeadRequest"></param>
-        private void OnErrorUpdateLeadDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string leadId, Option<UpdateLeadRequest> updateLeadRequest)
+        private void OnErrorUpdateLeadDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string leadId, UpdateLeadRequest updateLeadRequest)
         {
             bool suppressDefaultLogLocalVar = false;
             OnErrorUpdateLead(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, leadId, updateLeadRequest);
@@ -3903,16 +3903,16 @@ namespace Reacon.Sdk.Api
         /// <param name="pathLocalVar"></param>
         /// <param name="leadId"></param>
         /// <param name="updateLeadRequest"></param>
-        partial void OnErrorUpdateLead(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string leadId, Option<UpdateLeadRequest> updateLeadRequest);
+        partial void OnErrorUpdateLead(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string leadId, UpdateLeadRequest updateLeadRequest);
 
         /// <summary>
         /// Update a lead Updates a lead visible to the authenticated team and returns the updated lead envelope. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
         /// </summary>
         /// <param name="leadId"></param>
-        /// <param name="updateLeadRequest"> (optional)</param>
+        /// <param name="updateLeadRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IUpdateLeadApiResponse"/>&gt;</returns>
-        public async Task<IUpdateLeadApiResponse?> UpdateLeadOrDefaultAsync(string leadId, Option<UpdateLeadRequest> updateLeadRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IUpdateLeadApiResponse?> UpdateLeadOrDefaultAsync(string leadId, UpdateLeadRequest updateLeadRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
@@ -3929,10 +3929,10 @@ namespace Reacon.Sdk.Api
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="leadId"></param>
-        /// <param name="updateLeadRequest"> (optional)</param>
+        /// <param name="updateLeadRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IUpdateLeadApiResponse"/>&gt;</returns>
-        public async Task<IUpdateLeadApiResponse> UpdateLeadAsync(string leadId, Option<UpdateLeadRequest> updateLeadRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IUpdateLeadApiResponse> UpdateLeadAsync(string leadId, UpdateLeadRequest updateLeadRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
@@ -3952,12 +3952,9 @@ namespace Reacon.Sdk.Api
                         : string.Concat(new Uri(ClientUtils.BASE_ADDRESS).AbsolutePath.TrimEnd('/'), "/v1/leads/{leadId}/update");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7BleadId%7D", Uri.EscapeDataString(leadId.ToString()));
 
-                    if (updateLeadRequest.IsSet)
-                    {
-                      httpRequestMessageLocalVar.Content = (updateLeadRequest.Value as object) is Reacon.Sdk.Client.FileParameter fileParameterLocalVar
+                    httpRequestMessageLocalVar.Content = (updateLeadRequest as object) is Reacon.Sdk.Client.FileParameter fileParameterLocalVar
                         ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
-                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(updateLeadRequest.Value, _jsonSerializerOptions));
-                    }
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(updateLeadRequest, _jsonSerializerOptions));
 
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
                     ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await (ApiKeyProvider ?? throw new InvalidOperationException("Configure ApiKeyProvider for this operation")).GetAsync("X-API-Key", cancellationToken).ConfigureAwait(false);
