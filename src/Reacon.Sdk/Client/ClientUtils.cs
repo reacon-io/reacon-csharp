@@ -198,6 +198,8 @@ namespace Reacon.Sdk.Client
                 return MailCadenceWorkflowExperiment.AssignmentUnitEnumToJsonValue(mailCadenceWorkflowExperimentAssignmentUnitEnum);
             if (obj is MailConversationEntryLastErrorAnyOf.OutcomeEnum mailConversationEntryLastErrorAnyOfOutcomeEnum)
                 return MailConversationEntryLastErrorAnyOf.OutcomeEnumToJsonValue(mailConversationEntryLastErrorAnyOfOutcomeEnum);
+            if (obj is MailConversationEntryLastErrorAnyOf.ScopeEnum mailConversationEntryLastErrorAnyOfScopeEnum)
+                return MailConversationEntryLastErrorAnyOf.ScopeEnumToJsonValue(mailConversationEntryLastErrorAnyOfScopeEnum);
             if (obj is MailConversationEntryLastErrorAnyOf1.OutcomeEnum mailConversationEntryLastErrorAnyOf1OutcomeEnum)
                 return MailConversationEntryLastErrorAnyOf1.OutcomeEnumToJsonValue(mailConversationEntryLastErrorAnyOf1OutcomeEnum);
             if (obj is MailConversationEntryLastErrorAnyOf2.OutcomeEnum mailConversationEntryLastErrorAnyOf2OutcomeEnum)

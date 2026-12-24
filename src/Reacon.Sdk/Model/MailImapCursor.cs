@@ -36,12 +36,14 @@ namespace Reacon.Sdk.Model
         /// <param name="lastUid">lastUid</param>
         /// <param name="mailboxPath">mailboxPath</param>
         /// <param name="uidValidity">uidValidity</param>
+        /// <param name="skipped">skipped</param>
         [JsonConstructor]
-        public MailImapCursor(decimal lastUid, string mailboxPath, string uidValidity)
+        public MailImapCursor(decimal lastUid, string mailboxPath, string uidValidity, Option<MailImapSkippedMessages?> skipped = default)
         {
             LastUid = lastUid;
             MailboxPath = mailboxPath;
             UidValidity = uidValidity;
+            SkippedOption = skipped;
             OnCreated();
         }
 
@@ -66,6 +68,19 @@ namespace Reacon.Sdk.Model
         public string UidValidity { get; set; }
 
         /// <summary>
+        /// Used to track the state of Skipped
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<MailImapSkippedMessages?> SkippedOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets Skipped
+        /// </summary>
+        [JsonPropertyName("skipped")]
+        public MailImapSkippedMessages? Skipped { get { return this.SkippedOption.Value; } set { this.SkippedOption = new(value); } }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -82,6 +97,7 @@ namespace Reacon.Sdk.Model
             sb.Append("  LastUid: ").Append(LastUid).Append("\n");
             sb.Append("  MailboxPath: ").Append(MailboxPath).Append("\n");
             sb.Append("  UidValidity: ").Append(UidValidity).Append("\n");
+            sb.Append("  Skipped: ").Append(Skipped).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -134,6 +150,7 @@ namespace Reacon.Sdk.Model
             Option<decimal?> lastUid = default;
             Option<string?> mailboxPath = default;
             Option<string?> uidValidity = default;
+            Option<MailImapSkippedMessages?> skipped = default;
 
             while (utf8JsonReader.Read())
             {
@@ -158,6 +175,9 @@ namespace Reacon.Sdk.Model
                             break;
                         case "uidValidity":
                             uidValidity = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "skipped":
+                            skipped = new Option<MailImapSkippedMessages?>(JsonSerializer.Deserialize<MailImapSkippedMessages>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         default:
                             using (var reaconUnknownValue = JsonDocument.ParseValue(ref utf8JsonReader))
@@ -185,7 +205,10 @@ namespace Reacon.Sdk.Model
             if (uidValidity.IsSet && uidValidity.Value == null)
                 throw new ArgumentNullException(nameof(uidValidity), "Property is not nullable for class MailImapCursor.");
 
-            var reaconModelResult = new MailImapCursor(lastUid.Value!.Value!, mailboxPath.Value!, uidValidity.Value!);
+            if (skipped.IsSet && skipped.Value == null)
+                throw new ArgumentNullException(nameof(skipped), "Property is not nullable for class MailImapCursor.");
+
+            var reaconModelResult = new MailImapCursor(lastUid.Value!.Value!, mailboxPath.Value!, uidValidity.Value!, skipped);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -220,15 +243,24 @@ namespace Reacon.Sdk.Model
             if (mailImapCursor.UidValidity == null)
                 throw new ArgumentNullException(nameof(mailImapCursor.UidValidity), "Property is required for class MailImapCursor.");
 
+            if (mailImapCursor.SkippedOption.IsSet && mailImapCursor.Skipped == null)
+                throw new ArgumentNullException(nameof(mailImapCursor.Skipped), "Property is required for class MailImapCursor.");
+
             writer.WriteNumber("lastUid", mailImapCursor.LastUid);
 
             writer.WriteString("mailboxPath", mailImapCursor.MailboxPath);
 
             writer.WriteString("uidValidity", mailImapCursor.UidValidity);
 
+            if (mailImapCursor.SkippedOption.IsSet)
+            {
+                writer.WritePropertyName("skipped");
+                JsonSerializer.Serialize(writer, mailImapCursor.Skipped, jsonSerializerOptions);
+            }
+
             foreach (var property in mailImapCursor.AdditionalProperties)
             {
-                if (property.Key == "lastUid" || property.Key == "mailboxPath" || property.Key == "uidValidity") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "lastUid" || property.Key == "mailboxPath" || property.Key == "uidValidity" || property.Key == "skipped") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }

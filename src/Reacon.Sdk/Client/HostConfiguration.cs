@@ -301,6 +301,8 @@ namespace Reacon.Sdk.Client
             _jsonOptions.Converters.Add(new MailGetWebhooksResponse200JsonConverter());
             _jsonOptions.Converters.Add(new MailGetWebhooksResponse200SubscriptionsInnerJsonConverter());
             _jsonOptions.Converters.Add(new MailImapCursorJsonConverter());
+            _jsonOptions.Converters.Add(new MailImapSkippedMessagesJsonConverter());
+            _jsonOptions.Converters.Add(new MailImapSkippedMessagesRecentInnerJsonConverter());
             _jsonOptions.Converters.Add(new MailInboxMessageRecordJsonConverter());
             _jsonOptions.Converters.Add(new MailMailAddressJsonConverter());
             _jsonOptions.Converters.Add(new MailMailAttachmentReferenceJsonConverter());
