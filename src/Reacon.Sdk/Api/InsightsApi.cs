@@ -42,7 +42,7 @@ namespace Reacon.Sdk.Api
         /// Extract insights associated with an email
         /// </summary>
         /// <remarks>
-        /// Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+        /// Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="email"></param>
@@ -54,7 +54,7 @@ namespace Reacon.Sdk.Api
         /// Extract insights associated with an email
         /// </summary>
         /// <remarks>
-        /// Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+        /// Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
         /// </remarks>
         /// <param name="email"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -65,7 +65,7 @@ namespace Reacon.Sdk.Api
     /// <summary>
     /// The <see cref="IGetEmailInsightsApiResponse"/>
     /// </summary>
-    public interface IGetEmailInsightsApiResponse : Reacon.Sdk.Client.IApiResponse, IOk<Reacon.Sdk.Model.InsightsResponse?>, IBadRequest<Reacon.Sdk.Model.ApiError?>, IUnauthorized<Reacon.Sdk.Model.ApiError?>, IForbidden<Reacon.Sdk.Model.ApiError?>, ITooManyRequests<Reacon.Sdk.Model.ApiError?>, IInternalServerError<Reacon.Sdk.Model.ApiError?>, IDefault<Reacon.Sdk.Model.ApiError?>
+    public interface IGetEmailInsightsApiResponse : Reacon.Sdk.Client.IApiResponse, IOk<Reacon.Sdk.Model.InsightsResponse?>, IBadRequest<Reacon.Sdk.Model.ApiError?>, IUnauthorized<Reacon.Sdk.Model.ApiError?>, IPaymentRequired<Reacon.Sdk.Model.ApiError?>, IForbidden<Reacon.Sdk.Model.ApiError?>, ITooManyRequests<Reacon.Sdk.Model.ApiError?>, IInternalServerError<Reacon.Sdk.Model.ApiError?>, IDefault<Reacon.Sdk.Model.ApiError?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -84,6 +84,12 @@ namespace Reacon.Sdk.Api
         /// </summary>
         /// <returns></returns>
         bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 402 PaymentRequired
+        /// </summary>
+        /// <returns></returns>
+        bool IsPaymentRequired { get; }
 
         /// <summary>
         /// Returns true if the response is 403 Forbidden
@@ -244,7 +250,7 @@ namespace Reacon.Sdk.Api
         partial void OnErrorGetEmailInsights(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string email);
 
         /// <summary>
-        /// Extract insights associated with an email Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+        /// Extract insights associated with an email Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
         /// </summary>
         /// <param name="email"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -262,7 +268,7 @@ namespace Reacon.Sdk.Api
         }
 
         /// <summary>
-        /// Extract insights associated with an email Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+        /// Extract insights associated with an email Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="email"></param>
@@ -536,6 +542,56 @@ namespace Reacon.Sdk.Api
             }
 
             /// <summary>
+            /// Returns true if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public bool IsPaymentRequired => 402 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public Reacon.Sdk.Model.ApiError? PaymentRequired()
+            {
+                bool suppressDefault = false;
+                Reacon.Sdk.Model.ApiError? result = null;
+                OnPaymentRequired(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultPaymentRequired();
+                return result;
+            }
+
+            private Reacon.Sdk.Model.ApiError? DefaultPaymentRequired()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsPaymentRequired
+                    ? System.Text.Json.JsonSerializer.Deserialize<Reacon.Sdk.Model.ApiError>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnPaymentRequired(ref bool suppressDefault, ref Reacon.Sdk.Model.ApiError? result);
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryPaymentRequired([NotNullWhen(true)]out Reacon.Sdk.Model.ApiError? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = PaymentRequired();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)402);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
             /// Returns true if the response is 403 Forbidden
             /// </summary>
             /// <returns></returns>
@@ -689,7 +745,7 @@ namespace Reacon.Sdk.Api
             /// Returns true if the response is the default response type
             /// </summary>
             /// <returns></returns>
-            public bool IsDefault => !IsOk && !IsBadRequest && !IsUnauthorized && !IsForbidden && !IsTooManyRequests && !IsInternalServerError;
+            public bool IsDefault => !IsOk && !IsBadRequest && !IsUnauthorized && !IsPaymentRequired && !IsForbidden && !IsTooManyRequests && !IsInternalServerError;
 
             /// <summary>
             /// Deserializes the response if the response is 0 Default

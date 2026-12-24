@@ -37,13 +37,15 @@ namespace Reacon.Sdk.Model
         /// <param name="message">message</param>
         /// <param name="outcome">outcome</param>
         /// <param name="retryAfterMs">retryAfterMs</param>
+        /// <param name="scope">&#x60;sender&#x60;: the sending account (sign-in, permission, provider rate limit) or our own lookup of it failed, nothing about this message or its recipient. The engine keeps the message waiting and never spends one of its attempts on it. Not stored with the message.</param>
         [JsonConstructor]
-        public MailConversationEntryLastErrorAnyOf(string code, string message, OutcomeEnum outcome, Option<decimal?> retryAfterMs = default)
+        public MailConversationEntryLastErrorAnyOf(string code, string message, OutcomeEnum outcome, Option<decimal?> retryAfterMs = default, Option<ScopeEnum?> scope = default)
         {
             Code = code;
             Message = message;
             Outcome = outcome;
             RetryAfterMsOption = retryAfterMs;
+            ScopeOption = scope;
             OnCreated();
         }
 
@@ -108,6 +110,73 @@ namespace Reacon.Sdk.Model
         public OutcomeEnum Outcome { get; set; }
 
         /// <summary>
+        /// &#x60;sender&#x60;: the sending account (sign-in, permission, provider rate limit) or our own lookup of it failed, nothing about this message or its recipient. The engine keeps the message waiting and never spends one of its attempts on it. Not stored with the message.
+        /// </summary>
+        /// <value>&#x60;sender&#x60;: the sending account (sign-in, permission, provider rate limit) or our own lookup of it failed, nothing about this message or its recipient. The engine keeps the message waiting and never spends one of its attempts on it. Not stored with the message.</value>
+        public enum ScopeEnum
+        {
+            /// <summary>
+            /// Enum Sender for value: sender
+            /// </summary>
+            Sender = 1
+        }
+
+        /// <summary>
+        /// Returns a <see cref="ScopeEnum"/>
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public static ScopeEnum ScopeEnumFromString(string value)
+        {
+            if (value.Equals("sender"))
+                return ScopeEnum.Sender;
+
+            throw new NotImplementedException($"Could not convert value to type ScopeEnum: '{value}'");
+        }
+
+        /// <summary>
+        /// Returns a <see cref="ScopeEnum"/>
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public static ScopeEnum? ScopeEnumFromStringOrDefault(string value)
+        {
+            if (value.Equals("sender"))
+                return ScopeEnum.Sender;
+
+            return null;
+        }
+
+        /// <summary>
+        /// Converts the <see cref="ScopeEnum"/> to the json value
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public static string ScopeEnumToJsonValue(ScopeEnum? value)
+        {
+            if (value == ScopeEnum.Sender)
+                return "sender";
+
+            throw new NotImplementedException($"Value could not be handled: '{value}'");
+        }
+
+        /// <summary>
+        /// Used to track the state of Scope
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<ScopeEnum?> ScopeOption { get; private set; }
+
+        /// <summary>
+        /// &#x60;sender&#x60;: the sending account (sign-in, permission, provider rate limit) or our own lookup of it failed, nothing about this message or its recipient. The engine keeps the message waiting and never spends one of its attempts on it. Not stored with the message.
+        /// </summary>
+        /// <value>&#x60;sender&#x60;: the sending account (sign-in, permission, provider rate limit) or our own lookup of it failed, nothing about this message or its recipient. The engine keeps the message waiting and never spends one of its attempts on it. Not stored with the message.</value>
+        [JsonPropertyName("scope")]
+        public ScopeEnum? Scope { get { return this.ScopeOption.Value; } set { this.ScopeOption = new(value); } }
+
+        /// <summary>
         /// Gets or Sets Code
         /// </summary>
         [JsonPropertyName("code")]
@@ -150,6 +219,7 @@ namespace Reacon.Sdk.Model
             sb.Append("  Message: ").Append(Message).Append("\n");
             sb.Append("  Outcome: ").Append(Outcome).Append("\n");
             sb.Append("  RetryAfterMs: ").Append(RetryAfterMs).Append("\n");
+            sb.Append("  Scope: ").Append(Scope).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -203,6 +273,7 @@ namespace Reacon.Sdk.Model
             Option<string?> message = default;
             Option<MailConversationEntryLastErrorAnyOf.OutcomeEnum?> outcome = default;
             Option<decimal?> retryAfterMs = default;
+            Option<MailConversationEntryLastErrorAnyOf.ScopeEnum?> scope = default;
 
             while (utf8JsonReader.Read())
             {
@@ -238,6 +309,16 @@ namespace Reacon.Sdk.Model
                         case "retryAfterMs":
                             retryAfterMs = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
                             break;
+                        case "scope":
+                            string? scopeRawValue = utf8JsonReader.GetString();
+                            if (scopeRawValue != null)
+                            {
+                                MailConversationEntryLastErrorAnyOf.ScopeEnum? scopeValue = MailConversationEntryLastErrorAnyOf.ScopeEnumFromStringOrDefault(scopeRawValue);
+                                if (scopeValue == null)
+                                    throw new JsonException();
+                                scope = new Option<MailConversationEntryLastErrorAnyOf.ScopeEnum?>(scopeValue);
+                            }
+                            break;
                         default:
                             using (var reaconUnknownValue = JsonDocument.ParseValue(ref utf8JsonReader))
                                 additionalProperties[localVarJsonPropertyName!] = reaconUnknownValue.RootElement.Clone();
@@ -267,7 +348,10 @@ namespace Reacon.Sdk.Model
             if (retryAfterMs.IsSet && retryAfterMs.Value == null)
                 throw new ArgumentNullException(nameof(retryAfterMs), "Property is not nullable for class MailConversationEntryLastErrorAnyOf.");
 
-            var reaconModelResult = new MailConversationEntryLastErrorAnyOf(code.Value!, message.Value!, outcome.Value!.Value!, retryAfterMs);
+            if (scope.IsSet && scope.Value == null)
+                throw new ArgumentNullException(nameof(scope), "Property is not nullable for class MailConversationEntryLastErrorAnyOf.");
+
+            var reaconModelResult = new MailConversationEntryLastErrorAnyOf(code.Value!, message.Value!, outcome.Value!.Value!, retryAfterMs, scope);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -311,9 +395,19 @@ namespace Reacon.Sdk.Model
             if (mailConversationEntryLastErrorAnyOf.RetryAfterMsOption.IsSet)
                 writer.WriteNumber("retryAfterMs", mailConversationEntryLastErrorAnyOf.RetryAfterMsOption.Value!.Value);
 
+            if (mailConversationEntryLastErrorAnyOf.ScopeOption.IsSet)
+            {
+                if (mailConversationEntryLastErrorAnyOf.Scope is null) throw new JsonException("scope cannot be null; omit it instead.");
+                else
+                {
+                    var scopeRawValue = MailConversationEntryLastErrorAnyOf.ScopeEnumToJsonValue(mailConversationEntryLastErrorAnyOf.Scope.Value);
+                    writer.WriteString("scope", scopeRawValue);
+                }
+            }
+
             foreach (var property in mailConversationEntryLastErrorAnyOf.AdditionalProperties)
             {
-                if (property.Key == "outcome" || property.Key == "code" || property.Key == "message" || property.Key == "retryAfterMs") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "outcome" || property.Key == "scope" || property.Key == "code" || property.Key == "message" || property.Key == "retryAfterMs") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }
