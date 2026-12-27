@@ -117,6 +117,7 @@ namespace Reacon.Sdk.Client
             _jsonOptions.Converters.Add(new EmailPageJsonConverter());
             _jsonOptions.Converters.Add(new EmailPageResultsInnerJsonConverter());
             _jsonOptions.Converters.Add(new EmailRevealResponseJsonConverter());
+            _jsonOptions.Converters.Add(new EmailRevealResponseMentionsInnerJsonConverter());
             _jsonOptions.Converters.Add(new EmailRevealResponseProfileJsonConverter());
             _jsonOptions.Converters.Add(new ExcelWorkbookInspectionResponseJsonConverter());
             _jsonOptions.Converters.Add(new ExcelWorkbookInspectionResponseInspectionJsonConverter());

@@ -34,10 +34,12 @@ namespace Reacon.Sdk.Model
         /// Initializes a new instance of the <see cref="EmailRevealResponse" /> class.
         /// </summary>
         /// <param name="profile">profile</param>
+        /// <param name="mentions">No longer returned, removed in the next release. Use listEmailMentions.</param>
         [JsonConstructor]
-        public EmailRevealResponse(EmailRevealResponseProfile profile)
+        public EmailRevealResponse(EmailRevealResponseProfile profile, Option<List<EmailRevealResponseMentionsInner>?> mentions = default)
         {
             Profile = profile;
+            MentionsOption = mentions;
             OnCreated();
         }
 
@@ -48,6 +50,21 @@ namespace Reacon.Sdk.Model
         /// </summary>
         [JsonPropertyName("profile")]
         public EmailRevealResponseProfile Profile { get; set; }
+
+        /// <summary>
+        /// Used to track the state of Mentions
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<EmailRevealResponseMentionsInner>?> MentionsOption { get; private set; }
+
+        /// <summary>
+        /// No longer returned, removed in the next release. Use listEmailMentions.
+        /// </summary>
+        /// <value>No longer returned, removed in the next release. Use listEmailMentions.</value>
+        [JsonPropertyName("mentions")]
+        [Obsolete]
+        public List<EmailRevealResponseMentionsInner>? Mentions { get { return this.MentionsOption.Value; } set { this.MentionsOption = new(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -64,6 +81,7 @@ namespace Reacon.Sdk.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class EmailRevealResponse {\n");
             sb.Append("  Profile: ").Append(Profile).Append("\n");
+            sb.Append("  Mentions: ").Append(Mentions).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -114,6 +132,7 @@ namespace Reacon.Sdk.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<EmailRevealResponseProfile?> profile = default;
+            Option<List<EmailRevealResponseMentionsInner>?> mentions = default;
 
             while (utf8JsonReader.Read())
             {
@@ -133,6 +152,9 @@ namespace Reacon.Sdk.Model
                         case "profile":
                             profile = new Option<EmailRevealResponseProfile?>(JsonSerializer.Deserialize<EmailRevealResponseProfile>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
+                        case "mentions":
+                            mentions = new Option<List<EmailRevealResponseMentionsInner>?>(JsonSerializer.Deserialize<List<EmailRevealResponseMentionsInner>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         default:
                             using (var reaconUnknownValue = JsonDocument.ParseValue(ref utf8JsonReader))
                                 additionalProperties[localVarJsonPropertyName!] = reaconUnknownValue.RootElement.Clone();
@@ -147,7 +169,10 @@ namespace Reacon.Sdk.Model
             if (profile.IsSet && profile.Value == null)
                 throw new ArgumentNullException(nameof(profile), "Property is not nullable for class EmailRevealResponse.");
 
-            var reaconModelResult = new EmailRevealResponse(profile.Value!);
+            if (mentions.IsSet && mentions.Value == null)
+                throw new ArgumentNullException(nameof(mentions), "Property is not nullable for class EmailRevealResponse.");
+
+            var reaconModelResult = new EmailRevealResponse(profile.Value!, mentions);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -179,12 +204,20 @@ namespace Reacon.Sdk.Model
             if (emailRevealResponse.Profile == null)
                 throw new ArgumentNullException(nameof(emailRevealResponse.Profile), "Property is required for class EmailRevealResponse.");
 
+            if (emailRevealResponse.MentionsOption.IsSet && emailRevealResponse.Mentions == null)
+                throw new ArgumentNullException(nameof(emailRevealResponse.Mentions), "Property is required for class EmailRevealResponse.");
+
             writer.WritePropertyName("profile");
             JsonSerializer.Serialize(writer, emailRevealResponse.Profile, jsonSerializerOptions);
+            if (emailRevealResponse.MentionsOption.IsSet)
+            {
+                writer.WritePropertyName("mentions");
+                JsonSerializer.Serialize(writer, emailRevealResponse.Mentions, jsonSerializerOptions);
+            }
 
             foreach (var property in emailRevealResponse.AdditionalProperties)
             {
-                if (property.Key == "profile") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "profile" || property.Key == "mentions") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }
