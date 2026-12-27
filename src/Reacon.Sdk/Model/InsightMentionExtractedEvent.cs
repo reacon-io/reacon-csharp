@@ -36,22 +36,28 @@ namespace Reacon.Sdk.Model
         /// <param name="domain">domain</param>
         /// <param name="email">email</param>
         /// <param name="emailMoved">emailMoved</param>
+        /// <param name="firstSeen">firstSeen</param>
         /// <param name="index">index</param>
         /// <param name="kind">Known values: mention_extracted. Clients preserve future values.</param>
+        /// <param name="lastSeen">lastSeen</param>
         /// <param name="sourceType">sourceType</param>
         /// <param name="sourceUrl">sourceUrl</param>
         /// <param name="total">total</param>
+        /// <param name="excerpt">excerpt</param>
         [JsonConstructor]
-        public InsightMentionExtractedEvent(string domain, string email, bool emailMoved, int index, string kind, string sourceType, string sourceUrl, int total)
+        public InsightMentionExtractedEvent(string domain, string email, bool emailMoved, string firstSeen, int index, string kind, string lastSeen, string sourceType, string sourceUrl, int total, Option<string?> excerpt = default)
         {
             Domain = domain;
             Email = email;
             EmailMoved = emailMoved;
+            FirstSeen = firstSeen;
             Index = index;
             Kind = kind;
+            LastSeen = lastSeen;
             SourceType = sourceType;
             SourceUrl = sourceUrl;
             Total = total;
+            ExcerptOption = excerpt;
             OnCreated();
         }
 
@@ -76,6 +82,12 @@ namespace Reacon.Sdk.Model
         public bool EmailMoved { get; set; }
 
         /// <summary>
+        /// Gets or Sets FirstSeen
+        /// </summary>
+        [JsonPropertyName("firstSeen")]
+        public string FirstSeen { get; set; }
+
+        /// <summary>
         /// Gets or Sets Index
         /// </summary>
         [JsonPropertyName("index")]
@@ -87,6 +99,12 @@ namespace Reacon.Sdk.Model
         /// <value>Known values: mention_extracted. Clients preserve future values.</value>
         [JsonPropertyName("kind")]
         public string Kind { get; set; }
+
+        /// <summary>
+        /// Gets or Sets LastSeen
+        /// </summary>
+        [JsonPropertyName("lastSeen")]
+        public string LastSeen { get; set; }
 
         /// <summary>
         /// Gets or Sets SourceType
@@ -107,6 +125,19 @@ namespace Reacon.Sdk.Model
         public int Total { get; set; }
 
         /// <summary>
+        /// Used to track the state of Excerpt
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> ExcerptOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets Excerpt
+        /// </summary>
+        [JsonPropertyName("excerpt")]
+        public string? Excerpt { get { return this.ExcerptOption.Value; } set { this.ExcerptOption = new(value); } }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -123,11 +154,14 @@ namespace Reacon.Sdk.Model
             sb.Append("  Domain: ").Append(Domain).Append("\n");
             sb.Append("  Email: ").Append(Email).Append("\n");
             sb.Append("  EmailMoved: ").Append(EmailMoved).Append("\n");
+            sb.Append("  FirstSeen: ").Append(FirstSeen).Append("\n");
             sb.Append("  Index: ").Append(Index).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
+            sb.Append("  LastSeen: ").Append(LastSeen).Append("\n");
             sb.Append("  SourceType: ").Append(SourceType).Append("\n");
             sb.Append("  SourceUrl: ").Append(SourceUrl).Append("\n");
             sb.Append("  Total: ").Append(Total).Append("\n");
+            sb.Append("  Excerpt: ").Append(Excerpt).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -180,11 +214,14 @@ namespace Reacon.Sdk.Model
             Option<string?> domain = default;
             Option<string?> email = default;
             Option<bool?> emailMoved = default;
+            Option<string?> firstSeen = default;
             Option<int?> index = default;
             Option<string?> kind = default;
+            Option<string?> lastSeen = default;
             Option<string?> sourceType = default;
             Option<string?> sourceUrl = default;
             Option<int?> total = default;
+            Option<string?> excerpt = default;
 
             while (utf8JsonReader.Read())
             {
@@ -210,11 +247,17 @@ namespace Reacon.Sdk.Model
                         case "emailMoved":
                             emailMoved = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
+                        case "firstSeen":
+                            firstSeen = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         case "index":
                             index = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
                             break;
                         case "kind":
                             kind = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "lastSeen":
+                            lastSeen = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "sourceType":
                             sourceType = new Option<string?>(utf8JsonReader.GetString()!);
@@ -224,6 +267,9 @@ namespace Reacon.Sdk.Model
                             break;
                         case "total":
                             total = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
+                            break;
+                        case "excerpt":
+                            excerpt = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         default:
                             using (var reaconUnknownValue = JsonDocument.ParseValue(ref utf8JsonReader))
@@ -242,11 +288,17 @@ namespace Reacon.Sdk.Model
             if (!emailMoved.IsSet)
                 throw new ArgumentException("Property is required for class InsightMentionExtractedEvent.", nameof(emailMoved));
 
+            if (!firstSeen.IsSet)
+                throw new ArgumentException("Property is required for class InsightMentionExtractedEvent.", nameof(firstSeen));
+
             if (!index.IsSet)
                 throw new ArgumentException("Property is required for class InsightMentionExtractedEvent.", nameof(index));
 
             if (!kind.IsSet)
                 throw new ArgumentException("Property is required for class InsightMentionExtractedEvent.", nameof(kind));
+
+            if (!lastSeen.IsSet)
+                throw new ArgumentException("Property is required for class InsightMentionExtractedEvent.", nameof(lastSeen));
 
             if (!sourceType.IsSet)
                 throw new ArgumentException("Property is required for class InsightMentionExtractedEvent.", nameof(sourceType));
@@ -266,11 +318,17 @@ namespace Reacon.Sdk.Model
             if (emailMoved.IsSet && emailMoved.Value == null)
                 throw new ArgumentNullException(nameof(emailMoved), "Property is not nullable for class InsightMentionExtractedEvent.");
 
+            if (firstSeen.IsSet && firstSeen.Value == null)
+                throw new ArgumentNullException(nameof(firstSeen), "Property is not nullable for class InsightMentionExtractedEvent.");
+
             if (index.IsSet && index.Value == null)
                 throw new ArgumentNullException(nameof(index), "Property is not nullable for class InsightMentionExtractedEvent.");
 
             if (kind.IsSet && kind.Value == null)
                 throw new ArgumentNullException(nameof(kind), "Property is not nullable for class InsightMentionExtractedEvent.");
+
+            if (lastSeen.IsSet && lastSeen.Value == null)
+                throw new ArgumentNullException(nameof(lastSeen), "Property is not nullable for class InsightMentionExtractedEvent.");
 
             if (sourceType.IsSet && sourceType.Value == null)
                 throw new ArgumentNullException(nameof(sourceType), "Property is not nullable for class InsightMentionExtractedEvent.");
@@ -281,7 +339,10 @@ namespace Reacon.Sdk.Model
             if (total.IsSet && total.Value == null)
                 throw new ArgumentNullException(nameof(total), "Property is not nullable for class InsightMentionExtractedEvent.");
 
-            var reaconModelResult = new InsightMentionExtractedEvent(domain.Value!, email.Value!, emailMoved.Value!.Value!, index.Value!.Value!, kind.Value!, sourceType.Value!, sourceUrl.Value!, total.Value!.Value!);
+            if (excerpt.IsSet && excerpt.Value == null)
+                throw new ArgumentNullException(nameof(excerpt), "Property is not nullable for class InsightMentionExtractedEvent.");
+
+            var reaconModelResult = new InsightMentionExtractedEvent(domain.Value!, email.Value!, emailMoved.Value!.Value!, firstSeen.Value!, index.Value!.Value!, kind.Value!, lastSeen.Value!, sourceType.Value!, sourceUrl.Value!, total.Value!.Value!, excerpt);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -316,8 +377,14 @@ namespace Reacon.Sdk.Model
             if (insightMentionExtractedEvent.Email == null)
                 throw new ArgumentNullException(nameof(insightMentionExtractedEvent.Email), "Property is required for class InsightMentionExtractedEvent.");
 
+            if (insightMentionExtractedEvent.FirstSeen == null)
+                throw new ArgumentNullException(nameof(insightMentionExtractedEvent.FirstSeen), "Property is required for class InsightMentionExtractedEvent.");
+
             if (insightMentionExtractedEvent.Kind == null)
                 throw new ArgumentNullException(nameof(insightMentionExtractedEvent.Kind), "Property is required for class InsightMentionExtractedEvent.");
+
+            if (insightMentionExtractedEvent.LastSeen == null)
+                throw new ArgumentNullException(nameof(insightMentionExtractedEvent.LastSeen), "Property is required for class InsightMentionExtractedEvent.");
 
             if (insightMentionExtractedEvent.SourceType == null)
                 throw new ArgumentNullException(nameof(insightMentionExtractedEvent.SourceType), "Property is required for class InsightMentionExtractedEvent.");
@@ -325,15 +392,22 @@ namespace Reacon.Sdk.Model
             if (insightMentionExtractedEvent.SourceUrl == null)
                 throw new ArgumentNullException(nameof(insightMentionExtractedEvent.SourceUrl), "Property is required for class InsightMentionExtractedEvent.");
 
+            if (insightMentionExtractedEvent.ExcerptOption.IsSet && insightMentionExtractedEvent.Excerpt == null)
+                throw new ArgumentNullException(nameof(insightMentionExtractedEvent.Excerpt), "Property is required for class InsightMentionExtractedEvent.");
+
             writer.WriteString("domain", insightMentionExtractedEvent.Domain);
 
             writer.WriteString("email", insightMentionExtractedEvent.Email);
 
             writer.WriteBoolean("emailMoved", insightMentionExtractedEvent.EmailMoved);
 
+            writer.WriteString("firstSeen", insightMentionExtractedEvent.FirstSeen);
+
             writer.WriteNumber("index", insightMentionExtractedEvent.Index);
 
             writer.WriteString("kind", insightMentionExtractedEvent.Kind);
+
+            writer.WriteString("lastSeen", insightMentionExtractedEvent.LastSeen);
 
             writer.WriteString("sourceType", insightMentionExtractedEvent.SourceType);
 
@@ -341,9 +415,12 @@ namespace Reacon.Sdk.Model
 
             writer.WriteNumber("total", insightMentionExtractedEvent.Total);
 
+            if (insightMentionExtractedEvent.ExcerptOption.IsSet)
+                writer.WriteString("excerpt", insightMentionExtractedEvent.Excerpt);
+
             foreach (var property in insightMentionExtractedEvent.AdditionalProperties)
             {
-                if (property.Key == "domain" || property.Key == "email" || property.Key == "emailMoved" || property.Key == "index" || property.Key == "kind" || property.Key == "sourceType" || property.Key == "sourceUrl" || property.Key == "total") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "domain" || property.Key == "email" || property.Key == "emailMoved" || property.Key == "firstSeen" || property.Key == "index" || property.Key == "kind" || property.Key == "lastSeen" || property.Key == "sourceType" || property.Key == "sourceUrl" || property.Key == "total" || property.Key == "excerpt") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }

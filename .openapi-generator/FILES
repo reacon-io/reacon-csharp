@@ -119,7 +119,6 @@ src/Reacon.Sdk/Model/EmailNotFoundError.cs
 src/Reacon.Sdk/Model/EmailNotFoundErrorError.cs
 src/Reacon.Sdk/Model/EmailPage.cs
 src/Reacon.Sdk/Model/EmailPageResultsInner.cs
-src/Reacon.Sdk/Model/EmailPageResultsInnerSourcesInner.cs
 src/Reacon.Sdk/Model/EmailRevealResponse.cs
 src/Reacon.Sdk/Model/EmailRevealResponseProfile.cs
 src/Reacon.Sdk/Model/ExcelWorkbookInspectionResponse.cs
@@ -163,6 +162,7 @@ src/Reacon.Sdk/Model/InsightRole.cs
 src/Reacon.Sdk/Model/InsightSocialProfile.cs
 src/Reacon.Sdk/Model/InsightSource.cs
 src/Reacon.Sdk/Model/InsightStartedEvent.cs
+src/Reacon.Sdk/Model/InsightsRequiredError.cs
 src/Reacon.Sdk/Model/InsightsResponse.cs
 src/Reacon.Sdk/Model/InspectCodaTableRequest.cs
 src/Reacon.Sdk/Model/InspectExcelWorkbookRequest.cs
