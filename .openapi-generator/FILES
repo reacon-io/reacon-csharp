@@ -120,6 +120,7 @@ src/Reacon.Sdk/Model/EmailNotFoundErrorError.cs
 src/Reacon.Sdk/Model/EmailPage.cs
 src/Reacon.Sdk/Model/EmailPageResultsInner.cs
 src/Reacon.Sdk/Model/EmailRevealResponse.cs
+src/Reacon.Sdk/Model/EmailRevealResponseMentionsInner.cs
 src/Reacon.Sdk/Model/EmailRevealResponseProfile.cs
 src/Reacon.Sdk/Model/ExcelWorkbookInspectionResponse.cs
 src/Reacon.Sdk/Model/ExcelWorkbookInspectionResponseInspection.cs
