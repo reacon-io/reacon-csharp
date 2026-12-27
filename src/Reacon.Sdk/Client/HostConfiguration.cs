@@ -116,7 +116,6 @@ namespace Reacon.Sdk.Client
             _jsonOptions.Converters.Add(new EmailNotFoundErrorErrorJsonConverter());
             _jsonOptions.Converters.Add(new EmailPageJsonConverter());
             _jsonOptions.Converters.Add(new EmailPageResultsInnerJsonConverter());
-            _jsonOptions.Converters.Add(new EmailPageResultsInnerSourcesInnerJsonConverter());
             _jsonOptions.Converters.Add(new EmailRevealResponseJsonConverter());
             _jsonOptions.Converters.Add(new EmailRevealResponseProfileJsonConverter());
             _jsonOptions.Converters.Add(new ExcelWorkbookInspectionResponseJsonConverter());
@@ -160,6 +159,7 @@ namespace Reacon.Sdk.Client
             _jsonOptions.Converters.Add(new InsightSocialProfileJsonConverter());
             _jsonOptions.Converters.Add(new InsightSourceJsonConverter());
             _jsonOptions.Converters.Add(new InsightStartedEventJsonConverter());
+            _jsonOptions.Converters.Add(new InsightsRequiredErrorJsonConverter());
             _jsonOptions.Converters.Add(new InsightsResponseJsonConverter());
             _jsonOptions.Converters.Add(new InspectCodaTableRequestJsonConverter());
             _jsonOptions.Converters.Add(new InspectExcelWorkbookRequestJsonConverter());

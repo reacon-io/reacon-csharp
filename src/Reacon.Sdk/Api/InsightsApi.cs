@@ -39,33 +39,35 @@ namespace Reacon.Sdk.Api
         InsightsApiEvents Events { get; }
 
         /// <summary>
-        /// Extract insights associated with an email
+        /// Find the pages and platforms that show an email
         /// </summary>
         /// <remarks>
-        /// Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+        /// Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="email"></param>
+        /// <param name="price">The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetEmailInsightsApiResponse"/>&gt;</returns>
-        Task<IGetEmailInsightsApiResponse> GetEmailInsightsAsync(string email, System.Threading.CancellationToken cancellationToken = default);
+        Task<IGetEmailInsightsApiResponse> GetEmailInsightsAsync(string email, Option<int> price = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Extract insights associated with an email
+        /// Find the pages and platforms that show an email
         /// </summary>
         /// <remarks>
-        /// Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+        /// Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
         /// </remarks>
         /// <param name="email"></param>
+        /// <param name="price">The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetEmailInsightsApiResponse"/>?&gt;</returns>
-        Task<IGetEmailInsightsApiResponse?> GetEmailInsightsOrDefaultAsync(string email, System.Threading.CancellationToken cancellationToken = default);
+        Task<IGetEmailInsightsApiResponse?> GetEmailInsightsOrDefaultAsync(string email, Option<int> price = default, System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>
     /// The <see cref="IGetEmailInsightsApiResponse"/>
     /// </summary>
-    public interface IGetEmailInsightsApiResponse : Reacon.Sdk.Client.IApiResponse, IOk<Reacon.Sdk.Model.InsightsResponse?>, IBadRequest<Reacon.Sdk.Model.ApiError?>, IUnauthorized<Reacon.Sdk.Model.ApiError?>, IPaymentRequired<Reacon.Sdk.Model.ApiError?>, IForbidden<Reacon.Sdk.Model.ApiError?>, ITooManyRequests<Reacon.Sdk.Model.ApiError?>, IInternalServerError<Reacon.Sdk.Model.ApiError?>, IDefault<Reacon.Sdk.Model.ApiError?>
+    public interface IGetEmailInsightsApiResponse : Reacon.Sdk.Client.IApiResponse, IOk<Reacon.Sdk.Model.InsightsResponse?>, IBadRequest<Reacon.Sdk.Model.ApiError?>, IUnauthorized<Reacon.Sdk.Model.ApiError?>, IPaymentRequired<Reacon.Sdk.Model.ApiError?>, IForbidden<Reacon.Sdk.Model.ApiError?>, IConflict<Reacon.Sdk.Model.ApiError?>, ITooManyRequests<Reacon.Sdk.Model.ApiError?>, IInternalServerError<Reacon.Sdk.Model.ApiError?>, IServiceUnavailable<Reacon.Sdk.Model.ApiError?>, IDefault<Reacon.Sdk.Model.ApiError?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -98,6 +100,12 @@ namespace Reacon.Sdk.Api
         bool IsForbidden { get; }
 
         /// <summary>
+        /// Returns true if the response is 409 Conflict
+        /// </summary>
+        /// <returns></returns>
+        bool IsConflict { get; }
+
+        /// <summary>
         /// Returns true if the response is 429 TooManyRequests
         /// </summary>
         /// <returns></returns>
@@ -108,6 +116,12 @@ namespace Reacon.Sdk.Api
         /// </summary>
         /// <returns></returns>
         bool IsInternalServerError { get; }
+
+        /// <summary>
+        /// Returns true if the response is 503 ServiceUnavailable
+        /// </summary>
+        /// <returns></returns>
+        bool IsServiceUnavailable { get; }
 
         /// <summary>
         /// Returns true if the response is the default response type
@@ -190,7 +204,7 @@ namespace Reacon.Sdk.Api
             BearerTokenProvider = bearerTokenProvider;
         }
 
-        partial void FormatGetEmailInsights(ref string email);
+        partial void FormatGetEmailInsights(ref string email, ref Option<int> price);
 
         /// <summary>
         /// Validates the request parameters
@@ -208,10 +222,11 @@ namespace Reacon.Sdk.Api
         /// </summary>
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="email"></param>
-        private void AfterGetEmailInsightsDefaultImplementation(IGetEmailInsightsApiResponse apiResponseLocalVar, string email)
+        /// <param name="price"></param>
+        private void AfterGetEmailInsightsDefaultImplementation(IGetEmailInsightsApiResponse apiResponseLocalVar, string email, Option<int> price)
         {
             bool suppressDefaultLog = false;
-            AfterGetEmailInsights(ref suppressDefaultLog, apiResponseLocalVar, email);
+            AfterGetEmailInsights(ref suppressDefaultLog, apiResponseLocalVar, email, price);
             if (!suppressDefaultLog)
                 Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -222,7 +237,8 @@ namespace Reacon.Sdk.Api
         /// <param name="suppressDefaultLog"></param>
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="email"></param>
-        partial void AfterGetEmailInsights(ref bool suppressDefaultLog, IGetEmailInsightsApiResponse apiResponseLocalVar, string email);
+        /// <param name="price"></param>
+        partial void AfterGetEmailInsights(ref bool suppressDefaultLog, IGetEmailInsightsApiResponse apiResponseLocalVar, string email, Option<int> price);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -231,10 +247,11 @@ namespace Reacon.Sdk.Api
         /// <param name="pathFormatLocalVar"></param>
         /// <param name="pathLocalVar"></param>
         /// <param name="email"></param>
-        private void OnErrorGetEmailInsightsDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string email)
+        /// <param name="price"></param>
+        private void OnErrorGetEmailInsightsDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string email, Option<int> price)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorGetEmailInsights(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, email);
+            OnErrorGetEmailInsights(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, email, price);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -247,19 +264,21 @@ namespace Reacon.Sdk.Api
         /// <param name="pathFormatLocalVar"></param>
         /// <param name="pathLocalVar"></param>
         /// <param name="email"></param>
-        partial void OnErrorGetEmailInsights(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string email);
+        /// <param name="price"></param>
+        partial void OnErrorGetEmailInsights(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string email, Option<int> price);
 
         /// <summary>
-        /// Extract insights associated with an email Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+        /// Find the pages and platforms that show an email Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
         /// </summary>
         /// <param name="email"></param>
+        /// <param name="price">The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetEmailInsightsApiResponse"/>&gt;</returns>
-        public async Task<IGetEmailInsightsApiResponse?> GetEmailInsightsOrDefaultAsync(string email, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IGetEmailInsightsApiResponse?> GetEmailInsightsOrDefaultAsync(string email, Option<int> price = default, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await GetEmailInsightsAsync(email, cancellationToken).ConfigureAwait(false);
+                return await GetEmailInsightsAsync(email, price, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -268,13 +287,14 @@ namespace Reacon.Sdk.Api
         }
 
         /// <summary>
-        /// Extract insights associated with an email Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+        /// Find the pages and platforms that show an email Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="email"></param>
+        /// <param name="price">The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetEmailInsightsApiResponse"/>&gt;</returns>
-        public async Task<IGetEmailInsightsApiResponse> GetEmailInsightsAsync(string email, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IGetEmailInsightsApiResponse> GetEmailInsightsAsync(string email, Option<int> price = default, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
@@ -282,7 +302,7 @@ namespace Reacon.Sdk.Api
             {
                 ValidateGetEmailInsights(email);
 
-                FormatGetEmailInsights(ref email);
+                FormatGetEmailInsights(ref email, ref price);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -293,6 +313,13 @@ namespace Reacon.Sdk.Api
                         ? "/v1/insights/{email}"
                         : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/v1/insights/{email}");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bemail%7D", Uri.EscapeDataString(email.ToString()));
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (price.IsSet)
+                        parseQueryStringLocalVar["price"] = ClientUtils.ParameterToString(price.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
 
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
                     ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await (ApiKeyProvider ?? throw new InvalidOperationException("Configure ApiKeyProvider for this operation")).GetAsync("X-API-Key", cancellationToken).ConfigureAwait(false);
@@ -327,7 +354,7 @@ namespace Reacon.Sdk.Api
                             }
                         }
 
-                        AfterGetEmailInsightsDefaultImplementation(apiResponseLocalVar, email);
+                        AfterGetEmailInsightsDefaultImplementation(apiResponseLocalVar, email, price);
 
                         Events.ExecuteOnGetEmailInsights(apiResponseLocalVar);
 
@@ -341,7 +368,7 @@ namespace Reacon.Sdk.Api
             }
             catch(Exception e)
             {
-                OnErrorGetEmailInsightsDefaultImplementation(e, "/v1/insights/{email}", uriBuilderLocalVar.Path, email);
+                OnErrorGetEmailInsightsDefaultImplementation(e, "/v1/insights/{email}", uriBuilderLocalVar.Path, email, price);
                 Events.ExecuteOnErrorGetEmailInsights(e);
                 throw;
             }
@@ -642,6 +669,56 @@ namespace Reacon.Sdk.Api
             }
 
             /// <summary>
+            /// Returns true if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public bool IsConflict => 409 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public Reacon.Sdk.Model.ApiError? Conflict()
+            {
+                bool suppressDefault = false;
+                Reacon.Sdk.Model.ApiError? result = null;
+                OnConflict(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultConflict();
+                return result;
+            }
+
+            private Reacon.Sdk.Model.ApiError? DefaultConflict()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsConflict
+                    ? System.Text.Json.JsonSerializer.Deserialize<Reacon.Sdk.Model.ApiError>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnConflict(ref bool suppressDefault, ref Reacon.Sdk.Model.ApiError? result);
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryConflict([NotNullWhen(true)]out Reacon.Sdk.Model.ApiError? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Conflict();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)409);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
             /// Returns true if the response is 429 TooManyRequests
             /// </summary>
             /// <returns></returns>
@@ -742,10 +819,60 @@ namespace Reacon.Sdk.Api
             }
 
             /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public bool IsServiceUnavailable => 503 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public Reacon.Sdk.Model.ApiError? ServiceUnavailable()
+            {
+                bool suppressDefault = false;
+                Reacon.Sdk.Model.ApiError? result = null;
+                OnServiceUnavailable(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultServiceUnavailable();
+                return result;
+            }
+
+            private Reacon.Sdk.Model.ApiError? DefaultServiceUnavailable()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsServiceUnavailable
+                    ? System.Text.Json.JsonSerializer.Deserialize<Reacon.Sdk.Model.ApiError>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnServiceUnavailable(ref bool suppressDefault, ref Reacon.Sdk.Model.ApiError? result);
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryServiceUnavailable([NotNullWhen(true)]out Reacon.Sdk.Model.ApiError? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ServiceUnavailable();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)503);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
             /// Returns true if the response is the default response type
             /// </summary>
             /// <returns></returns>
-            public bool IsDefault => !IsOk && !IsBadRequest && !IsUnauthorized && !IsPaymentRequired && !IsForbidden && !IsTooManyRequests && !IsInternalServerError;
+            public bool IsDefault => !IsOk && !IsBadRequest && !IsUnauthorized && !IsPaymentRequired && !IsForbidden && !IsConflict && !IsTooManyRequests && !IsInternalServerError && !IsServiceUnavailable;
 
             /// <summary>
             /// Deserializes the response if the response is 0 Default

@@ -40,9 +40,10 @@ namespace Reacon.Sdk.Model
         /// <param name="sourceType">sourceType</param>
         /// <param name="sourceUrl">sourceUrl</param>
         /// <param name="error">error</param>
+        /// <param name="excerpt">excerpt</param>
         /// <param name="insight">insight</param>
         [JsonConstructor]
-        public InsightMention(string domain, bool emailMoved, string firstSeen, string lastSeen, string sourceType, string sourceUrl, Option<string?> error = default, Option<PersonInsight?> insight = default)
+        public InsightMention(string domain, bool emailMoved, string firstSeen, string lastSeen, string sourceType, string sourceUrl, Option<string?> error = default, Option<string?> excerpt = default, Option<PersonInsight?> insight = default)
         {
             Domain = domain;
             EmailMoved = emailMoved;
@@ -51,6 +52,7 @@ namespace Reacon.Sdk.Model
             SourceType = sourceType;
             SourceUrl = sourceUrl;
             ErrorOption = error;
+            ExcerptOption = excerpt;
             InsightOption = insight;
             OnCreated();
         }
@@ -107,6 +109,19 @@ namespace Reacon.Sdk.Model
         public string? Error { get { return this.ErrorOption.Value; } set { this.ErrorOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of Excerpt
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> ExcerptOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets Excerpt
+        /// </summary>
+        [JsonPropertyName("excerpt")]
+        public string? Excerpt { get { return this.ExcerptOption.Value; } set { this.ExcerptOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of Insight
         /// </summary>
         [JsonIgnore]
@@ -140,6 +155,7 @@ namespace Reacon.Sdk.Model
             sb.Append("  SourceType: ").Append(SourceType).Append("\n");
             sb.Append("  SourceUrl: ").Append(SourceUrl).Append("\n");
             sb.Append("  Error: ").Append(Error).Append("\n");
+            sb.Append("  Excerpt: ").Append(Excerpt).Append("\n");
             sb.Append("  Insight: ").Append(Insight).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
@@ -197,6 +213,7 @@ namespace Reacon.Sdk.Model
             Option<string?> sourceType = default;
             Option<string?> sourceUrl = default;
             Option<string?> error = default;
+            Option<string?> excerpt = default;
             Option<PersonInsight?> insight = default;
 
             while (utf8JsonReader.Read())
@@ -234,6 +251,9 @@ namespace Reacon.Sdk.Model
                             break;
                         case "error":
                             error = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "excerpt":
+                            excerpt = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "insight":
                             insight = new Option<PersonInsight?>(JsonSerializer.Deserialize<PersonInsight>(ref utf8JsonReader, jsonSerializerOptions)!);
@@ -285,10 +305,13 @@ namespace Reacon.Sdk.Model
             if (error.IsSet && error.Value == null)
                 throw new ArgumentNullException(nameof(error), "Property is not nullable for class InsightMention.");
 
+            if (excerpt.IsSet && excerpt.Value == null)
+                throw new ArgumentNullException(nameof(excerpt), "Property is not nullable for class InsightMention.");
+
             if (insight.IsSet && insight.Value == null)
                 throw new ArgumentNullException(nameof(insight), "Property is not nullable for class InsightMention.");
 
-            var reaconModelResult = new InsightMention(domain.Value!, emailMoved.Value!.Value!, firstSeen.Value!, lastSeen.Value!, sourceType.Value!, sourceUrl.Value!, error, insight);
+            var reaconModelResult = new InsightMention(domain.Value!, emailMoved.Value!.Value!, firstSeen.Value!, lastSeen.Value!, sourceType.Value!, sourceUrl.Value!, error, excerpt, insight);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -335,6 +358,9 @@ namespace Reacon.Sdk.Model
             if (insightMention.ErrorOption.IsSet && insightMention.Error == null)
                 throw new ArgumentNullException(nameof(insightMention.Error), "Property is required for class InsightMention.");
 
+            if (insightMention.ExcerptOption.IsSet && insightMention.Excerpt == null)
+                throw new ArgumentNullException(nameof(insightMention.Excerpt), "Property is required for class InsightMention.");
+
             if (insightMention.InsightOption.IsSet && insightMention.Insight == null)
                 throw new ArgumentNullException(nameof(insightMention.Insight), "Property is required for class InsightMention.");
 
@@ -353,6 +379,9 @@ namespace Reacon.Sdk.Model
             if (insightMention.ErrorOption.IsSet)
                 writer.WriteString("error", insightMention.Error);
 
+            if (insightMention.ExcerptOption.IsSet)
+                writer.WriteString("excerpt", insightMention.Excerpt);
+
             if (insightMention.InsightOption.IsSet)
             {
                 writer.WritePropertyName("insight");
@@ -361,7 +390,7 @@ namespace Reacon.Sdk.Model
 
             foreach (var property in insightMention.AdditionalProperties)
             {
-                if (property.Key == "domain" || property.Key == "emailMoved" || property.Key == "firstSeen" || property.Key == "lastSeen" || property.Key == "sourceType" || property.Key == "sourceUrl" || property.Key == "error" || property.Key == "insight") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "domain" || property.Key == "emailMoved" || property.Key == "firstSeen" || property.Key == "lastSeen" || property.Key == "sourceType" || property.Key == "sourceUrl" || property.Key == "error" || property.Key == "excerpt" || property.Key == "insight") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }

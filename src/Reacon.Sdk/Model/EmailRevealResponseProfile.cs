@@ -40,6 +40,7 @@ namespace Reacon.Sdk.Model
         /// <param name="lastSeen">lastSeen</param>
         /// <param name="score">score</param>
         /// <param name="status">Known values: VALID, CATCHALL, UNKNOWN, INVALID. Clients preserve future values.</param>
+        /// <param name="activeSources">activeSources</param>
         /// <param name="category">category</param>
         /// <param name="createdAt">createdAt</param>
         /// <param name="firstName">firstName</param>
@@ -49,7 +50,7 @@ namespace Reacon.Sdk.Model
         /// <param name="position">position</param>
         /// <param name="updatedAt">updatedAt</param>
         [JsonConstructor]
-        public EmailRevealResponseProfile(string domain, string email, string firstSeen, string id, string lastSeen, decimal score, string status, Option<string?> category = default, Option<string?> createdAt = default, Option<string?> firstName = default, Option<string?> fullName = default, Option<string?> lastName = default, Option<string?> linkedin = default, Option<string?> position = default, Option<string?> updatedAt = default)
+        public EmailRevealResponseProfile(string domain, string email, string firstSeen, string id, string lastSeen, decimal score, string status, Option<int?> activeSources = default, Option<string?> category = default, Option<string?> createdAt = default, Option<string?> firstName = default, Option<string?> fullName = default, Option<string?> lastName = default, Option<string?> linkedin = default, Option<string?> position = default, Option<string?> updatedAt = default)
         {
             Domain = domain;
             Email = email;
@@ -58,6 +59,7 @@ namespace Reacon.Sdk.Model
             LastSeen = lastSeen;
             Score = score;
             Status = status;
+            ActiveSourcesOption = activeSources;
             CategoryOption = category;
             CreatedAtOption = createdAt;
             FirstNameOption = firstName;
@@ -113,6 +115,19 @@ namespace Reacon.Sdk.Model
         /// <value>Known values: VALID, CATCHALL, UNKNOWN, INVALID. Clients preserve future values.</value>
         [JsonPropertyName("status")]
         public string Status { get; set; }
+
+        /// <summary>
+        /// Used to track the state of ActiveSources
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<int?> ActiveSourcesOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets ActiveSources
+        /// </summary>
+        [JsonPropertyName("active_sources")]
+        public int? ActiveSources { get { return this.ActiveSourcesOption.Value; } set { this.ActiveSourcesOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of Category
@@ -239,6 +254,7 @@ namespace Reacon.Sdk.Model
             sb.Append("  LastSeen: ").Append(LastSeen).Append("\n");
             sb.Append("  Score: ").Append(Score).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
+            sb.Append("  ActiveSources: ").Append(ActiveSources).Append("\n");
             sb.Append("  Category: ").Append(Category).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  FirstName: ").Append(FirstName).Append("\n");
@@ -303,6 +319,7 @@ namespace Reacon.Sdk.Model
             Option<string?> lastSeen = default;
             Option<decimal?> score = default;
             Option<string?> status = default;
+            Option<int?> activeSources = default;
             Option<string?> category = default;
             Option<string?> createdAt = default;
             Option<string?> firstName = default;
@@ -347,6 +364,9 @@ namespace Reacon.Sdk.Model
                             break;
                         case "status":
                             status = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "active_sources":
+                            activeSources = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
                             break;
                         case "category":
                             category = new Option<string?>(utf8JsonReader.GetString());
@@ -428,7 +448,7 @@ namespace Reacon.Sdk.Model
             if (updatedAt.IsSet && updatedAt.Value == null)
                 throw new ArgumentNullException(nameof(updatedAt), "Property is not nullable for class EmailRevealResponseProfile.");
 
-            var reaconModelResult = new EmailRevealResponseProfile(domain.Value!, email.Value!, firstSeen.Value!, id.Value!, lastSeen.Value!, score.Value!.Value!, status.Value!, category, createdAt, firstName, fullName, lastName, linkedin, position, updatedAt);
+            var reaconModelResult = new EmailRevealResponseProfile(domain.Value!, email.Value!, firstSeen.Value!, id.Value!, lastSeen.Value!, score.Value!.Value!, status.Value!, activeSources, category, createdAt, firstName, fullName, lastName, linkedin, position, updatedAt);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -495,6 +515,12 @@ namespace Reacon.Sdk.Model
 
             writer.WriteString("status", emailRevealResponseProfile.Status);
 
+            if (emailRevealResponseProfile.ActiveSourcesOption.IsSet)
+                if (emailRevealResponseProfile.ActiveSourcesOption.Value != null)
+                    writer.WriteNumber("active_sources", emailRevealResponseProfile.ActiveSourcesOption.Value!.Value);
+                else
+                    writer.WriteNull("active_sources");
+
             if (emailRevealResponseProfile.CategoryOption.IsSet)
                 if (emailRevealResponseProfile.CategoryOption.Value != null)
                     writer.WriteString("category", emailRevealResponseProfile.Category);
@@ -539,7 +565,7 @@ namespace Reacon.Sdk.Model
 
             foreach (var property in emailRevealResponseProfile.AdditionalProperties)
             {
-                if (property.Key == "domain" || property.Key == "email" || property.Key == "first_seen" || property.Key == "id" || property.Key == "last_seen" || property.Key == "score" || property.Key == "status" || property.Key == "category" || property.Key == "created_at" || property.Key == "first_name" || property.Key == "full_name" || property.Key == "last_name" || property.Key == "linkedin" || property.Key == "position" || property.Key == "updated_at") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "domain" || property.Key == "email" || property.Key == "first_seen" || property.Key == "id" || property.Key == "last_seen" || property.Key == "score" || property.Key == "status" || property.Key == "active_sources" || property.Key == "category" || property.Key == "created_at" || property.Key == "first_name" || property.Key == "full_name" || property.Key == "last_name" || property.Key == "linkedin" || property.Key == "position" || property.Key == "updated_at") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }

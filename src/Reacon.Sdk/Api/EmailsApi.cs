@@ -65,7 +65,7 @@ namespace Reacon.Sdk.Api
         /// List sources mentioning an email
         /// </summary>
         /// <remarks>
-        /// Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+        /// Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED. A page holds at most 50 sources. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="email"></param>
@@ -81,7 +81,7 @@ namespace Reacon.Sdk.Api
         /// List sources mentioning an email
         /// </summary>
         /// <remarks>
-        /// Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+        /// Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED. A page holds at most 50 sources. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
         /// </remarks>
         /// <param name="email"></param>
         /// <param name="limit"> (optional)</param>
@@ -96,92 +96,86 @@ namespace Reacon.Sdk.Api
         /// List and reveal emails for a domain
         /// </summary>
         /// <remarks>
-        /// Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+        /// Lists emails. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="domain"></param>
         /// <param name="limit"> (optional)</param>
         /// <param name="offset"> (optional)</param>
         /// <param name="cursor"> (optional)</param>
-        /// <param name="sourcesLimit"> (optional)</param>
         /// <param name="onlyIfFree"> (optional)</param>
         /// <param name="xReaconCursor">Overrides the query cursor. (optional)</param>
         /// <param name="xReaconLimit">Page size; capped by the query limit when both are provided. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IListEmailsApiResponse"/>&gt;</returns>
-        Task<IListEmailsApiResponse> ListEmailsAsync(string domain, Option<int> limit = default, Option<int> offset = default, Option<string> cursor = default, Option<int> sourcesLimit = default, Option<string> onlyIfFree = default, Option<string> xReaconCursor = default, Option<int> xReaconLimit = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IListEmailsApiResponse> ListEmailsAsync(string domain, Option<int> limit = default, Option<int> offset = default, Option<string> cursor = default, Option<string> onlyIfFree = default, Option<string> xReaconCursor = default, Option<int> xReaconLimit = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List and reveal emails for a domain
         /// </summary>
         /// <remarks>
-        /// Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+        /// Lists emails. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
         /// </remarks>
         /// <param name="domain"></param>
         /// <param name="limit"> (optional)</param>
         /// <param name="offset"> (optional)</param>
         /// <param name="cursor"> (optional)</param>
-        /// <param name="sourcesLimit"> (optional)</param>
         /// <param name="onlyIfFree"> (optional)</param>
         /// <param name="xReaconCursor">Overrides the query cursor. (optional)</param>
         /// <param name="xReaconLimit">Page size; capped by the query limit when both are provided. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IListEmailsApiResponse"/>?&gt;</returns>
-        Task<IListEmailsApiResponse?> ListEmailsOrDefaultAsync(string domain, Option<int> limit = default, Option<int> offset = default, Option<string> cursor = default, Option<int> sourcesLimit = default, Option<string> onlyIfFree = default, Option<string> xReaconCursor = default, Option<int> xReaconLimit = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IListEmailsApiResponse?> ListEmailsOrDefaultAsync(string domain, Option<int> limit = default, Option<int> offset = default, Option<string> cursor = default, Option<string> onlyIfFree = default, Option<string> xReaconCursor = default, Option<int> xReaconLimit = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Reveal an email profile
         /// </summary>
         /// <remarks>
-        /// Reveals an email profile with a bounded list of mentions and may create a team lead. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+        /// Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="email"></param>
-        /// <param name="limit"> (optional)</param>
-        /// <param name="xReaconLimit">Overrides the query limit, then bounded to 1–500. (optional)</param>
+        /// <param name="limit">Ignored, removed in the next release. (optional) (deprecated)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IRevealEmailApiResponse"/>&gt;</returns>
-        Task<IRevealEmailApiResponse> RevealEmailAsync(string email, Option<int> limit = default, Option<int> xReaconLimit = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IRevealEmailApiResponse> RevealEmailAsync(string email, Option<int> limit = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Reveal an email profile
         /// </summary>
         /// <remarks>
-        /// Reveals an email profile with a bounded list of mentions and may create a team lead. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+        /// Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
         /// </remarks>
         /// <param name="email"></param>
-        /// <param name="limit"> (optional)</param>
-        /// <param name="xReaconLimit">Overrides the query limit, then bounded to 1–500. (optional)</param>
+        /// <param name="limit">Ignored, removed in the next release. (optional) (deprecated)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IRevealEmailApiResponse"/>?&gt;</returns>
-        Task<IRevealEmailApiResponse?> RevealEmailOrDefaultAsync(string email, Option<int> limit = default, Option<int> xReaconLimit = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IRevealEmailApiResponse?> RevealEmailOrDefaultAsync(string email, Option<int> limit = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Reveal an email profile by ID
         /// </summary>
         /// <remarks>
-        /// Reveals an email profile by its stable ID with a bounded list of mentions. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+        /// Reveals an email profile by its stable ID, with active_sources as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="limit"> (optional)</param>
-        /// <param name="xReaconLimit">Overrides the query limit, then bounded to 1–500. (optional)</param>
+        /// <param name="limit">Ignored, removed in the next release. (optional) (deprecated)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IRevealEmailByIdApiResponse"/>&gt;</returns>
-        Task<IRevealEmailByIdApiResponse> RevealEmailByIdAsync(string id, Option<int> limit = default, Option<int> xReaconLimit = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IRevealEmailByIdApiResponse> RevealEmailByIdAsync(string id, Option<int> limit = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Reveal an email profile by ID
         /// </summary>
         /// <remarks>
-        /// Reveals an email profile by its stable ID with a bounded list of mentions. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+        /// Reveals an email profile by its stable ID, with active_sources as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
         /// </remarks>
         /// <param name="id"></param>
-        /// <param name="limit"> (optional)</param>
-        /// <param name="xReaconLimit">Overrides the query limit, then bounded to 1–500. (optional)</param>
+        /// <param name="limit">Ignored, removed in the next release. (optional) (deprecated)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IRevealEmailByIdApiResponse"/>?&gt;</returns>
-        Task<IRevealEmailByIdApiResponse?> RevealEmailByIdOrDefaultAsync(string id, Option<int> limit = default, Option<int> xReaconLimit = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IRevealEmailByIdApiResponse?> RevealEmailByIdOrDefaultAsync(string id, Option<int> limit = default, System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>
@@ -235,7 +229,7 @@ namespace Reacon.Sdk.Api
     /// <summary>
     /// The <see cref="IListEmailMentionsApiResponse"/>
     /// </summary>
-    public interface IListEmailMentionsApiResponse : Reacon.Sdk.Client.IApiResponse, IOk<Reacon.Sdk.Model.EmailMentionsPage?>, IBadRequest<Reacon.Sdk.Model.ApiError?>, IUnauthorized<Reacon.Sdk.Model.ApiError?>, IForbidden<Reacon.Sdk.Model.ApiError?>, ITooManyRequests<Reacon.Sdk.Model.ApiError?>, IInternalServerError<Reacon.Sdk.Model.ApiError?>, IDefault<Reacon.Sdk.Model.ApiError?>
+    public interface IListEmailMentionsApiResponse : Reacon.Sdk.Client.IApiResponse, IOk<Reacon.Sdk.Model.EmailMentionsPage?>, IBadRequest<Reacon.Sdk.Model.ApiError?>, IUnauthorized<Reacon.Sdk.Model.ApiError?>, IForbidden<Reacon.Sdk.Model.InsightsRequiredError?>, ITooManyRequests<Reacon.Sdk.Model.ApiError?>, IInternalServerError<Reacon.Sdk.Model.ApiError?>, IDefault<Reacon.Sdk.Model.ApiError?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -1248,7 +1242,7 @@ namespace Reacon.Sdk.Api
         partial void OnErrorListEmailMentions(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string email, Option<int> limit, Option<string> cursor, Option<int> xReaconLimit, Option<string> xReaconCursor);
 
         /// <summary>
-        /// List sources mentioning an email Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+        /// List sources mentioning an email Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED. A page holds at most 50 sources. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
         /// </summary>
         /// <param name="email"></param>
         /// <param name="limit"> (optional)</param>
@@ -1270,7 +1264,7 @@ namespace Reacon.Sdk.Api
         }
 
         /// <summary>
-        /// List sources mentioning an email Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+        /// List sources mentioning an email Returns a cursor page of source mentions, for an email your team has opened in Web insights this month (GET /v1/insights/{email}). For any other email, known or not, the answer is 403 with code INSIGHTS_REQUIRED. A page holds at most 50 sources. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="email"></param>
@@ -1593,32 +1587,32 @@ namespace Reacon.Sdk.Api
             /// Deserializes the response if the response is 403 Forbidden
             /// </summary>
             /// <returns></returns>
-            public Reacon.Sdk.Model.ApiError? Forbidden()
+            public Reacon.Sdk.Model.InsightsRequiredError? Forbidden()
             {
                 bool suppressDefault = false;
-                Reacon.Sdk.Model.ApiError? result = null;
+                Reacon.Sdk.Model.InsightsRequiredError? result = null;
                 OnForbidden(ref suppressDefault, ref result);
                 if (!suppressDefault)
                     result = DefaultForbidden();
                 return result;
             }
 
-            private Reacon.Sdk.Model.ApiError? DefaultForbidden()
+            private Reacon.Sdk.Model.InsightsRequiredError? DefaultForbidden()
             {
                 // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
                 return IsForbidden
-                    ? System.Text.Json.JsonSerializer.Deserialize<Reacon.Sdk.Model.ApiError>(RawContent, _jsonSerializerOptions)
+                    ? System.Text.Json.JsonSerializer.Deserialize<Reacon.Sdk.Model.InsightsRequiredError>(RawContent, _jsonSerializerOptions)
                     : null;
             }
 
-            partial void OnForbidden(ref bool suppressDefault, ref Reacon.Sdk.Model.ApiError? result);
+            partial void OnForbidden(ref bool suppressDefault, ref Reacon.Sdk.Model.InsightsRequiredError? result);
 
             /// <summary>
             /// Returns true if the response is 403 Forbidden and the deserialized response is not null
             /// </summary>
             /// <param name="result"></param>
             /// <returns></returns>
-            public bool TryForbidden([NotNullWhen(true)]out Reacon.Sdk.Model.ApiError? result)
+            public bool TryForbidden([NotNullWhen(true)]out Reacon.Sdk.Model.InsightsRequiredError? result)
             {
                 result = null;
 
@@ -1794,7 +1788,7 @@ namespace Reacon.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatListEmails(ref string domain, ref Option<int> limit, ref Option<int> offset, ref Option<string> cursor, ref Option<int> sourcesLimit, ref Option<string> onlyIfFree, ref Option<string> xReaconCursor, ref Option<int> xReaconLimit);
+        partial void FormatListEmails(ref string domain, ref Option<int> limit, ref Option<int> offset, ref Option<string> cursor, ref Option<string> onlyIfFree, ref Option<string> xReaconCursor, ref Option<int> xReaconLimit);
 
         /// <summary>
         /// Validates the request parameters
@@ -1827,14 +1821,13 @@ namespace Reacon.Sdk.Api
         /// <param name="limit"></param>
         /// <param name="offset"></param>
         /// <param name="cursor"></param>
-        /// <param name="sourcesLimit"></param>
         /// <param name="onlyIfFree"></param>
         /// <param name="xReaconCursor"></param>
         /// <param name="xReaconLimit"></param>
-        private void AfterListEmailsDefaultImplementation(IListEmailsApiResponse apiResponseLocalVar, string domain, Option<int> limit, Option<int> offset, Option<string> cursor, Option<int> sourcesLimit, Option<string> onlyIfFree, Option<string> xReaconCursor, Option<int> xReaconLimit)
+        private void AfterListEmailsDefaultImplementation(IListEmailsApiResponse apiResponseLocalVar, string domain, Option<int> limit, Option<int> offset, Option<string> cursor, Option<string> onlyIfFree, Option<string> xReaconCursor, Option<int> xReaconLimit)
         {
             bool suppressDefaultLog = false;
-            AfterListEmails(ref suppressDefaultLog, apiResponseLocalVar, domain, limit, offset, cursor, sourcesLimit, onlyIfFree, xReaconCursor, xReaconLimit);
+            AfterListEmails(ref suppressDefaultLog, apiResponseLocalVar, domain, limit, offset, cursor, onlyIfFree, xReaconCursor, xReaconLimit);
             if (!suppressDefaultLog)
                 Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -1848,11 +1841,10 @@ namespace Reacon.Sdk.Api
         /// <param name="limit"></param>
         /// <param name="offset"></param>
         /// <param name="cursor"></param>
-        /// <param name="sourcesLimit"></param>
         /// <param name="onlyIfFree"></param>
         /// <param name="xReaconCursor"></param>
         /// <param name="xReaconLimit"></param>
-        partial void AfterListEmails(ref bool suppressDefaultLog, IListEmailsApiResponse apiResponseLocalVar, string domain, Option<int> limit, Option<int> offset, Option<string> cursor, Option<int> sourcesLimit, Option<string> onlyIfFree, Option<string> xReaconCursor, Option<int> xReaconLimit);
+        partial void AfterListEmails(ref bool suppressDefaultLog, IListEmailsApiResponse apiResponseLocalVar, string domain, Option<int> limit, Option<int> offset, Option<string> cursor, Option<string> onlyIfFree, Option<string> xReaconCursor, Option<int> xReaconLimit);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -1864,14 +1856,13 @@ namespace Reacon.Sdk.Api
         /// <param name="limit"></param>
         /// <param name="offset"></param>
         /// <param name="cursor"></param>
-        /// <param name="sourcesLimit"></param>
         /// <param name="onlyIfFree"></param>
         /// <param name="xReaconCursor"></param>
         /// <param name="xReaconLimit"></param>
-        private void OnErrorListEmailsDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string domain, Option<int> limit, Option<int> offset, Option<string> cursor, Option<int> sourcesLimit, Option<string> onlyIfFree, Option<string> xReaconCursor, Option<int> xReaconLimit)
+        private void OnErrorListEmailsDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string domain, Option<int> limit, Option<int> offset, Option<string> cursor, Option<string> onlyIfFree, Option<string> xReaconCursor, Option<int> xReaconLimit)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorListEmails(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, domain, limit, offset, cursor, sourcesLimit, onlyIfFree, xReaconCursor, xReaconLimit);
+            OnErrorListEmails(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, domain, limit, offset, cursor, onlyIfFree, xReaconCursor, xReaconLimit);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -1887,30 +1878,28 @@ namespace Reacon.Sdk.Api
         /// <param name="limit"></param>
         /// <param name="offset"></param>
         /// <param name="cursor"></param>
-        /// <param name="sourcesLimit"></param>
         /// <param name="onlyIfFree"></param>
         /// <param name="xReaconCursor"></param>
         /// <param name="xReaconLimit"></param>
-        partial void OnErrorListEmails(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string domain, Option<int> limit, Option<int> offset, Option<string> cursor, Option<int> sourcesLimit, Option<string> onlyIfFree, Option<string> xReaconCursor, Option<int> xReaconLimit);
+        partial void OnErrorListEmails(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string domain, Option<int> limit, Option<int> offset, Option<string> cursor, Option<string> onlyIfFree, Option<string> xReaconCursor, Option<int> xReaconLimit);
 
         /// <summary>
-        /// List and reveal emails for a domain Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+        /// List and reveal emails for a domain Lists emails. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
         /// </summary>
         /// <param name="domain"></param>
         /// <param name="limit"> (optional)</param>
         /// <param name="offset"> (optional)</param>
         /// <param name="cursor"> (optional)</param>
-        /// <param name="sourcesLimit"> (optional)</param>
         /// <param name="onlyIfFree"> (optional)</param>
         /// <param name="xReaconCursor">Overrides the query cursor. (optional)</param>
         /// <param name="xReaconLimit">Page size; capped by the query limit when both are provided. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IListEmailsApiResponse"/>&gt;</returns>
-        public async Task<IListEmailsApiResponse?> ListEmailsOrDefaultAsync(string domain, Option<int> limit = default, Option<int> offset = default, Option<string> cursor = default, Option<int> sourcesLimit = default, Option<string> onlyIfFree = default, Option<string> xReaconCursor = default, Option<int> xReaconLimit = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IListEmailsApiResponse?> ListEmailsOrDefaultAsync(string domain, Option<int> limit = default, Option<int> offset = default, Option<string> cursor = default, Option<string> onlyIfFree = default, Option<string> xReaconCursor = default, Option<int> xReaconLimit = default, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await ListEmailsAsync(domain, limit, offset, cursor, sourcesLimit, onlyIfFree, xReaconCursor, xReaconLimit, cancellationToken).ConfigureAwait(false);
+                return await ListEmailsAsync(domain, limit, offset, cursor, onlyIfFree, xReaconCursor, xReaconLimit, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -1919,20 +1908,19 @@ namespace Reacon.Sdk.Api
         }
 
         /// <summary>
-        /// List and reveal emails for a domain Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+        /// List and reveal emails for a domain Lists emails. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="domain"></param>
         /// <param name="limit"> (optional)</param>
         /// <param name="offset"> (optional)</param>
         /// <param name="cursor"> (optional)</param>
-        /// <param name="sourcesLimit"> (optional)</param>
         /// <param name="onlyIfFree"> (optional)</param>
         /// <param name="xReaconCursor">Overrides the query cursor. (optional)</param>
         /// <param name="xReaconLimit">Page size; capped by the query limit when both are provided. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IListEmailsApiResponse"/>&gt;</returns>
-        public async Task<IListEmailsApiResponse> ListEmailsAsync(string domain, Option<int> limit = default, Option<int> offset = default, Option<string> cursor = default, Option<int> sourcesLimit = default, Option<string> onlyIfFree = default, Option<string> xReaconCursor = default, Option<int> xReaconLimit = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IListEmailsApiResponse> ListEmailsAsync(string domain, Option<int> limit = default, Option<int> offset = default, Option<string> cursor = default, Option<string> onlyIfFree = default, Option<string> xReaconCursor = default, Option<int> xReaconLimit = default, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
@@ -1940,7 +1928,7 @@ namespace Reacon.Sdk.Api
             {
                 ValidateListEmails(domain, cursor, onlyIfFree, xReaconCursor);
 
-                FormatListEmails(ref domain, ref limit, ref offset, ref cursor, ref sourcesLimit, ref onlyIfFree, ref xReaconCursor, ref xReaconLimit);
+                FormatListEmails(ref domain, ref limit, ref offset, ref cursor, ref onlyIfFree, ref xReaconCursor, ref xReaconLimit);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -1963,9 +1951,6 @@ namespace Reacon.Sdk.Api
 
                     if (cursor.IsSet)
                         parseQueryStringLocalVar["cursor"] = ClientUtils.ParameterToString(cursor.Value);
-
-                    if (sourcesLimit.IsSet)
-                        parseQueryStringLocalVar["sourcesLimit"] = ClientUtils.ParameterToString(sourcesLimit.Value);
 
                     if (onlyIfFree.IsSet)
                         parseQueryStringLocalVar["onlyIfFree"] = ClientUtils.ParameterToString(onlyIfFree.Value);
@@ -2031,7 +2016,7 @@ namespace Reacon.Sdk.Api
                             }
                         }
 
-                        AfterListEmailsDefaultImplementation(apiResponseLocalVar, domain, limit, offset, cursor, sourcesLimit, onlyIfFree, xReaconCursor, xReaconLimit);
+                        AfterListEmailsDefaultImplementation(apiResponseLocalVar, domain, limit, offset, cursor, onlyIfFree, xReaconCursor, xReaconLimit);
 
                         Events.ExecuteOnListEmails(apiResponseLocalVar);
 
@@ -2045,7 +2030,7 @@ namespace Reacon.Sdk.Api
             }
             catch(Exception e)
             {
-                OnErrorListEmailsDefaultImplementation(e, "/v1/emails", uriBuilderLocalVar.Path, domain, limit, offset, cursor, sourcesLimit, onlyIfFree, xReaconCursor, xReaconLimit);
+                OnErrorListEmailsDefaultImplementation(e, "/v1/emails", uriBuilderLocalVar.Path, domain, limit, offset, cursor, onlyIfFree, xReaconCursor, xReaconLimit);
                 Events.ExecuteOnErrorListEmails(e);
                 throw;
             }
@@ -2456,7 +2441,7 @@ namespace Reacon.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatRevealEmail(ref string email, ref Option<int> limit, ref Option<int> xReaconLimit);
+        partial void FormatRevealEmail(ref string email, ref Option<int> limit);
 
         /// <summary>
         /// Validates the request parameters
@@ -2475,11 +2460,10 @@ namespace Reacon.Sdk.Api
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="email"></param>
         /// <param name="limit"></param>
-        /// <param name="xReaconLimit"></param>
-        private void AfterRevealEmailDefaultImplementation(IRevealEmailApiResponse apiResponseLocalVar, string email, Option<int> limit, Option<int> xReaconLimit)
+        private void AfterRevealEmailDefaultImplementation(IRevealEmailApiResponse apiResponseLocalVar, string email, Option<int> limit)
         {
             bool suppressDefaultLog = false;
-            AfterRevealEmail(ref suppressDefaultLog, apiResponseLocalVar, email, limit, xReaconLimit);
+            AfterRevealEmail(ref suppressDefaultLog, apiResponseLocalVar, email, limit);
             if (!suppressDefaultLog)
                 Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -2491,8 +2475,7 @@ namespace Reacon.Sdk.Api
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="email"></param>
         /// <param name="limit"></param>
-        /// <param name="xReaconLimit"></param>
-        partial void AfterRevealEmail(ref bool suppressDefaultLog, IRevealEmailApiResponse apiResponseLocalVar, string email, Option<int> limit, Option<int> xReaconLimit);
+        partial void AfterRevealEmail(ref bool suppressDefaultLog, IRevealEmailApiResponse apiResponseLocalVar, string email, Option<int> limit);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -2502,11 +2485,10 @@ namespace Reacon.Sdk.Api
         /// <param name="pathLocalVar"></param>
         /// <param name="email"></param>
         /// <param name="limit"></param>
-        /// <param name="xReaconLimit"></param>
-        private void OnErrorRevealEmailDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string email, Option<int> limit, Option<int> xReaconLimit)
+        private void OnErrorRevealEmailDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string email, Option<int> limit)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorRevealEmail(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, email, limit, xReaconLimit);
+            OnErrorRevealEmail(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, email, limit);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -2520,22 +2502,20 @@ namespace Reacon.Sdk.Api
         /// <param name="pathLocalVar"></param>
         /// <param name="email"></param>
         /// <param name="limit"></param>
-        /// <param name="xReaconLimit"></param>
-        partial void OnErrorRevealEmail(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string email, Option<int> limit, Option<int> xReaconLimit);
+        partial void OnErrorRevealEmail(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string email, Option<int> limit);
 
         /// <summary>
-        /// Reveal an email profile Reveals an email profile with a bounded list of mentions and may create a team lead. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+        /// Reveal an email profile Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
         /// </summary>
         /// <param name="email"></param>
-        /// <param name="limit"> (optional)</param>
-        /// <param name="xReaconLimit">Overrides the query limit, then bounded to 1–500. (optional)</param>
+        /// <param name="limit">Ignored, removed in the next release. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IRevealEmailApiResponse"/>&gt;</returns>
-        public async Task<IRevealEmailApiResponse?> RevealEmailOrDefaultAsync(string email, Option<int> limit = default, Option<int> xReaconLimit = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IRevealEmailApiResponse?> RevealEmailOrDefaultAsync(string email, Option<int> limit = default, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await RevealEmailAsync(email, limit, xReaconLimit, cancellationToken).ConfigureAwait(false);
+                return await RevealEmailAsync(email, limit, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -2544,15 +2524,14 @@ namespace Reacon.Sdk.Api
         }
 
         /// <summary>
-        /// Reveal an email profile Reveals an email profile with a bounded list of mentions and may create a team lead. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+        /// Reveal an email profile Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="email"></param>
-        /// <param name="limit"> (optional)</param>
-        /// <param name="xReaconLimit">Overrides the query limit, then bounded to 1–500. (optional)</param>
+        /// <param name="limit">Ignored, removed in the next release. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IRevealEmailApiResponse"/>&gt;</returns>
-        public async Task<IRevealEmailApiResponse> RevealEmailAsync(string email, Option<int> limit = default, Option<int> xReaconLimit = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IRevealEmailApiResponse> RevealEmailAsync(string email, Option<int> limit = default, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
@@ -2560,7 +2539,7 @@ namespace Reacon.Sdk.Api
             {
                 ValidateRevealEmail(email);
 
-                FormatRevealEmail(ref email, ref limit, ref xReaconLimit);
+                FormatRevealEmail(ref email, ref limit);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -2578,19 +2557,6 @@ namespace Reacon.Sdk.Api
                         parseQueryStringLocalVar["limit"] = ClientUtils.ParameterToString(limit.Value);
 
                     uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
-
-                    if (xReaconLimit.IsSet)
-                    {
-                      // Set client side default value of Header Param "x-reacon-limit".                    
-                      if (ClientUtils.IsContentHeader("x-reacon-limit"))
-                      {
-                          httpRequestMessageLocalVar.Content?.Headers.Add("x-reacon-limit", ClientUtils.ParameterToString(xReaconLimit.Value));
-                      }
-                      else
-                      {
-                          httpRequestMessageLocalVar.Headers.Add("x-reacon-limit", ClientUtils.ParameterToString(xReaconLimit.Value));
-                      }
-                    }
 
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
                     ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await (ApiKeyProvider ?? throw new InvalidOperationException("Configure ApiKeyProvider for this operation")).GetAsync("X-API-Key", cancellationToken).ConfigureAwait(false);
@@ -2625,7 +2591,7 @@ namespace Reacon.Sdk.Api
                             }
                         }
 
-                        AfterRevealEmailDefaultImplementation(apiResponseLocalVar, email, limit, xReaconLimit);
+                        AfterRevealEmailDefaultImplementation(apiResponseLocalVar, email, limit);
 
                         Events.ExecuteOnRevealEmail(apiResponseLocalVar);
 
@@ -2639,7 +2605,7 @@ namespace Reacon.Sdk.Api
             }
             catch(Exception e)
             {
-                OnErrorRevealEmailDefaultImplementation(e, "/v1/emails/{email}", uriBuilderLocalVar.Path, email, limit, xReaconLimit);
+                OnErrorRevealEmailDefaultImplementation(e, "/v1/emails/{email}", uriBuilderLocalVar.Path, email, limit);
                 Events.ExecuteOnErrorRevealEmail(e);
                 throw;
             }
@@ -3150,7 +3116,7 @@ namespace Reacon.Sdk.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatRevealEmailById(ref string id, ref Option<int> limit, ref Option<int> xReaconLimit);
+        partial void FormatRevealEmailById(ref string id, ref Option<int> limit);
 
         /// <summary>
         /// Validates the request parameters
@@ -3169,11 +3135,10 @@ namespace Reacon.Sdk.Api
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="id"></param>
         /// <param name="limit"></param>
-        /// <param name="xReaconLimit"></param>
-        private void AfterRevealEmailByIdDefaultImplementation(IRevealEmailByIdApiResponse apiResponseLocalVar, string id, Option<int> limit, Option<int> xReaconLimit)
+        private void AfterRevealEmailByIdDefaultImplementation(IRevealEmailByIdApiResponse apiResponseLocalVar, string id, Option<int> limit)
         {
             bool suppressDefaultLog = false;
-            AfterRevealEmailById(ref suppressDefaultLog, apiResponseLocalVar, id, limit, xReaconLimit);
+            AfterRevealEmailById(ref suppressDefaultLog, apiResponseLocalVar, id, limit);
             if (!suppressDefaultLog)
                 Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -3185,8 +3150,7 @@ namespace Reacon.Sdk.Api
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="id"></param>
         /// <param name="limit"></param>
-        /// <param name="xReaconLimit"></param>
-        partial void AfterRevealEmailById(ref bool suppressDefaultLog, IRevealEmailByIdApiResponse apiResponseLocalVar, string id, Option<int> limit, Option<int> xReaconLimit);
+        partial void AfterRevealEmailById(ref bool suppressDefaultLog, IRevealEmailByIdApiResponse apiResponseLocalVar, string id, Option<int> limit);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -3196,11 +3160,10 @@ namespace Reacon.Sdk.Api
         /// <param name="pathLocalVar"></param>
         /// <param name="id"></param>
         /// <param name="limit"></param>
-        /// <param name="xReaconLimit"></param>
-        private void OnErrorRevealEmailByIdDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id, Option<int> limit, Option<int> xReaconLimit)
+        private void OnErrorRevealEmailByIdDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id, Option<int> limit)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorRevealEmailById(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, id, limit, xReaconLimit);
+            OnErrorRevealEmailById(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, id, limit);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -3214,22 +3177,20 @@ namespace Reacon.Sdk.Api
         /// <param name="pathLocalVar"></param>
         /// <param name="id"></param>
         /// <param name="limit"></param>
-        /// <param name="xReaconLimit"></param>
-        partial void OnErrorRevealEmailById(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id, Option<int> limit, Option<int> xReaconLimit);
+        partial void OnErrorRevealEmailById(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id, Option<int> limit);
 
         /// <summary>
-        /// Reveal an email profile by ID Reveals an email profile by its stable ID with a bounded list of mentions. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+        /// Reveal an email profile by ID Reveals an email profile by its stable ID, with active_sources as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
         /// </summary>
         /// <param name="id"></param>
-        /// <param name="limit"> (optional)</param>
-        /// <param name="xReaconLimit">Overrides the query limit, then bounded to 1–500. (optional)</param>
+        /// <param name="limit">Ignored, removed in the next release. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IRevealEmailByIdApiResponse"/>&gt;</returns>
-        public async Task<IRevealEmailByIdApiResponse?> RevealEmailByIdOrDefaultAsync(string id, Option<int> limit = default, Option<int> xReaconLimit = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IRevealEmailByIdApiResponse?> RevealEmailByIdOrDefaultAsync(string id, Option<int> limit = default, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await RevealEmailByIdAsync(id, limit, xReaconLimit, cancellationToken).ConfigureAwait(false);
+                return await RevealEmailByIdAsync(id, limit, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -3238,15 +3199,14 @@ namespace Reacon.Sdk.Api
         }
 
         /// <summary>
-        /// Reveal an email profile by ID Reveals an email profile by its stable ID with a bounded list of mentions. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+        /// Reveal an email profile by ID Reveals an email profile by its stable ID, with active_sources as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
-        /// <param name="limit"> (optional)</param>
-        /// <param name="xReaconLimit">Overrides the query limit, then bounded to 1–500. (optional)</param>
+        /// <param name="limit">Ignored, removed in the next release. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IRevealEmailByIdApiResponse"/>&gt;</returns>
-        public async Task<IRevealEmailByIdApiResponse> RevealEmailByIdAsync(string id, Option<int> limit = default, Option<int> xReaconLimit = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IRevealEmailByIdApiResponse> RevealEmailByIdAsync(string id, Option<int> limit = default, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
@@ -3254,7 +3214,7 @@ namespace Reacon.Sdk.Api
             {
                 ValidateRevealEmailById(id);
 
-                FormatRevealEmailById(ref id, ref limit, ref xReaconLimit);
+                FormatRevealEmailById(ref id, ref limit);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -3272,19 +3232,6 @@ namespace Reacon.Sdk.Api
                         parseQueryStringLocalVar["limit"] = ClientUtils.ParameterToString(limit.Value);
 
                     uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
-
-                    if (xReaconLimit.IsSet)
-                    {
-                      // Set client side default value of Header Param "x-reacon-limit".                    
-                      if (ClientUtils.IsContentHeader("x-reacon-limit"))
-                      {
-                          httpRequestMessageLocalVar.Content?.Headers.Add("x-reacon-limit", ClientUtils.ParameterToString(xReaconLimit.Value));
-                      }
-                      else
-                      {
-                          httpRequestMessageLocalVar.Headers.Add("x-reacon-limit", ClientUtils.ParameterToString(xReaconLimit.Value));
-                      }
-                    }
 
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
                     ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await (ApiKeyProvider ?? throw new InvalidOperationException("Configure ApiKeyProvider for this operation")).GetAsync("X-API-Key", cancellationToken).ConfigureAwait(false);
@@ -3319,7 +3266,7 @@ namespace Reacon.Sdk.Api
                             }
                         }
 
-                        AfterRevealEmailByIdDefaultImplementation(apiResponseLocalVar, id, limit, xReaconLimit);
+                        AfterRevealEmailByIdDefaultImplementation(apiResponseLocalVar, id, limit);
 
                         Events.ExecuteOnRevealEmailById(apiResponseLocalVar);
 
@@ -3333,7 +3280,7 @@ namespace Reacon.Sdk.Api
             }
             catch(Exception e)
             {
-                OnErrorRevealEmailByIdDefaultImplementation(e, "/v1/emails/id/{id}", uriBuilderLocalVar.Path, id, limit, xReaconLimit);
+                OnErrorRevealEmailByIdDefaultImplementation(e, "/v1/emails/id/{id}", uriBuilderLocalVar.Path, id, limit);
                 Events.ExecuteOnErrorRevealEmailById(e);
                 throw;
             }
