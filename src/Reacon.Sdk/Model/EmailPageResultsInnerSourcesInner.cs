@@ -26,12 +26,12 @@ using Reacon.Sdk.Client;
 namespace Reacon.Sdk.Model
 {
     /// <summary>
-    /// EmailRevealResponseMentionsInner
+    /// EmailPageResultsInnerSourcesInner
     /// </summary>
-    public partial class EmailRevealResponseMentionsInner : IValidatableObject
+    public partial class EmailPageResultsInnerSourcesInner : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="EmailRevealResponseMentionsInner" /> class.
+        /// Initializes a new instance of the <see cref="EmailPageResultsInnerSourcesInner" /> class.
         /// </summary>
         /// <param name="domain">domain</param>
         /// <param name="email">email</param>
@@ -40,7 +40,7 @@ namespace Reacon.Sdk.Model
         /// <param name="sourceType">sourceType</param>
         /// <param name="sourceUrl">sourceUrl</param>
         [JsonConstructor]
-        public EmailRevealResponseMentionsInner(string domain, string email, string firstSeen, string lastSeen, string sourceType, string sourceUrl)
+        public EmailPageResultsInnerSourcesInner(string domain, string email, string firstSeen, string lastSeen, string sourceType, string sourceUrl)
         {
             Domain = domain;
             Email = email;
@@ -102,7 +102,7 @@ namespace Reacon.Sdk.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class EmailRevealResponseMentionsInner {\n");
+            sb.Append("class EmailPageResultsInnerSourcesInner {\n");
             sb.Append("  Domain: ").Append(Domain).Append("\n");
             sb.Append("  Email: ").Append(Email).Append("\n");
             sb.Append("  FirstSeen: ").Append(FirstSeen).Append("\n");
@@ -126,29 +126,29 @@ namespace Reacon.Sdk.Model
     }
 
     /// <summary>
-    /// A Json converter for type <see cref="EmailRevealResponseMentionsInner" />
+    /// A Json converter for type <see cref="EmailPageResultsInnerSourcesInner" />
     /// </summary>
-    public partial class EmailRevealResponseMentionsInnerJsonConverter : JsonConverter<EmailRevealResponseMentionsInner>
+    public partial class EmailPageResultsInnerSourcesInnerJsonConverter : JsonConverter<EmailPageResultsInnerSourcesInner>
     {
         partial void OnCreated();
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="EmailRevealResponseMentionsInnerJsonConverter" /> class.
+        /// Initializes a new instance of the <see cref="EmailPageResultsInnerSourcesInnerJsonConverter" /> class.
         /// </summary>
-        public EmailRevealResponseMentionsInnerJsonConverter()
+        public EmailPageResultsInnerSourcesInnerJsonConverter()
         {
             OnCreated();
         }
 
         /// <summary>
-        /// Deserializes json to <see cref="EmailRevealResponseMentionsInner" />
+        /// Deserializes json to <see cref="EmailPageResultsInnerSourcesInner" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
         /// <param name="typeToConvert"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <returns></returns>
         /// <exception cref="JsonException"></exception>
-        public override EmailRevealResponseMentionsInner Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
+        public override EmailPageResultsInnerSourcesInner Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
             var additionalProperties = new Dictionary<string, JsonElement>();
@@ -207,101 +207,101 @@ namespace Reacon.Sdk.Model
             }
 
             if (!domain.IsSet)
-                throw new ArgumentException("Property is required for class EmailRevealResponseMentionsInner.", nameof(domain));
+                throw new ArgumentException("Property is required for class EmailPageResultsInnerSourcesInner.", nameof(domain));
 
             if (!email.IsSet)
-                throw new ArgumentException("Property is required for class EmailRevealResponseMentionsInner.", nameof(email));
+                throw new ArgumentException("Property is required for class EmailPageResultsInnerSourcesInner.", nameof(email));
 
             if (!firstSeen.IsSet)
-                throw new ArgumentException("Property is required for class EmailRevealResponseMentionsInner.", nameof(firstSeen));
+                throw new ArgumentException("Property is required for class EmailPageResultsInnerSourcesInner.", nameof(firstSeen));
 
             if (!lastSeen.IsSet)
-                throw new ArgumentException("Property is required for class EmailRevealResponseMentionsInner.", nameof(lastSeen));
+                throw new ArgumentException("Property is required for class EmailPageResultsInnerSourcesInner.", nameof(lastSeen));
 
             if (!sourceType.IsSet)
-                throw new ArgumentException("Property is required for class EmailRevealResponseMentionsInner.", nameof(sourceType));
+                throw new ArgumentException("Property is required for class EmailPageResultsInnerSourcesInner.", nameof(sourceType));
 
             if (!sourceUrl.IsSet)
-                throw new ArgumentException("Property is required for class EmailRevealResponseMentionsInner.", nameof(sourceUrl));
+                throw new ArgumentException("Property is required for class EmailPageResultsInnerSourcesInner.", nameof(sourceUrl));
 
             if (domain.IsSet && domain.Value == null)
-                throw new ArgumentNullException(nameof(domain), "Property is not nullable for class EmailRevealResponseMentionsInner.");
+                throw new ArgumentNullException(nameof(domain), "Property is not nullable for class EmailPageResultsInnerSourcesInner.");
 
             if (email.IsSet && email.Value == null)
-                throw new ArgumentNullException(nameof(email), "Property is not nullable for class EmailRevealResponseMentionsInner.");
+                throw new ArgumentNullException(nameof(email), "Property is not nullable for class EmailPageResultsInnerSourcesInner.");
 
             if (firstSeen.IsSet && firstSeen.Value == null)
-                throw new ArgumentNullException(nameof(firstSeen), "Property is not nullable for class EmailRevealResponseMentionsInner.");
+                throw new ArgumentNullException(nameof(firstSeen), "Property is not nullable for class EmailPageResultsInnerSourcesInner.");
 
             if (lastSeen.IsSet && lastSeen.Value == null)
-                throw new ArgumentNullException(nameof(lastSeen), "Property is not nullable for class EmailRevealResponseMentionsInner.");
+                throw new ArgumentNullException(nameof(lastSeen), "Property is not nullable for class EmailPageResultsInnerSourcesInner.");
 
             if (sourceType.IsSet && sourceType.Value == null)
-                throw new ArgumentNullException(nameof(sourceType), "Property is not nullable for class EmailRevealResponseMentionsInner.");
+                throw new ArgumentNullException(nameof(sourceType), "Property is not nullable for class EmailPageResultsInnerSourcesInner.");
 
             if (sourceUrl.IsSet && sourceUrl.Value == null)
-                throw new ArgumentNullException(nameof(sourceUrl), "Property is not nullable for class EmailRevealResponseMentionsInner.");
+                throw new ArgumentNullException(nameof(sourceUrl), "Property is not nullable for class EmailPageResultsInnerSourcesInner.");
 
-            var reaconModelResult = new EmailRevealResponseMentionsInner(domain.Value!, email.Value!, firstSeen.Value!, lastSeen.Value!, sourceType.Value!, sourceUrl.Value!);
+            var reaconModelResult = new EmailPageResultsInnerSourcesInner(domain.Value!, email.Value!, firstSeen.Value!, lastSeen.Value!, sourceType.Value!, sourceUrl.Value!);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
 
         /// <summary>
-        /// Serializes a <see cref="EmailRevealResponseMentionsInner" />
+        /// Serializes a <see cref="EmailPageResultsInnerSourcesInner" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="emailRevealResponseMentionsInner"></param>
+        /// <param name="emailPageResultsInnerSourcesInner"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <exception cref="NotImplementedException"></exception>
-        public override void Write(Utf8JsonWriter writer, EmailRevealResponseMentionsInner emailRevealResponseMentionsInner, JsonSerializerOptions jsonSerializerOptions)
+        public override void Write(Utf8JsonWriter writer, EmailPageResultsInnerSourcesInner emailPageResultsInnerSourcesInner, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
 
-            WriteProperties(writer, emailRevealResponseMentionsInner, jsonSerializerOptions);
+            WriteProperties(writer, emailPageResultsInnerSourcesInner, jsonSerializerOptions);
             writer.WriteEndObject();
         }
 
         /// <summary>
-        /// Serializes the properties of <see cref="EmailRevealResponseMentionsInner" />
+        /// Serializes the properties of <see cref="EmailPageResultsInnerSourcesInner" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="emailRevealResponseMentionsInner"></param>
+        /// <param name="emailPageResultsInnerSourcesInner"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <exception cref="NotImplementedException"></exception>
-        public void WriteProperties(Utf8JsonWriter writer, EmailRevealResponseMentionsInner emailRevealResponseMentionsInner, JsonSerializerOptions jsonSerializerOptions)
+        public void WriteProperties(Utf8JsonWriter writer, EmailPageResultsInnerSourcesInner emailPageResultsInnerSourcesInner, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (emailRevealResponseMentionsInner.Domain == null)
-                throw new ArgumentNullException(nameof(emailRevealResponseMentionsInner.Domain), "Property is required for class EmailRevealResponseMentionsInner.");
+            if (emailPageResultsInnerSourcesInner.Domain == null)
+                throw new ArgumentNullException(nameof(emailPageResultsInnerSourcesInner.Domain), "Property is required for class EmailPageResultsInnerSourcesInner.");
 
-            if (emailRevealResponseMentionsInner.Email == null)
-                throw new ArgumentNullException(nameof(emailRevealResponseMentionsInner.Email), "Property is required for class EmailRevealResponseMentionsInner.");
+            if (emailPageResultsInnerSourcesInner.Email == null)
+                throw new ArgumentNullException(nameof(emailPageResultsInnerSourcesInner.Email), "Property is required for class EmailPageResultsInnerSourcesInner.");
 
-            if (emailRevealResponseMentionsInner.FirstSeen == null)
-                throw new ArgumentNullException(nameof(emailRevealResponseMentionsInner.FirstSeen), "Property is required for class EmailRevealResponseMentionsInner.");
+            if (emailPageResultsInnerSourcesInner.FirstSeen == null)
+                throw new ArgumentNullException(nameof(emailPageResultsInnerSourcesInner.FirstSeen), "Property is required for class EmailPageResultsInnerSourcesInner.");
 
-            if (emailRevealResponseMentionsInner.LastSeen == null)
-                throw new ArgumentNullException(nameof(emailRevealResponseMentionsInner.LastSeen), "Property is required for class EmailRevealResponseMentionsInner.");
+            if (emailPageResultsInnerSourcesInner.LastSeen == null)
+                throw new ArgumentNullException(nameof(emailPageResultsInnerSourcesInner.LastSeen), "Property is required for class EmailPageResultsInnerSourcesInner.");
 
-            if (emailRevealResponseMentionsInner.SourceType == null)
-                throw new ArgumentNullException(nameof(emailRevealResponseMentionsInner.SourceType), "Property is required for class EmailRevealResponseMentionsInner.");
+            if (emailPageResultsInnerSourcesInner.SourceType == null)
+                throw new ArgumentNullException(nameof(emailPageResultsInnerSourcesInner.SourceType), "Property is required for class EmailPageResultsInnerSourcesInner.");
 
-            if (emailRevealResponseMentionsInner.SourceUrl == null)
-                throw new ArgumentNullException(nameof(emailRevealResponseMentionsInner.SourceUrl), "Property is required for class EmailRevealResponseMentionsInner.");
+            if (emailPageResultsInnerSourcesInner.SourceUrl == null)
+                throw new ArgumentNullException(nameof(emailPageResultsInnerSourcesInner.SourceUrl), "Property is required for class EmailPageResultsInnerSourcesInner.");
 
-            writer.WriteString("domain", emailRevealResponseMentionsInner.Domain);
+            writer.WriteString("domain", emailPageResultsInnerSourcesInner.Domain);
 
-            writer.WriteString("email", emailRevealResponseMentionsInner.Email);
+            writer.WriteString("email", emailPageResultsInnerSourcesInner.Email);
 
-            writer.WriteString("first_seen", emailRevealResponseMentionsInner.FirstSeen);
+            writer.WriteString("first_seen", emailPageResultsInnerSourcesInner.FirstSeen);
 
-            writer.WriteString("last_seen", emailRevealResponseMentionsInner.LastSeen);
+            writer.WriteString("last_seen", emailPageResultsInnerSourcesInner.LastSeen);
 
-            writer.WriteString("source_type", emailRevealResponseMentionsInner.SourceType);
+            writer.WriteString("source_type", emailPageResultsInnerSourcesInner.SourceType);
 
-            writer.WriteString("source_url", emailRevealResponseMentionsInner.SourceUrl);
+            writer.WriteString("source_url", emailPageResultsInnerSourcesInner.SourceUrl);
 
-            foreach (var property in emailRevealResponseMentionsInner.AdditionalProperties)
+            foreach (var property in emailPageResultsInnerSourcesInner.AdditionalProperties)
             {
                 if (property.Key == "domain" || property.Key == "email" || property.Key == "first_seen" || property.Key == "last_seen" || property.Key == "source_type" || property.Key == "source_url") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);

@@ -42,26 +42,24 @@ namespace Reacon.Sdk.Api
         /// Find the pages and platforms that show an email
         /// </summary>
         /// <remarks>
-        /// Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+        /// Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. A request with a read token must also carry the query value price, the number of credits its page shows: any other number, or none, is answered with 409 and nothing is charged; with an API key it is ignored. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="email"></param>
-        /// <param name="price">The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetEmailInsightsApiResponse"/>&gt;</returns>
-        Task<IGetEmailInsightsApiResponse> GetEmailInsightsAsync(string email, Option<int> price = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IGetEmailInsightsApiResponse> GetEmailInsightsAsync(string email, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Find the pages and platforms that show an email
         /// </summary>
         /// <remarks>
-        /// Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+        /// Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. A request with a read token must also carry the query value price, the number of credits its page shows: any other number, or none, is answered with 409 and nothing is charged; with an API key it is ignored. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
         /// </remarks>
         /// <param name="email"></param>
-        /// <param name="price">The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetEmailInsightsApiResponse"/>?&gt;</returns>
-        Task<IGetEmailInsightsApiResponse?> GetEmailInsightsOrDefaultAsync(string email, Option<int> price = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IGetEmailInsightsApiResponse?> GetEmailInsightsOrDefaultAsync(string email, System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>
@@ -204,7 +202,7 @@ namespace Reacon.Sdk.Api
             BearerTokenProvider = bearerTokenProvider;
         }
 
-        partial void FormatGetEmailInsights(ref string email, ref Option<int> price);
+        partial void FormatGetEmailInsights(ref string email);
 
         /// <summary>
         /// Validates the request parameters
@@ -222,11 +220,10 @@ namespace Reacon.Sdk.Api
         /// </summary>
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="email"></param>
-        /// <param name="price"></param>
-        private void AfterGetEmailInsightsDefaultImplementation(IGetEmailInsightsApiResponse apiResponseLocalVar, string email, Option<int> price)
+        private void AfterGetEmailInsightsDefaultImplementation(IGetEmailInsightsApiResponse apiResponseLocalVar, string email)
         {
             bool suppressDefaultLog = false;
-            AfterGetEmailInsights(ref suppressDefaultLog, apiResponseLocalVar, email, price);
+            AfterGetEmailInsights(ref suppressDefaultLog, apiResponseLocalVar, email);
             if (!suppressDefaultLog)
                 Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -237,8 +234,7 @@ namespace Reacon.Sdk.Api
         /// <param name="suppressDefaultLog"></param>
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="email"></param>
-        /// <param name="price"></param>
-        partial void AfterGetEmailInsights(ref bool suppressDefaultLog, IGetEmailInsightsApiResponse apiResponseLocalVar, string email, Option<int> price);
+        partial void AfterGetEmailInsights(ref bool suppressDefaultLog, IGetEmailInsightsApiResponse apiResponseLocalVar, string email);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -247,11 +243,10 @@ namespace Reacon.Sdk.Api
         /// <param name="pathFormatLocalVar"></param>
         /// <param name="pathLocalVar"></param>
         /// <param name="email"></param>
-        /// <param name="price"></param>
-        private void OnErrorGetEmailInsightsDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string email, Option<int> price)
+        private void OnErrorGetEmailInsightsDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string email)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorGetEmailInsights(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, email, price);
+            OnErrorGetEmailInsights(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, email);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -264,21 +259,19 @@ namespace Reacon.Sdk.Api
         /// <param name="pathFormatLocalVar"></param>
         /// <param name="pathLocalVar"></param>
         /// <param name="email"></param>
-        /// <param name="price"></param>
-        partial void OnErrorGetEmailInsights(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string email, Option<int> price);
+        partial void OnErrorGetEmailInsights(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string email);
 
         /// <summary>
-        /// Find the pages and platforms that show an email Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+        /// Find the pages and platforms that show an email Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. A request with a read token must also carry the query value price, the number of credits its page shows: any other number, or none, is answered with 409 and nothing is charged; with an API key it is ignored. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
         /// </summary>
         /// <param name="email"></param>
-        /// <param name="price">The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetEmailInsightsApiResponse"/>&gt;</returns>
-        public async Task<IGetEmailInsightsApiResponse?> GetEmailInsightsOrDefaultAsync(string email, Option<int> price = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IGetEmailInsightsApiResponse?> GetEmailInsightsOrDefaultAsync(string email, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await GetEmailInsightsAsync(email, price, cancellationToken).ConfigureAwait(false);
+                return await GetEmailInsightsAsync(email, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -287,14 +280,13 @@ namespace Reacon.Sdk.Api
         }
 
         /// <summary>
-        /// Find the pages and platforms that show an email Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+        /// Find the pages and platforms that show an email Costs 10 credits, once per team, email and calendar month (UTC): opening the same email again this month is free. It includes the reveal of the email; an earlier reveal does not lower the price. Nothing is charged when nothing is found: the credits are kept only when the answer has at least one mention or platform. It works for any address, known to us or not. An answer with a mention or a platform also gives your team the sources of that email (listEmailMentions) for the rest of the month, and for at least 24 hours. With fewer than 10 credits left, or over a member credit limit, the answer is 402, before the search starts. A request with a read token must also carry the query value price, the number of credits its page shows: any other number, or none, is answered with 409 and nothing is charged; with an API key it is ignored. If the search fails, the answer is 503 or an error event and the credits are given back; in the rare case that they cannot be, the message says that opening the email again is free. Each mention is a page that showed the email: lastSeen is the last time we saw it there (UTC), emailMoved is true when the last check of the page no longer found it, and excerpt holds the lines around the email as plain text. excerpt comes from our stored copy of the page, never from a new visit, hides other email addresses, and is absent when no copy is stored. error is a fixed sentence, set when the stored copy could not be read just now. insight is optional and currently not produced. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="email"></param>
-        /// <param name="price">The number of credits your page shows for this search. Required with a read token: any other number, or none, is answered with 409 and nothing is charged. Ignored with an API key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetEmailInsightsApiResponse"/>&gt;</returns>
-        public async Task<IGetEmailInsightsApiResponse> GetEmailInsightsAsync(string email, Option<int> price = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IGetEmailInsightsApiResponse> GetEmailInsightsAsync(string email, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
@@ -302,7 +294,7 @@ namespace Reacon.Sdk.Api
             {
                 ValidateGetEmailInsights(email);
 
-                FormatGetEmailInsights(ref email, ref price);
+                FormatGetEmailInsights(ref email);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -313,13 +305,6 @@ namespace Reacon.Sdk.Api
                         ? "/v1/insights/{email}"
                         : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/v1/insights/{email}");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bemail%7D", Uri.EscapeDataString(email.ToString()));
-
-                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
-
-                    if (price.IsSet)
-                        parseQueryStringLocalVar["price"] = ClientUtils.ParameterToString(price.Value);
-
-                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
 
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
                     ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await (ApiKeyProvider ?? throw new InvalidOperationException("Configure ApiKeyProvider for this operation")).GetAsync("X-API-Key", cancellationToken).ConfigureAwait(false);
@@ -354,7 +339,7 @@ namespace Reacon.Sdk.Api
                             }
                         }
 
-                        AfterGetEmailInsightsDefaultImplementation(apiResponseLocalVar, email, price);
+                        AfterGetEmailInsightsDefaultImplementation(apiResponseLocalVar, email);
 
                         Events.ExecuteOnGetEmailInsights(apiResponseLocalVar);
 
@@ -368,7 +353,7 @@ namespace Reacon.Sdk.Api
             }
             catch(Exception e)
             {
-                OnErrorGetEmailInsightsDefaultImplementation(e, "/v1/insights/{email}", uriBuilderLocalVar.Path, email, price);
+                OnErrorGetEmailInsightsDefaultImplementation(e, "/v1/insights/{email}", uriBuilderLocalVar.Path, email);
                 Events.ExecuteOnErrorGetEmailInsights(e);
                 throw;
             }
