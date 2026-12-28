@@ -36,13 +36,17 @@ namespace Reacon.Sdk.Model
         /// <param name="creditsAvailable">creditsAvailable</param>
         /// <param name="creditsUsed">creditsUsed</param>
         /// <param name="requests">requests</param>
+        /// <param name="creditsAvailableExact">Credits left in halves of a credit; creditsAvailable rounds it down.</param>
+        /// <param name="creditsUsedExact">Credits used in halves of a credit; creditsUsed rounds it up.</param>
         /// <param name="nextExpiration">nextExpiration</param>
         [JsonConstructor]
-        public ProductUsageOutput(int creditsAvailable, int creditsUsed, int requests, DateTimeOffset? nextExpiration = default)
+        public ProductUsageOutput(int creditsAvailable, int creditsUsed, int requests, Option<decimal?> creditsAvailableExact = default, Option<decimal?> creditsUsedExact = default, DateTimeOffset? nextExpiration = default)
         {
             CreditsAvailable = creditsAvailable;
             CreditsUsed = creditsUsed;
             Requests = requests;
+            CreditsAvailableExactOption = creditsAvailableExact;
+            CreditsUsedExactOption = creditsUsedExact;
             NextExpiration = nextExpiration;
             OnCreated();
         }
@@ -68,6 +72,34 @@ namespace Reacon.Sdk.Model
         public int Requests { get; set; }
 
         /// <summary>
+        /// Used to track the state of CreditsAvailableExact
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<decimal?> CreditsAvailableExactOption { get; private set; }
+
+        /// <summary>
+        /// Credits left in halves of a credit; creditsAvailable rounds it down.
+        /// </summary>
+        /// <value>Credits left in halves of a credit; creditsAvailable rounds it down.</value>
+        [JsonPropertyName("creditsAvailableExact")]
+        public decimal? CreditsAvailableExact { get { return this.CreditsAvailableExactOption.Value; } set { this.CreditsAvailableExactOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of CreditsUsedExact
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<decimal?> CreditsUsedExactOption { get; private set; }
+
+        /// <summary>
+        /// Credits used in halves of a credit; creditsUsed rounds it up.
+        /// </summary>
+        /// <value>Credits used in halves of a credit; creditsUsed rounds it up.</value>
+        [JsonPropertyName("creditsUsedExact")]
+        public decimal? CreditsUsedExact { get { return this.CreditsUsedExactOption.Value; } set { this.CreditsUsedExactOption = new(value); } }
+
+        /// <summary>
         /// Gets or Sets NextExpiration
         /// </summary>
         [JsonPropertyName("nextExpiration")]
@@ -90,6 +122,8 @@ namespace Reacon.Sdk.Model
             sb.Append("  CreditsAvailable: ").Append(CreditsAvailable).Append("\n");
             sb.Append("  CreditsUsed: ").Append(CreditsUsed).Append("\n");
             sb.Append("  Requests: ").Append(Requests).Append("\n");
+            sb.Append("  CreditsAvailableExact: ").Append(CreditsAvailableExact).Append("\n");
+            sb.Append("  CreditsUsedExact: ").Append(CreditsUsedExact).Append("\n");
             sb.Append("  NextExpiration: ").Append(NextExpiration).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
@@ -148,6 +182,8 @@ namespace Reacon.Sdk.Model
             Option<int?> creditsAvailable = default;
             Option<int?> creditsUsed = default;
             Option<int?> requests = default;
+            Option<decimal?> creditsAvailableExact = default;
+            Option<decimal?> creditsUsedExact = default;
             Option<DateTimeOffset?> nextExpiration = default;
 
             while (utf8JsonReader.Read())
@@ -173,6 +209,12 @@ namespace Reacon.Sdk.Model
                             break;
                         case "requests":
                             requests = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
+                            break;
+                        case "creditsAvailableExact":
+                            creditsAvailableExact = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
+                            break;
+                        case "creditsUsedExact":
+                            creditsUsedExact = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
                             break;
                         case "nextExpiration":
                             nextExpiration = new Option<DateTimeOffset?>(JsonSerializer.Deserialize<DateTimeOffset?>(ref utf8JsonReader, jsonSerializerOptions));
@@ -206,7 +248,13 @@ namespace Reacon.Sdk.Model
             if (requests.IsSet && requests.Value == null)
                 throw new ArgumentNullException(nameof(requests), "Property is not nullable for class ProductUsageOutput.");
 
-            var reaconModelResult = new ProductUsageOutput(creditsAvailable.Value!.Value!, creditsUsed.Value!.Value!, requests.Value!.Value!, nextExpiration.Value!);
+            if (creditsAvailableExact.IsSet && creditsAvailableExact.Value == null)
+                throw new ArgumentNullException(nameof(creditsAvailableExact), "Property is not nullable for class ProductUsageOutput.");
+
+            if (creditsUsedExact.IsSet && creditsUsedExact.Value == null)
+                throw new ArgumentNullException(nameof(creditsUsedExact), "Property is not nullable for class ProductUsageOutput.");
+
+            var reaconModelResult = new ProductUsageOutput(creditsAvailable.Value!.Value!, creditsUsed.Value!.Value!, requests.Value!.Value!, creditsAvailableExact, creditsUsedExact, nextExpiration.Value!);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -241,6 +289,12 @@ namespace Reacon.Sdk.Model
 
             writer.WriteNumber("requests", productUsageOutput.Requests);
 
+            if (productUsageOutput.CreditsAvailableExactOption.IsSet)
+                writer.WriteNumber("creditsAvailableExact", productUsageOutput.CreditsAvailableExactOption.Value!.Value);
+
+            if (productUsageOutput.CreditsUsedExactOption.IsSet)
+                writer.WriteNumber("creditsUsedExact", productUsageOutput.CreditsUsedExactOption.Value!.Value);
+
             if (productUsageOutput.NextExpiration != null)
                 writer.WriteString("nextExpiration", productUsageOutput.NextExpiration.Value.ToString(NextExpirationFormat));
             else
@@ -248,7 +302,7 @@ namespace Reacon.Sdk.Model
 
             foreach (var property in productUsageOutput.AdditionalProperties)
             {
-                if (property.Key == "creditsAvailable" || property.Key == "creditsUsed" || property.Key == "requests" || property.Key == "nextExpiration") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "creditsAvailable" || property.Key == "creditsUsed" || property.Key == "requests" || property.Key == "creditsAvailableExact" || property.Key == "creditsUsedExact" || property.Key == "nextExpiration") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }

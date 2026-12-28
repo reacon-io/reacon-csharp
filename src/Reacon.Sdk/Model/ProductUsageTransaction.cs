@@ -37,14 +37,16 @@ namespace Reacon.Sdk.Model
         /// <param name="id">id</param>
         /// <param name="occurredAt">occurredAt</param>
         /// <param name="type">type</param>
+        /// <param name="amountExact">The amount in halves of a credit; amount rounds it away from zero.</param>
         /// <param name="description">description</param>
         [JsonConstructor]
-        public ProductUsageTransaction(int amount, Guid id, DateTimeOffset occurredAt, string type, string? description = default)
+        public ProductUsageTransaction(int amount, Guid id, DateTimeOffset occurredAt, string type, Option<decimal?> amountExact = default, string? description = default)
         {
             Amount = amount;
             Id = id;
             OccurredAt = occurredAt;
             Type = type;
+            AmountExactOption = amountExact;
             Description = description;
             OnCreated();
         }
@@ -76,6 +78,20 @@ namespace Reacon.Sdk.Model
         public string Type { get; set; }
 
         /// <summary>
+        /// Used to track the state of AmountExact
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<decimal?> AmountExactOption { get; private set; }
+
+        /// <summary>
+        /// The amount in halves of a credit; amount rounds it away from zero.
+        /// </summary>
+        /// <value>The amount in halves of a credit; amount rounds it away from zero.</value>
+        [JsonPropertyName("amountExact")]
+        public decimal? AmountExact { get { return this.AmountExactOption.Value; } set { this.AmountExactOption = new(value); } }
+
+        /// <summary>
         /// Gets or Sets Description
         /// </summary>
         [JsonPropertyName("description")]
@@ -99,6 +115,7 @@ namespace Reacon.Sdk.Model
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  OccurredAt: ").Append(OccurredAt).Append("\n");
             sb.Append("  Type: ").Append(Type).Append("\n");
+            sb.Append("  AmountExact: ").Append(AmountExact).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
@@ -158,6 +175,7 @@ namespace Reacon.Sdk.Model
             Option<Guid?> id = default;
             Option<DateTimeOffset?> occurredAt = default;
             Option<string?> type = default;
+            Option<decimal?> amountExact = default;
             Option<string?> description = default;
 
             while (utf8JsonReader.Read())
@@ -186,6 +204,9 @@ namespace Reacon.Sdk.Model
                             break;
                         case "type":
                             type = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "amountExact":
+                            amountExact = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
                             break;
                         case "description":
                             description = new Option<string?>(utf8JsonReader.GetString());
@@ -225,7 +246,10 @@ namespace Reacon.Sdk.Model
             if (type.IsSet && type.Value == null)
                 throw new ArgumentNullException(nameof(type), "Property is not nullable for class ProductUsageTransaction.");
 
-            var reaconModelResult = new ProductUsageTransaction(amount.Value!.Value!, id.Value!.Value!, occurredAt.Value!.Value!, type.Value!, description.Value!);
+            if (amountExact.IsSet && amountExact.Value == null)
+                throw new ArgumentNullException(nameof(amountExact), "Property is not nullable for class ProductUsageTransaction.");
+
+            var reaconModelResult = new ProductUsageTransaction(amount.Value!.Value!, id.Value!.Value!, occurredAt.Value!.Value!, type.Value!, amountExact, description.Value!);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -265,6 +289,9 @@ namespace Reacon.Sdk.Model
 
             writer.WriteString("type", productUsageTransaction.Type);
 
+            if (productUsageTransaction.AmountExactOption.IsSet)
+                writer.WriteNumber("amountExact", productUsageTransaction.AmountExactOption.Value!.Value);
+
             if (productUsageTransaction.Description != null)
                 writer.WriteString("description", productUsageTransaction.Description);
             else
@@ -272,7 +299,7 @@ namespace Reacon.Sdk.Model
 
             foreach (var property in productUsageTransaction.AdditionalProperties)
             {
-                if (property.Key == "amount" || property.Key == "id" || property.Key == "occurredAt" || property.Key == "type" || property.Key == "description") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "amount" || property.Key == "id" || property.Key == "occurredAt" || property.Key == "type" || property.Key == "amountExact" || property.Key == "description") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }
