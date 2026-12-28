@@ -37,14 +37,16 @@ namespace Reacon.Sdk.Model
         /// <param name="id">id</param>
         /// <param name="name">name</param>
         /// <param name="type">type</param>
+        /// <param name="creditsAvailableExact">Credits left in halves of a credit; creditsAvailable rounds it down.</param>
         /// <param name="plan">plan</param>
         [JsonConstructor]
-        public ProductAccountInfoOutput(int creditsAvailable, Guid id, string name, string type, string? plan = default)
+        public ProductAccountInfoOutput(int creditsAvailable, Guid id, string name, string type, Option<decimal?> creditsAvailableExact = default, string? plan = default)
         {
             CreditsAvailable = creditsAvailable;
             Id = id;
             Name = name;
             Type = type;
+            CreditsAvailableExactOption = creditsAvailableExact;
             Plan = plan;
             OnCreated();
         }
@@ -76,6 +78,20 @@ namespace Reacon.Sdk.Model
         public string Type { get; set; }
 
         /// <summary>
+        /// Used to track the state of CreditsAvailableExact
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<decimal?> CreditsAvailableExactOption { get; private set; }
+
+        /// <summary>
+        /// Credits left in halves of a credit; creditsAvailable rounds it down.
+        /// </summary>
+        /// <value>Credits left in halves of a credit; creditsAvailable rounds it down.</value>
+        [JsonPropertyName("creditsAvailableExact")]
+        public decimal? CreditsAvailableExact { get { return this.CreditsAvailableExactOption.Value; } set { this.CreditsAvailableExactOption = new(value); } }
+
+        /// <summary>
         /// Gets or Sets Plan
         /// </summary>
         [JsonPropertyName("plan")]
@@ -99,6 +115,7 @@ namespace Reacon.Sdk.Model
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Type: ").Append(Type).Append("\n");
+            sb.Append("  CreditsAvailableExact: ").Append(CreditsAvailableExact).Append("\n");
             sb.Append("  Plan: ").Append(Plan).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
@@ -153,6 +170,7 @@ namespace Reacon.Sdk.Model
             Option<Guid?> id = default;
             Option<string?> name = default;
             Option<string?> type = default;
+            Option<decimal?> creditsAvailableExact = default;
             Option<string?> plan = default;
 
             while (utf8JsonReader.Read())
@@ -181,6 +199,9 @@ namespace Reacon.Sdk.Model
                             break;
                         case "type":
                             type = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "creditsAvailableExact":
+                            creditsAvailableExact = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
                             break;
                         case "plan":
                             plan = new Option<string?>(utf8JsonReader.GetString());
@@ -220,7 +241,10 @@ namespace Reacon.Sdk.Model
             if (type.IsSet && type.Value == null)
                 throw new ArgumentNullException(nameof(type), "Property is not nullable for class ProductAccountInfoOutput.");
 
-            var reaconModelResult = new ProductAccountInfoOutput(creditsAvailable.Value!.Value!, id.Value!.Value!, name.Value!, type.Value!, plan.Value!);
+            if (creditsAvailableExact.IsSet && creditsAvailableExact.Value == null)
+                throw new ArgumentNullException(nameof(creditsAvailableExact), "Property is not nullable for class ProductAccountInfoOutput.");
+
+            var reaconModelResult = new ProductAccountInfoOutput(creditsAvailable.Value!.Value!, id.Value!.Value!, name.Value!, type.Value!, creditsAvailableExact, plan.Value!);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -263,6 +287,9 @@ namespace Reacon.Sdk.Model
 
             writer.WriteString("type", productAccountInfoOutput.Type);
 
+            if (productAccountInfoOutput.CreditsAvailableExactOption.IsSet)
+                writer.WriteNumber("creditsAvailableExact", productAccountInfoOutput.CreditsAvailableExactOption.Value!.Value);
+
             if (productAccountInfoOutput.Plan != null)
                 writer.WriteString("plan", productAccountInfoOutput.Plan);
             else
@@ -270,7 +297,7 @@ namespace Reacon.Sdk.Model
 
             foreach (var property in productAccountInfoOutput.AdditionalProperties)
             {
-                if (property.Key == "creditsAvailable" || property.Key == "id" || property.Key == "name" || property.Key == "type" || property.Key == "plan") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "creditsAvailable" || property.Key == "id" || property.Key == "name" || property.Key == "type" || property.Key == "creditsAvailableExact" || property.Key == "plan") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }
