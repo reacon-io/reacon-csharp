@@ -136,6 +136,7 @@ namespace Reacon.Sdk.Client
             _jsonOptions.Converters.Add(new HubSpotConfigurationOptionsResponseOptionsOwnersInnerJsonConverter());
             _jsonOptions.Converters.Add(new HubSpotConfigurationOptionsResponseOptionsPipelinesInnerJsonConverter());
             _jsonOptions.Converters.Add(new HubSpotConfigurationOptionsResponseOptionsPipelinesInnerStagesInnerJsonConverter());
+            _jsonOptions.Converters.Add(new InsightAccountsJsonConverter());
             _jsonOptions.Converters.Add(new InsightAddressJsonConverter());
             _jsonOptions.Converters.Add(new InsightAddressEntryJsonConverter());
             _jsonOptions.Converters.Add(new InsightAttributeJsonConverter());
@@ -143,6 +144,7 @@ namespace Reacon.Sdk.Client
             _jsonOptions.Converters.Add(new InsightEvidenceJsonConverter());
             _jsonOptions.Converters.Add(new InsightFinalEventJsonConverter());
             _jsonOptions.Converters.Add(new InsightGeoJsonConverter());
+            _jsonOptions.Converters.Add(new InsightIconCropJsonConverter());
             _jsonOptions.Converters.Add(new InsightIdentifierJsonConverter());
             _jsonOptions.Converters.Add(new InsightJurisdictionJsonConverter());
             _jsonOptions.Converters.Add(new InsightMentionJsonConverter());
@@ -152,7 +154,9 @@ namespace Reacon.Sdk.Client
             _jsonOptions.Converters.Add(new InsightOfficeJsonConverter());
             _jsonOptions.Converters.Add(new InsightOrganizationJsonConverter());
             _jsonOptions.Converters.Add(new InsightPhoneJsonConverter());
+            _jsonOptions.Converters.Add(new InsightPlatformAccountJsonConverter());
             _jsonOptions.Converters.Add(new InsightPlatformDetectedEventJsonConverter());
+            _jsonOptions.Converters.Add(new InsightPlatformGroupJsonConverter());
             _jsonOptions.Converters.Add(new InsightPlatformProgressEventJsonConverter());
             _jsonOptions.Converters.Add(new InsightPlatformScanJsonConverter());
             _jsonOptions.Converters.Add(new InsightPlatformScanEventJsonConverter());

@@ -139,6 +139,7 @@ src/Reacon.Sdk/Model/HubSpotConfigurationOptionsResponseOptions.cs
 src/Reacon.Sdk/Model/HubSpotConfigurationOptionsResponseOptionsOwnersInner.cs
 src/Reacon.Sdk/Model/HubSpotConfigurationOptionsResponseOptionsPipelinesInner.cs
 src/Reacon.Sdk/Model/HubSpotConfigurationOptionsResponseOptionsPipelinesInnerStagesInner.cs
+src/Reacon.Sdk/Model/InsightAccounts.cs
 src/Reacon.Sdk/Model/InsightAddress.cs
 src/Reacon.Sdk/Model/InsightAddressEntry.cs
 src/Reacon.Sdk/Model/InsightAttribute.cs
@@ -146,6 +147,7 @@ src/Reacon.Sdk/Model/InsightErrorEvent.cs
 src/Reacon.Sdk/Model/InsightEvidence.cs
 src/Reacon.Sdk/Model/InsightFinalEvent.cs
 src/Reacon.Sdk/Model/InsightGeo.cs
+src/Reacon.Sdk/Model/InsightIconCrop.cs
 src/Reacon.Sdk/Model/InsightIdentifier.cs
 src/Reacon.Sdk/Model/InsightJurisdiction.cs
 src/Reacon.Sdk/Model/InsightMention.cs
@@ -155,7 +157,9 @@ src/Reacon.Sdk/Model/InsightMentionInsightEvent.cs
 src/Reacon.Sdk/Model/InsightOffice.cs
 src/Reacon.Sdk/Model/InsightOrganization.cs
 src/Reacon.Sdk/Model/InsightPhone.cs
+src/Reacon.Sdk/Model/InsightPlatformAccount.cs
 src/Reacon.Sdk/Model/InsightPlatformDetectedEvent.cs
+src/Reacon.Sdk/Model/InsightPlatformGroup.cs
 src/Reacon.Sdk/Model/InsightPlatformProgressEvent.cs
 src/Reacon.Sdk/Model/InsightPlatformScan.cs
 src/Reacon.Sdk/Model/InsightPlatformScanEvent.cs

@@ -36,12 +36,16 @@ namespace Reacon.Sdk.Model
         /// <param name="email">email</param>
         /// <param name="kind">Known values: platform_detected. Clients preserve future values.</param>
         /// <param name="platform">platform</param>
+        /// <param name="account">account</param>
+        /// <param name="group">group</param>
         [JsonConstructor]
-        public InsightPlatformDetectedEvent(string email, string kind, string platform)
+        public InsightPlatformDetectedEvent(string email, string kind, string platform, Option<InsightPlatformAccount?> account = default, Option<InsightPlatformGroup?> group = default)
         {
             Email = email;
             Kind = kind;
             Platform = platform;
+            AccountOption = account;
+            GroupOption = group;
             OnCreated();
         }
 
@@ -67,6 +71,32 @@ namespace Reacon.Sdk.Model
         public string Platform { get; set; }
 
         /// <summary>
+        /// Used to track the state of Account
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<InsightPlatformAccount?> AccountOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets Account
+        /// </summary>
+        [JsonPropertyName("account")]
+        public InsightPlatformAccount? Account { get { return this.AccountOption.Value; } set { this.AccountOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of Group
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<InsightPlatformGroup?> GroupOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets Group
+        /// </summary>
+        [JsonPropertyName("group")]
+        public InsightPlatformGroup? Group { get { return this.GroupOption.Value; } set { this.GroupOption = new(value); } }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -83,6 +113,8 @@ namespace Reacon.Sdk.Model
             sb.Append("  Email: ").Append(Email).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  Platform: ").Append(Platform).Append("\n");
+            sb.Append("  Account: ").Append(Account).Append("\n");
+            sb.Append("  Group: ").Append(Group).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -135,6 +167,8 @@ namespace Reacon.Sdk.Model
             Option<string?> email = default;
             Option<string?> kind = default;
             Option<string?> platform = default;
+            Option<InsightPlatformAccount?> account = default;
+            Option<InsightPlatformGroup?> group = default;
 
             while (utf8JsonReader.Read())
             {
@@ -159,6 +193,12 @@ namespace Reacon.Sdk.Model
                             break;
                         case "platform":
                             platform = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "account":
+                            account = new Option<InsightPlatformAccount?>(JsonSerializer.Deserialize<InsightPlatformAccount>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "group":
+                            group = new Option<InsightPlatformGroup?>(JsonSerializer.Deserialize<InsightPlatformGroup>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         default:
                             using (var reaconUnknownValue = JsonDocument.ParseValue(ref utf8JsonReader))
@@ -186,7 +226,13 @@ namespace Reacon.Sdk.Model
             if (platform.IsSet && platform.Value == null)
                 throw new ArgumentNullException(nameof(platform), "Property is not nullable for class InsightPlatformDetectedEvent.");
 
-            var reaconModelResult = new InsightPlatformDetectedEvent(email.Value!, kind.Value!, platform.Value!);
+            if (account.IsSet && account.Value == null)
+                throw new ArgumentNullException(nameof(account), "Property is not nullable for class InsightPlatformDetectedEvent.");
+
+            if (group.IsSet && group.Value == null)
+                throw new ArgumentNullException(nameof(group), "Property is not nullable for class InsightPlatformDetectedEvent.");
+
+            var reaconModelResult = new InsightPlatformDetectedEvent(email.Value!, kind.Value!, platform.Value!, account, group);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -224,15 +270,32 @@ namespace Reacon.Sdk.Model
             if (insightPlatformDetectedEvent.Platform == null)
                 throw new ArgumentNullException(nameof(insightPlatformDetectedEvent.Platform), "Property is required for class InsightPlatformDetectedEvent.");
 
+            if (insightPlatformDetectedEvent.AccountOption.IsSet && insightPlatformDetectedEvent.Account == null)
+                throw new ArgumentNullException(nameof(insightPlatformDetectedEvent.Account), "Property is required for class InsightPlatformDetectedEvent.");
+
+            if (insightPlatformDetectedEvent.GroupOption.IsSet && insightPlatformDetectedEvent.Group == null)
+                throw new ArgumentNullException(nameof(insightPlatformDetectedEvent.Group), "Property is required for class InsightPlatformDetectedEvent.");
+
             writer.WriteString("email", insightPlatformDetectedEvent.Email);
 
             writer.WriteString("kind", insightPlatformDetectedEvent.Kind);
 
             writer.WriteString("platform", insightPlatformDetectedEvent.Platform);
 
+            if (insightPlatformDetectedEvent.AccountOption.IsSet)
+            {
+                writer.WritePropertyName("account");
+                JsonSerializer.Serialize(writer, insightPlatformDetectedEvent.Account, jsonSerializerOptions);
+            }
+            if (insightPlatformDetectedEvent.GroupOption.IsSet)
+            {
+                writer.WritePropertyName("group");
+                JsonSerializer.Serialize(writer, insightPlatformDetectedEvent.Group, jsonSerializerOptions);
+            }
+
             foreach (var property in insightPlatformDetectedEvent.AdditionalProperties)
             {
-                if (property.Key == "email" || property.Key == "kind" || property.Key == "platform") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "email" || property.Key == "kind" || property.Key == "platform" || property.Key == "account" || property.Key == "group") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }
