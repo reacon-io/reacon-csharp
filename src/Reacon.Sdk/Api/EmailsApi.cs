@@ -93,10 +93,10 @@ namespace Reacon.Sdk.Api
         Task<IListEmailMentionsApiResponse?> ListEmailMentionsOrDefaultAsync(string email, Option<int> limit = default, Option<string> cursor = default, Option<int> xReaconLimit = default, Option<string> xReaconCursor = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// List and reveal emails for a domain
+        /// List emails for a domain
         /// </summary>
         /// <remarks>
-        /// Lists emails. sources is deprecated and always empty, and sourcesLimit is ignored: use listEmailMentions for the sources. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+        /// Lists emails. sources is deprecated and always empty, and sourcesLimit is ignored: use listEmailMentions for the sources. Every email carries active_sources, the number of distinct pages that showed it recently (currently the last 30 days), or null when unknown. Until your team reveals an email, email, last_name, full_name, position and linkedin are null; first_name and category stay. position_known and linkedin_known say whether a job title and a LinkedIn profile are known. The free plan lists only the first emails of a domain, the same ones it can reveal: nextCursor is null at that point, a larger limit is cut there, and a cursor or an offset after it answers 403 with code FREE_TIER_LIMITATION. total is the number of emails known at the domain, and limitedByPlan is true when the page ends at that point and there are more. Listing is free; revealing an email costs credits. onlyIfFree is deprecated and ignored. HTTP 402 is deprecated here and no longer sent. At least 15 requests per second and 500 per minute are accepted per API key. On a domain with a very large number of people, a search that takes too long answers 503 with code SEARCH_BUSY and Retry-After. The nextCursor value is null at the end. A cursor that is no longer valid answers 400 with code INVALID_CURSOR: start again without a cursor. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="domain"></param>
@@ -112,10 +112,10 @@ namespace Reacon.Sdk.Api
         Task<IListEmailsApiResponse> ListEmailsAsync(string domain, Option<int> limit = default, Option<int> offset = default, Option<string> cursor = default, Option<int> sourcesLimit = default, Option<string> onlyIfFree = default, Option<string> xReaconCursor = default, Option<int> xReaconLimit = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// List and reveal emails for a domain
+        /// List emails for a domain
         /// </summary>
         /// <remarks>
-        /// Lists emails. sources is deprecated and always empty, and sourcesLimit is ignored: use listEmailMentions for the sources. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+        /// Lists emails. sources is deprecated and always empty, and sourcesLimit is ignored: use listEmailMentions for the sources. Every email carries active_sources, the number of distinct pages that showed it recently (currently the last 30 days), or null when unknown. Until your team reveals an email, email, last_name, full_name, position and linkedin are null; first_name and category stay. position_known and linkedin_known say whether a job title and a LinkedIn profile are known. The free plan lists only the first emails of a domain, the same ones it can reveal: nextCursor is null at that point, a larger limit is cut there, and a cursor or an offset after it answers 403 with code FREE_TIER_LIMITATION. total is the number of emails known at the domain, and limitedByPlan is true when the page ends at that point and there are more. Listing is free; revealing an email costs credits. onlyIfFree is deprecated and ignored. HTTP 402 is deprecated here and no longer sent. At least 15 requests per second and 500 per minute are accepted per API key. On a domain with a very large number of people, a search that takes too long answers 503 with code SEARCH_BUSY and Retry-After. The nextCursor value is null at the end. A cursor that is no longer valid answers 400 with code INVALID_CURSOR: start again without a cursor. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies.
         /// </remarks>
         /// <param name="domain"></param>
         /// <param name="limit"> (optional)</param>
@@ -133,7 +133,7 @@ namespace Reacon.Sdk.Api
         /// Reveal an email profile
         /// </summary>
         /// <remarks>
-        /// Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights: mentions is deprecated and always an empty list, use listEmailMentions. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+        /// Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights: mentions is deprecated and always an empty list, use listEmailMentions. May spend credits despite using GET. On the free plan, an email at a domain with a very large number of people can answer 503 with code SEARCH_BUSY and Retry-After: nothing was charged. A 404 uses a nested error object. Do not automatically retry an interrupted request.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="email"></param>
@@ -147,7 +147,7 @@ namespace Reacon.Sdk.Api
         /// Reveal an email profile
         /// </summary>
         /// <remarks>
-        /// Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights: mentions is deprecated and always an empty list, use listEmailMentions. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+        /// Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights: mentions is deprecated and always an empty list, use listEmailMentions. May spend credits despite using GET. On the free plan, an email at a domain with a very large number of people can answer 503 with code SEARCH_BUSY and Retry-After: nothing was charged. A 404 uses a nested error object. Do not automatically retry an interrupted request.
         /// </remarks>
         /// <param name="email"></param>
         /// <param name="limit">Accepted and ignored: a reveal no longer carries sources. (optional)</param>
@@ -160,7 +160,7 @@ namespace Reacon.Sdk.Api
         /// Reveal an email profile by ID
         /// </summary>
         /// <remarks>
-        /// Reveals an email profile by its stable ID, with active_sources and the always empty, deprecated mentions as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+        /// Reveals an email profile by its stable ID, with active_sources and the always empty, deprecated mentions as in revealEmail, and the same 503. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
@@ -174,7 +174,7 @@ namespace Reacon.Sdk.Api
         /// Reveal an email profile by ID
         /// </summary>
         /// <remarks>
-        /// Reveals an email profile by its stable ID, with active_sources and the always empty, deprecated mentions as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+        /// Reveals an email profile by its stable ID, with active_sources and the always empty, deprecated mentions as in revealEmail, and the same 503. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
         /// </remarks>
         /// <param name="id"></param>
         /// <param name="limit">Accepted and ignored: a reveal no longer carries sources. (optional)</param>
@@ -283,7 +283,7 @@ namespace Reacon.Sdk.Api
     /// <summary>
     /// The <see cref="IListEmailsApiResponse"/>
     /// </summary>
-    public interface IListEmailsApiResponse : Reacon.Sdk.Client.IApiResponse, IOk<Reacon.Sdk.Model.EmailPage?>, IBadRequest<Reacon.Sdk.Model.ApiError?>, IUnauthorized<Reacon.Sdk.Model.ApiError?>, IPaymentRequired<Reacon.Sdk.Model.ApiError?>, ITooManyRequests<Reacon.Sdk.Model.ApiError?>, IInternalServerError<Reacon.Sdk.Model.ApiError?>, IDefault<Reacon.Sdk.Model.ApiError?>
+    public interface IListEmailsApiResponse : Reacon.Sdk.Client.IApiResponse, IOk<Reacon.Sdk.Model.EmailPage?>, IBadRequest<Reacon.Sdk.Model.ApiError?>, IUnauthorized<Reacon.Sdk.Model.ApiError?>, IPaymentRequired<Reacon.Sdk.Model.ApiError?>, IForbidden<Reacon.Sdk.Model.ApiError?>, ITooManyRequests<Reacon.Sdk.Model.ApiError?>, IInternalServerError<Reacon.Sdk.Model.ApiError?>, IServiceUnavailable<Reacon.Sdk.Model.ApiError?>, IDefault<Reacon.Sdk.Model.ApiError?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -310,6 +310,12 @@ namespace Reacon.Sdk.Api
         bool IsPaymentRequired { get; }
 
         /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
         /// Returns true if the response is 429 TooManyRequests
         /// </summary>
         /// <returns></returns>
@@ -320,6 +326,12 @@ namespace Reacon.Sdk.Api
         /// </summary>
         /// <returns></returns>
         bool IsInternalServerError { get; }
+
+        /// <summary>
+        /// Returns true if the response is 503 ServiceUnavailable
+        /// </summary>
+        /// <returns></returns>
+        bool IsServiceUnavailable { get; }
 
         /// <summary>
         /// Returns true if the response is the default response type
@@ -331,7 +343,7 @@ namespace Reacon.Sdk.Api
     /// <summary>
     /// The <see cref="IRevealEmailApiResponse"/>
     /// </summary>
-    public interface IRevealEmailApiResponse : Reacon.Sdk.Client.IApiResponse, IOk<Reacon.Sdk.Model.EmailRevealResponse?>, IBadRequest<Reacon.Sdk.Model.ApiError?>, IUnauthorized<Reacon.Sdk.Model.ApiError?>, IPaymentRequired<Reacon.Sdk.Model.ApiError?>, IForbidden<Reacon.Sdk.Model.ApiError?>, INotFound<Reacon.Sdk.Model.EmailNotFoundError?>, ITooManyRequests<Reacon.Sdk.Model.ApiError?>, IInternalServerError<Reacon.Sdk.Model.ApiError?>, IDefault<Reacon.Sdk.Model.ApiError?>
+    public interface IRevealEmailApiResponse : Reacon.Sdk.Client.IApiResponse, IOk<Reacon.Sdk.Model.EmailRevealResponse?>, IBadRequest<Reacon.Sdk.Model.ApiError?>, IUnauthorized<Reacon.Sdk.Model.ApiError?>, IPaymentRequired<Reacon.Sdk.Model.ApiError?>, IForbidden<Reacon.Sdk.Model.ApiError?>, INotFound<Reacon.Sdk.Model.EmailNotFoundError?>, ITooManyRequests<Reacon.Sdk.Model.ApiError?>, IInternalServerError<Reacon.Sdk.Model.ApiError?>, IServiceUnavailable<Reacon.Sdk.Model.ApiError?>, IDefault<Reacon.Sdk.Model.ApiError?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -380,6 +392,12 @@ namespace Reacon.Sdk.Api
         /// </summary>
         /// <returns></returns>
         bool IsInternalServerError { get; }
+
+        /// <summary>
+        /// Returns true if the response is 503 ServiceUnavailable
+        /// </summary>
+        /// <returns></returns>
+        bool IsServiceUnavailable { get; }
 
         /// <summary>
         /// Returns true if the response is the default response type
@@ -391,7 +409,7 @@ namespace Reacon.Sdk.Api
     /// <summary>
     /// The <see cref="IRevealEmailByIdApiResponse"/>
     /// </summary>
-    public interface IRevealEmailByIdApiResponse : Reacon.Sdk.Client.IApiResponse, IOk<Reacon.Sdk.Model.EmailRevealResponse?>, IBadRequest<Reacon.Sdk.Model.ApiError?>, IUnauthorized<Reacon.Sdk.Model.ApiError?>, IPaymentRequired<Reacon.Sdk.Model.ApiError?>, IForbidden<Reacon.Sdk.Model.ApiError?>, INotFound<Reacon.Sdk.Model.EmailNotFoundError?>, ITooManyRequests<Reacon.Sdk.Model.ApiError?>, IInternalServerError<Reacon.Sdk.Model.ApiError?>, IDefault<Reacon.Sdk.Model.ApiError?>
+    public interface IRevealEmailByIdApiResponse : Reacon.Sdk.Client.IApiResponse, IOk<Reacon.Sdk.Model.EmailRevealResponse?>, IBadRequest<Reacon.Sdk.Model.ApiError?>, IUnauthorized<Reacon.Sdk.Model.ApiError?>, IPaymentRequired<Reacon.Sdk.Model.ApiError?>, IForbidden<Reacon.Sdk.Model.ApiError?>, INotFound<Reacon.Sdk.Model.EmailNotFoundError?>, ITooManyRequests<Reacon.Sdk.Model.ApiError?>, IInternalServerError<Reacon.Sdk.Model.ApiError?>, IServiceUnavailable<Reacon.Sdk.Model.ApiError?>, IDefault<Reacon.Sdk.Model.ApiError?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -440,6 +458,12 @@ namespace Reacon.Sdk.Api
         /// </summary>
         /// <returns></returns>
         bool IsInternalServerError { get; }
+
+        /// <summary>
+        /// Returns true if the response is 503 ServiceUnavailable
+        /// </summary>
+        /// <returns></returns>
+        bool IsServiceUnavailable { get; }
 
         /// <summary>
         /// Returns true if the response is the default response type
@@ -1894,7 +1918,7 @@ namespace Reacon.Sdk.Api
         partial void OnErrorListEmails(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string domain, Option<int> limit, Option<int> offset, Option<string> cursor, Option<int> sourcesLimit, Option<string> onlyIfFree, Option<string> xReaconCursor, Option<int> xReaconLimit);
 
         /// <summary>
-        /// List and reveal emails for a domain Lists emails. sources is deprecated and always empty, and sourcesLimit is ignored: use listEmailMentions for the sources. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+        /// List emails for a domain Lists emails. sources is deprecated and always empty, and sourcesLimit is ignored: use listEmailMentions for the sources. Every email carries active_sources, the number of distinct pages that showed it recently (currently the last 30 days), or null when unknown. Until your team reveals an email, email, last_name, full_name, position and linkedin are null; first_name and category stay. position_known and linkedin_known say whether a job title and a LinkedIn profile are known. The free plan lists only the first emails of a domain, the same ones it can reveal: nextCursor is null at that point, a larger limit is cut there, and a cursor or an offset after it answers 403 with code FREE_TIER_LIMITATION. total is the number of emails known at the domain, and limitedByPlan is true when the page ends at that point and there are more. Listing is free; revealing an email costs credits. onlyIfFree is deprecated and ignored. HTTP 402 is deprecated here and no longer sent. At least 15 requests per second and 500 per minute are accepted per API key. On a domain with a very large number of people, a search that takes too long answers 503 with code SEARCH_BUSY and Retry-After. The nextCursor value is null at the end. A cursor that is no longer valid answers 400 with code INVALID_CURSOR: start again without a cursor. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies.
         /// </summary>
         /// <param name="domain"></param>
         /// <param name="limit"> (optional)</param>
@@ -1919,7 +1943,7 @@ namespace Reacon.Sdk.Api
         }
 
         /// <summary>
-        /// List and reveal emails for a domain Lists emails. sources is deprecated and always empty, and sourcesLimit is ignored: use listEmailMentions for the sources. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+        /// List emails for a domain Lists emails. sources is deprecated and always empty, and sourcesLimit is ignored: use listEmailMentions for the sources. Every email carries active_sources, the number of distinct pages that showed it recently (currently the last 30 days), or null when unknown. Until your team reveals an email, email, last_name, full_name, position and linkedin are null; first_name and category stay. position_known and linkedin_known say whether a job title and a LinkedIn profile are known. The free plan lists only the first emails of a domain, the same ones it can reveal: nextCursor is null at that point, a larger limit is cut there, and a cursor or an offset after it answers 403 with code FREE_TIER_LIMITATION. total is the number of emails known at the domain, and limitedByPlan is true when the page ends at that point and there are more. Listing is free; revealing an email costs credits. onlyIfFree is deprecated and ignored. HTTP 402 is deprecated here and no longer sent. At least 15 requests per second and 500 per minute are accepted per API key. On a domain with a very large number of people, a search that takes too long answers 503 with code SEARCH_BUSY and Retry-After. The nextCursor value is null at the end. A cursor that is no longer valid answers 400 with code INVALID_CURSOR: start again without a cursor. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="domain"></param>
@@ -2296,6 +2320,56 @@ namespace Reacon.Sdk.Api
             }
 
             /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public Reacon.Sdk.Model.ApiError? Forbidden()
+            {
+                bool suppressDefault = false;
+                Reacon.Sdk.Model.ApiError? result = null;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private Reacon.Sdk.Model.ApiError? DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<Reacon.Sdk.Model.ApiError>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref Reacon.Sdk.Model.ApiError? result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden([NotNullWhen(true)]out Reacon.Sdk.Model.ApiError? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
             /// Returns true if the response is 429 TooManyRequests
             /// </summary>
             /// <returns></returns>
@@ -2396,10 +2470,60 @@ namespace Reacon.Sdk.Api
             }
 
             /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public bool IsServiceUnavailable => 503 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public Reacon.Sdk.Model.ApiError? ServiceUnavailable()
+            {
+                bool suppressDefault = false;
+                Reacon.Sdk.Model.ApiError? result = null;
+                OnServiceUnavailable(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultServiceUnavailable();
+                return result;
+            }
+
+            private Reacon.Sdk.Model.ApiError? DefaultServiceUnavailable()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsServiceUnavailable
+                    ? System.Text.Json.JsonSerializer.Deserialize<Reacon.Sdk.Model.ApiError>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnServiceUnavailable(ref bool suppressDefault, ref Reacon.Sdk.Model.ApiError? result);
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryServiceUnavailable([NotNullWhen(true)]out Reacon.Sdk.Model.ApiError? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ServiceUnavailable();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)503);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
             /// Returns true if the response is the default response type
             /// </summary>
             /// <returns></returns>
-            public bool IsDefault => !IsOk && !IsBadRequest && !IsUnauthorized && !IsPaymentRequired && !IsTooManyRequests && !IsInternalServerError;
+            public bool IsDefault => !IsOk && !IsBadRequest && !IsUnauthorized && !IsPaymentRequired && !IsForbidden && !IsTooManyRequests && !IsInternalServerError && !IsServiceUnavailable;
 
             /// <summary>
             /// Deserializes the response if the response is 0 Default
@@ -2524,7 +2648,7 @@ namespace Reacon.Sdk.Api
         partial void OnErrorRevealEmail(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string email, Option<int> limit, Option<int> xReaconLimit);
 
         /// <summary>
-        /// Reveal an email profile Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights: mentions is deprecated and always an empty list, use listEmailMentions. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+        /// Reveal an email profile Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights: mentions is deprecated and always an empty list, use listEmailMentions. May spend credits despite using GET. On the free plan, an email at a domain with a very large number of people can answer 503 with code SEARCH_BUSY and Retry-After: nothing was charged. A 404 uses a nested error object. Do not automatically retry an interrupted request.
         /// </summary>
         /// <param name="email"></param>
         /// <param name="limit">Accepted and ignored: a reveal no longer carries sources. (optional)</param>
@@ -2544,7 +2668,7 @@ namespace Reacon.Sdk.Api
         }
 
         /// <summary>
-        /// Reveal an email profile Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights: mentions is deprecated and always an empty list, use listEmailMentions. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+        /// Reveal an email profile Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights: mentions is deprecated and always an empty list, use listEmailMentions. May spend credits despite using GET. On the free plan, an email at a domain with a very large number of people can answer 503 with code SEARCH_BUSY and Retry-After: nothing was charged. A 404 uses a nested error object. Do not automatically retry an interrupted request.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="email"></param>
@@ -3090,10 +3214,60 @@ namespace Reacon.Sdk.Api
             }
 
             /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public bool IsServiceUnavailable => 503 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public Reacon.Sdk.Model.ApiError? ServiceUnavailable()
+            {
+                bool suppressDefault = false;
+                Reacon.Sdk.Model.ApiError? result = null;
+                OnServiceUnavailable(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultServiceUnavailable();
+                return result;
+            }
+
+            private Reacon.Sdk.Model.ApiError? DefaultServiceUnavailable()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsServiceUnavailable
+                    ? System.Text.Json.JsonSerializer.Deserialize<Reacon.Sdk.Model.ApiError>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnServiceUnavailable(ref bool suppressDefault, ref Reacon.Sdk.Model.ApiError? result);
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryServiceUnavailable([NotNullWhen(true)]out Reacon.Sdk.Model.ApiError? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ServiceUnavailable();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)503);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
             /// Returns true if the response is the default response type
             /// </summary>
             /// <returns></returns>
-            public bool IsDefault => !IsOk && !IsBadRequest && !IsUnauthorized && !IsPaymentRequired && !IsForbidden && !IsNotFound && !IsTooManyRequests && !IsInternalServerError;
+            public bool IsDefault => !IsOk && !IsBadRequest && !IsUnauthorized && !IsPaymentRequired && !IsForbidden && !IsNotFound && !IsTooManyRequests && !IsInternalServerError && !IsServiceUnavailable;
 
             /// <summary>
             /// Deserializes the response if the response is 0 Default
@@ -3218,7 +3392,7 @@ namespace Reacon.Sdk.Api
         partial void OnErrorRevealEmailById(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id, Option<int> limit, Option<int> xReaconLimit);
 
         /// <summary>
-        /// Reveal an email profile by ID Reveals an email profile by its stable ID, with active_sources and the always empty, deprecated mentions as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+        /// Reveal an email profile by ID Reveals an email profile by its stable ID, with active_sources and the always empty, deprecated mentions as in revealEmail, and the same 503. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
         /// </summary>
         /// <param name="id"></param>
         /// <param name="limit">Accepted and ignored: a reveal no longer carries sources. (optional)</param>
@@ -3238,7 +3412,7 @@ namespace Reacon.Sdk.Api
         }
 
         /// <summary>
-        /// Reveal an email profile by ID Reveals an email profile by its stable ID, with active_sources and the always empty, deprecated mentions as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+        /// Reveal an email profile by ID Reveals an email profile by its stable ID, with active_sources and the always empty, deprecated mentions as in revealEmail, and the same 503. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
@@ -3784,10 +3958,60 @@ namespace Reacon.Sdk.Api
             }
 
             /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public bool IsServiceUnavailable => 503 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public Reacon.Sdk.Model.ApiError? ServiceUnavailable()
+            {
+                bool suppressDefault = false;
+                Reacon.Sdk.Model.ApiError? result = null;
+                OnServiceUnavailable(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultServiceUnavailable();
+                return result;
+            }
+
+            private Reacon.Sdk.Model.ApiError? DefaultServiceUnavailable()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsServiceUnavailable
+                    ? System.Text.Json.JsonSerializer.Deserialize<Reacon.Sdk.Model.ApiError>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnServiceUnavailable(ref bool suppressDefault, ref Reacon.Sdk.Model.ApiError? result);
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryServiceUnavailable([NotNullWhen(true)]out Reacon.Sdk.Model.ApiError? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ServiceUnavailable();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)503);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
             /// Returns true if the response is the default response type
             /// </summary>
             /// <returns></returns>
-            public bool IsDefault => !IsOk && !IsBadRequest && !IsUnauthorized && !IsPaymentRequired && !IsForbidden && !IsNotFound && !IsTooManyRequests && !IsInternalServerError;
+            public bool IsDefault => !IsOk && !IsBadRequest && !IsUnauthorized && !IsPaymentRequired && !IsForbidden && !IsNotFound && !IsTooManyRequests && !IsInternalServerError && !IsServiceUnavailable;
 
             /// <summary>
             /// Deserializes the response if the response is 0 Default

@@ -1,10 +1,10 @@
 {
   "formatVersion": 1,
   "family": "csharp",
-  "packageVersion": "12.0.0-beta.3",
-  "canonicalVersion": "12.0.0-beta.3",
+  "packageVersion": "12.0.0-beta.4",
+  "canonicalVersion": "12.0.0-beta.4",
   "image": "mcr.microsoft.com/dotnet/sdk@sha256:35d40304542c8689331f8cab17c65926cdf48fe711e289321d71924b230a7d29",
-  "contractSha256": "9a3b795bf64c324ecdc9c5c4b539498e91dc4cded32f9be19faa4e61b4e2eea8",
+  "contractSha256": "8145fa10dcc9c2ad5b2959da392b1379800696d085c05b5f9f0a7e6c368dcef9",
   "recordingIndexSha256": "063ea925b10d8c658ad6438e472ac62d1ffa0519b848cfa00f1a13e2d2906279",
   "recordedScenarios": 242,
   "files": {

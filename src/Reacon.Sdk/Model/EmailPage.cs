@@ -34,12 +34,16 @@ namespace Reacon.Sdk.Model
         /// Initializes a new instance of the <see cref="EmailPage" /> class.
         /// </summary>
         /// <param name="results">results</param>
+        /// <param name="limitedByPlan">True when the page ends where the free plan does and there are more emails.</param>
         /// <param name="nextCursor">nextCursor</param>
+        /// <param name="total">Every email known at the domain, whatever this page shows.</param>
         [JsonConstructor]
-        public EmailPage(List<EmailPageResultsInner> results, string? nextCursor = default)
+        public EmailPage(List<EmailPageResultsInner> results, Option<bool?> limitedByPlan = default, string? nextCursor = default, Option<int?> total = default)
         {
             Results = results;
+            LimitedByPlanOption = limitedByPlan;
             NextCursor = nextCursor;
+            TotalOption = total;
             OnCreated();
         }
 
@@ -52,10 +56,38 @@ namespace Reacon.Sdk.Model
         public List<EmailPageResultsInner> Results { get; set; }
 
         /// <summary>
+        /// Used to track the state of LimitedByPlan
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> LimitedByPlanOption { get; private set; }
+
+        /// <summary>
+        /// True when the page ends where the free plan does and there are more emails.
+        /// </summary>
+        /// <value>True when the page ends where the free plan does and there are more emails.</value>
+        [JsonPropertyName("limitedByPlan")]
+        public bool? LimitedByPlan { get { return this.LimitedByPlanOption.Value; } set { this.LimitedByPlanOption = new(value); } }
+
+        /// <summary>
         /// Gets or Sets NextCursor
         /// </summary>
         [JsonPropertyName("nextCursor")]
         public string? NextCursor { get; set; }
+
+        /// <summary>
+        /// Used to track the state of Total
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<int?> TotalOption { get; private set; }
+
+        /// <summary>
+        /// Every email known at the domain, whatever this page shows.
+        /// </summary>
+        /// <value>Every email known at the domain, whatever this page shows.</value>
+        [JsonPropertyName("total")]
+        public int? Total { get { return this.TotalOption.Value; } set { this.TotalOption = new(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -72,7 +104,9 @@ namespace Reacon.Sdk.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class EmailPage {\n");
             sb.Append("  Results: ").Append(Results).Append("\n");
+            sb.Append("  LimitedByPlan: ").Append(LimitedByPlan).Append("\n");
             sb.Append("  NextCursor: ").Append(NextCursor).Append("\n");
+            sb.Append("  Total: ").Append(Total).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -123,7 +157,9 @@ namespace Reacon.Sdk.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<List<EmailPageResultsInner>?> results = default;
+            Option<bool?> limitedByPlan = default;
             Option<string?> nextCursor = default;
+            Option<int?> total = default;
 
             while (utf8JsonReader.Read())
             {
@@ -143,8 +179,14 @@ namespace Reacon.Sdk.Model
                         case "results":
                             results = new Option<List<EmailPageResultsInner>?>(JsonSerializer.Deserialize<List<EmailPageResultsInner>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
+                        case "limitedByPlan":
+                            limitedByPlan = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
                         case "nextCursor":
                             nextCursor = new Option<string?>(utf8JsonReader.GetString());
+                            break;
+                        case "total":
+                            total = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
                             break;
                         default:
                             using (var reaconUnknownValue = JsonDocument.ParseValue(ref utf8JsonReader))
@@ -163,7 +205,13 @@ namespace Reacon.Sdk.Model
             if (results.IsSet && results.Value == null)
                 throw new ArgumentNullException(nameof(results), "Property is not nullable for class EmailPage.");
 
-            var reaconModelResult = new EmailPage(results.Value!, nextCursor.Value!);
+            if (limitedByPlan.IsSet && limitedByPlan.Value == null)
+                throw new ArgumentNullException(nameof(limitedByPlan), "Property is not nullable for class EmailPage.");
+
+            if (total.IsSet && total.Value == null)
+                throw new ArgumentNullException(nameof(total), "Property is not nullable for class EmailPage.");
+
+            var reaconModelResult = new EmailPage(results.Value!, limitedByPlan, nextCursor.Value!, total);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -197,14 +245,20 @@ namespace Reacon.Sdk.Model
 
             writer.WritePropertyName("results");
             JsonSerializer.Serialize(writer, emailPage.Results, jsonSerializerOptions);
+            if (emailPage.LimitedByPlanOption.IsSet)
+                writer.WriteBoolean("limitedByPlan", emailPage.LimitedByPlanOption.Value!.Value);
+
             if (emailPage.NextCursor != null)
                 writer.WriteString("nextCursor", emailPage.NextCursor);
             else
                 writer.WriteNull("nextCursor");
 
+            if (emailPage.TotalOption.IsSet)
+                writer.WriteNumber("total", emailPage.TotalOption.Value!.Value);
+
             foreach (var property in emailPage.AdditionalProperties)
             {
-                if (property.Key == "results" || property.Key == "nextCursor") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "results" || property.Key == "limitedByPlan" || property.Key == "nextCursor" || property.Key == "total") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }
