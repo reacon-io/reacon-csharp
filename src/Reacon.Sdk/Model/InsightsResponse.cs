@@ -37,13 +37,15 @@ namespace Reacon.Sdk.Model
         /// <param name="mentions">mentions</param>
         /// <param name="platforms">platforms</param>
         /// <param name="platformScan">platformScan</param>
+        /// <param name="accounts">accounts</param>
         [JsonConstructor]
-        public InsightsResponse(string email, List<InsightMention> mentions, List<string> platforms, InsightPlatformScan platformScan)
+        public InsightsResponse(string email, List<InsightMention> mentions, List<string> platforms, InsightPlatformScan platformScan, Option<InsightAccounts?> accounts = default)
         {
             Email = email;
             Mentions = mentions;
             Platforms = platforms;
             PlatformScan = platformScan;
+            AccountsOption = accounts;
             OnCreated();
         }
 
@@ -74,6 +76,19 @@ namespace Reacon.Sdk.Model
         public InsightPlatformScan PlatformScan { get; set; }
 
         /// <summary>
+        /// Used to track the state of Accounts
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<InsightAccounts?> AccountsOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets Accounts
+        /// </summary>
+        [JsonPropertyName("accounts")]
+        public InsightAccounts? Accounts { get { return this.AccountsOption.Value; } set { this.AccountsOption = new(value); } }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -91,6 +106,7 @@ namespace Reacon.Sdk.Model
             sb.Append("  Mentions: ").Append(Mentions).Append("\n");
             sb.Append("  Platforms: ").Append(Platforms).Append("\n");
             sb.Append("  PlatformScan: ").Append(PlatformScan).Append("\n");
+            sb.Append("  Accounts: ").Append(Accounts).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -144,6 +160,7 @@ namespace Reacon.Sdk.Model
             Option<List<InsightMention>?> mentions = default;
             Option<List<string>?> platforms = default;
             Option<InsightPlatformScan?> platformScan = default;
+            Option<InsightAccounts?> accounts = default;
 
             while (utf8JsonReader.Read())
             {
@@ -171,6 +188,9 @@ namespace Reacon.Sdk.Model
                             break;
                         case "platformScan":
                             platformScan = new Option<InsightPlatformScan?>(JsonSerializer.Deserialize<InsightPlatformScan>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "accounts":
+                            accounts = new Option<InsightAccounts?>(JsonSerializer.Deserialize<InsightAccounts>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         default:
                             using (var reaconUnknownValue = JsonDocument.ParseValue(ref utf8JsonReader))
@@ -204,7 +224,10 @@ namespace Reacon.Sdk.Model
             if (platformScan.IsSet && platformScan.Value == null)
                 throw new ArgumentNullException(nameof(platformScan), "Property is not nullable for class InsightsResponse.");
 
-            var reaconModelResult = new InsightsResponse(email.Value!, mentions.Value!, platforms.Value!, platformScan.Value!);
+            if (accounts.IsSet && accounts.Value == null)
+                throw new ArgumentNullException(nameof(accounts), "Property is not nullable for class InsightsResponse.");
+
+            var reaconModelResult = new InsightsResponse(email.Value!, mentions.Value!, platforms.Value!, platformScan.Value!, accounts);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -245,6 +268,9 @@ namespace Reacon.Sdk.Model
             if (insightsResponse.PlatformScan == null)
                 throw new ArgumentNullException(nameof(insightsResponse.PlatformScan), "Property is required for class InsightsResponse.");
 
+            if (insightsResponse.AccountsOption.IsSet && insightsResponse.Accounts == null)
+                throw new ArgumentNullException(nameof(insightsResponse.Accounts), "Property is required for class InsightsResponse.");
+
             writer.WriteString("email", insightsResponse.Email);
 
             writer.WritePropertyName("mentions");
@@ -253,10 +279,15 @@ namespace Reacon.Sdk.Model
             JsonSerializer.Serialize(writer, insightsResponse.Platforms, jsonSerializerOptions);
             writer.WritePropertyName("platformScan");
             JsonSerializer.Serialize(writer, insightsResponse.PlatformScan, jsonSerializerOptions);
+            if (insightsResponse.AccountsOption.IsSet)
+            {
+                writer.WritePropertyName("accounts");
+                JsonSerializer.Serialize(writer, insightsResponse.Accounts, jsonSerializerOptions);
+            }
 
             foreach (var property in insightsResponse.AdditionalProperties)
             {
-                if (property.Key == "email" || property.Key == "mentions" || property.Key == "platforms" || property.Key == "platformScan") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "email" || property.Key == "mentions" || property.Key == "platforms" || property.Key == "platformScan" || property.Key == "accounts") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }
