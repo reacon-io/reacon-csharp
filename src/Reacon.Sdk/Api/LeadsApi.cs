@@ -42,7 +42,7 @@ namespace Reacon.Sdk.Api
         /// Create a lead in a team
         /// </summary>
         /// <remarks>
-        /// Creates a lead for the authenticated team. An API key cannot create leads for another team. Uses HTTP 200 with a lead envelope. No idempotency key is implemented; do not automatically retry.
+        /// Creates a lead for the authenticated team. An API key cannot create leads for another team. Uses HTTP 200 with a lead envelope. When the team already has a lead with this email, created is false, that lead is returned unchanged and the submitted details are not saved. An unknown company_id is refused with INVALID_COMPANY_ID. No idempotency key is implemented; do not automatically retry.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
@@ -55,7 +55,7 @@ namespace Reacon.Sdk.Api
         /// Create a lead in a team
         /// </summary>
         /// <remarks>
-        /// Creates a lead for the authenticated team. An API key cannot create leads for another team. Uses HTTP 200 with a lead envelope. No idempotency key is implemented; do not automatically retry.
+        /// Creates a lead for the authenticated team. An API key cannot create leads for another team. Uses HTTP 200 with a lead envelope. When the team already has a lead with this email, created is false, that lead is returned unchanged and the submitted details are not saved. An unknown company_id is refused with INVALID_COMPANY_ID. No idempotency key is implemented; do not automatically retry.
         /// </remarks>
         /// <param name="teamId"></param>
         /// <param name="createLeadRequest"></param>
@@ -183,7 +183,7 @@ namespace Reacon.Sdk.Api
         /// Update a lead
         /// </summary>
         /// <remarks>
-        /// Updates a lead visible to the authenticated team and returns the updated lead envelope. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
+        /// Updates a lead visible to the authenticated team and returns the updated lead envelope. Fields that are not sent stay as they are; null empties a field. For a lead linked to a company, a company detail with a value sent without company_id removes the link; company_id null removes it too. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="leadId"></param>
@@ -196,7 +196,7 @@ namespace Reacon.Sdk.Api
         /// Update a lead
         /// </summary>
         /// <remarks>
-        /// Updates a lead visible to the authenticated team and returns the updated lead envelope. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
+        /// Updates a lead visible to the authenticated team and returns the updated lead envelope. Fields that are not sent stay as they are; null empties a field. For a lead linked to a company, a company detail with a value sent without company_id removes the link; company_id null removes it too. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
         /// </remarks>
         /// <param name="leadId"></param>
         /// <param name="updateLeadRequest"> (optional)</param>
@@ -759,7 +759,7 @@ namespace Reacon.Sdk.Api
         partial void OnErrorCreateLead(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string teamId, CreateLeadRequest createLeadRequest);
 
         /// <summary>
-        /// Create a lead in a team Creates a lead for the authenticated team. An API key cannot create leads for another team. Uses HTTP 200 with a lead envelope. No idempotency key is implemented; do not automatically retry.
+        /// Create a lead in a team Creates a lead for the authenticated team. An API key cannot create leads for another team. Uses HTTP 200 with a lead envelope. When the team already has a lead with this email, created is false, that lead is returned unchanged and the submitted details are not saved. An unknown company_id is refused with INVALID_COMPANY_ID. No idempotency key is implemented; do not automatically retry.
         /// </summary>
         /// <param name="teamId"></param>
         /// <param name="createLeadRequest"></param>
@@ -778,7 +778,7 @@ namespace Reacon.Sdk.Api
         }
 
         /// <summary>
-        /// Create a lead in a team Creates a lead for the authenticated team. An API key cannot create leads for another team. Uses HTTP 200 with a lead envelope. No idempotency key is implemented; do not automatically retry.
+        /// Create a lead in a team Creates a lead for the authenticated team. An API key cannot create leads for another team. Uses HTTP 200 with a lead envelope. When the team already has a lead with this email, created is false, that lead is returned unchanged and the submitted details are not saved. An unknown company_id is refused with INVALID_COMPANY_ID. No idempotency key is implemented; do not automatically retry.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
@@ -3906,7 +3906,7 @@ namespace Reacon.Sdk.Api
         partial void OnErrorUpdateLead(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string leadId, Option<UpdateLeadRequest> updateLeadRequest);
 
         /// <summary>
-        /// Update a lead Updates a lead visible to the authenticated team and returns the updated lead envelope. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
+        /// Update a lead Updates a lead visible to the authenticated team and returns the updated lead envelope. Fields that are not sent stay as they are; null empties a field. For a lead linked to a company, a company detail with a value sent without company_id removes the link; company_id null removes it too. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
         /// </summary>
         /// <param name="leadId"></param>
         /// <param name="updateLeadRequest"> (optional)</param>
@@ -3925,7 +3925,7 @@ namespace Reacon.Sdk.Api
         }
 
         /// <summary>
-        /// Update a lead Updates a lead visible to the authenticated team and returns the updated lead envelope. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
+        /// Update a lead Updates a lead visible to the authenticated team and returns the updated lead envelope. Fields that are not sent stay as they are; null empties a field. For a lead linked to a company, a company detail with a value sent without company_id removes the link; company_id null removes it too. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="leadId"></param>

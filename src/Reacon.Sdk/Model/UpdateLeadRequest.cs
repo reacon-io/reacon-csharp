@@ -36,6 +36,7 @@ namespace Reacon.Sdk.Model
         /// <param name="company">company</param>
         /// <param name="companyAddresses">companyAddresses</param>
         /// <param name="companyFoundedOn">companyFoundedOn</param>
+        /// <param name="companyId">A company of the shared directory (see the companies list). null removes the link. So does any company detail with a value sent without company_id: the lead then shows only its own company details. An unknown id is refused with INVALID_COMPANY_ID.</param>
         /// <param name="companyIndustry">companyIndustry</param>
         /// <param name="companyLinkedin">companyLinkedin</param>
         /// <param name="companyLocation">companyLocation</param>
@@ -55,11 +56,12 @@ namespace Reacon.Sdk.Model
         /// <param name="personTwitter">personTwitter</param>
         /// <param name="tags">tags</param>
         [JsonConstructor]
-        public UpdateLeadRequest(Option<UpdateLeadRequestCompany?> company = default, Option<List<CompanyListResultsInnerAddressesInner>?> companyAddresses = default, Option<string?> companyFoundedOn = default, Option<string?> companyIndustry = default, Option<string?> companyLinkedin = default, Option<string?> companyLocation = default, Option<string?> companyName = default, Option<int?> companyNumberOfEmployees = default, Option<string?> companyStock = default, Option<string?> companyTwitter = default, Option<string?> companyType = default, Option<string?> companyWebsite = default, Option<UpdateLeadRequestPerson?> person = default, Option<string?> personFirstName = default, Option<string?> personLastName = default, Option<string?> personLeadLocation = default, Option<string?> personLinkedin = default, Option<string?> personPhoneNumber = default, Option<string?> personPosition = default, Option<string?> personTwitter = default, Option<List<string>?> tags = default)
+        public UpdateLeadRequest(Option<UpdateLeadRequestCompany?> company = default, Option<List<CompanyListResultsInnerAddressesInner>?> companyAddresses = default, Option<string?> companyFoundedOn = default, Option<Guid?> companyId = default, Option<string?> companyIndustry = default, Option<string?> companyLinkedin = default, Option<string?> companyLocation = default, Option<string?> companyName = default, Option<int?> companyNumberOfEmployees = default, Option<string?> companyStock = default, Option<string?> companyTwitter = default, Option<string?> companyType = default, Option<string?> companyWebsite = default, Option<UpdateLeadRequestPerson?> person = default, Option<string?> personFirstName = default, Option<string?> personLastName = default, Option<string?> personLeadLocation = default, Option<string?> personLinkedin = default, Option<string?> personPhoneNumber = default, Option<string?> personPosition = default, Option<string?> personTwitter = default, Option<List<string>?> tags = default)
         {
             CompanyOption = company;
             CompanyAddressesOption = companyAddresses;
             CompanyFoundedOnOption = companyFoundedOn;
+            CompanyIdOption = companyId;
             CompanyIndustryOption = companyIndustry;
             CompanyLinkedinOption = companyLinkedin;
             CompanyLocationOption = companyLocation;
@@ -121,6 +123,20 @@ namespace Reacon.Sdk.Model
         /// </summary>
         [JsonPropertyName("company_founded_on")]
         public string? CompanyFoundedOn { get { return this.CompanyFoundedOnOption.Value; } set { this.CompanyFoundedOnOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of CompanyId
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<Guid?> CompanyIdOption { get; private set; }
+
+        /// <summary>
+        /// A company of the shared directory (see the companies list). null removes the link. So does any company detail with a value sent without company_id: the lead then shows only its own company details. An unknown id is refused with INVALID_COMPANY_ID.
+        /// </summary>
+        /// <value>A company of the shared directory (see the companies list). null removes the link. So does any company detail with a value sent without company_id: the lead then shows only its own company details. An unknown id is refused with INVALID_COMPANY_ID.</value>
+        [JsonPropertyName("company_id")]
+        public Guid? CompanyId { get { return this.CompanyIdOption.Value; } set { this.CompanyIdOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of CompanyIndustry
@@ -367,6 +383,7 @@ namespace Reacon.Sdk.Model
             sb.Append("  Company: ").Append(Company).Append("\n");
             sb.Append("  CompanyAddresses: ").Append(CompanyAddresses).Append("\n");
             sb.Append("  CompanyFoundedOn: ").Append(CompanyFoundedOn).Append("\n");
+            sb.Append("  CompanyId: ").Append(CompanyId).Append("\n");
             sb.Append("  CompanyIndustry: ").Append(CompanyIndustry).Append("\n");
             sb.Append("  CompanyLinkedin: ").Append(CompanyLinkedin).Append("\n");
             sb.Append("  CompanyLocation: ").Append(CompanyLocation).Append("\n");
@@ -435,6 +452,7 @@ namespace Reacon.Sdk.Model
             Option<UpdateLeadRequestCompany?> company = default;
             Option<List<CompanyListResultsInnerAddressesInner>?> companyAddresses = default;
             Option<string?> companyFoundedOn = default;
+            Option<Guid?> companyId = default;
             Option<string?> companyIndustry = default;
             Option<string?> companyLinkedin = default;
             Option<string?> companyLocation = default;
@@ -477,6 +495,9 @@ namespace Reacon.Sdk.Model
                             break;
                         case "company_founded_on":
                             companyFoundedOn = new Option<string?>(utf8JsonReader.GetString());
+                            break;
+                        case "company_id":
+                            companyId = new Option<Guid?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (Guid?)null : utf8JsonReader.GetGuid());
                             break;
                         case "company_industry":
                             companyIndustry = new Option<string?>(utf8JsonReader.GetString());
@@ -544,7 +565,7 @@ namespace Reacon.Sdk.Model
             if (person.IsSet && person.Value == null)
                 throw new ArgumentNullException(nameof(person), "Property is not nullable for class UpdateLeadRequest.");
 
-            return new UpdateLeadRequest(company, companyAddresses, companyFoundedOn, companyIndustry, companyLinkedin, companyLocation, companyName, companyNumberOfEmployees, companyStock, companyTwitter, companyType, companyWebsite, person, personFirstName, personLastName, personLeadLocation, personLinkedin, personPhoneNumber, personPosition, personTwitter, tags);
+            return new UpdateLeadRequest(company, companyAddresses, companyFoundedOn, companyId, companyIndustry, companyLinkedin, companyLocation, companyName, companyNumberOfEmployees, companyStock, companyTwitter, companyType, companyWebsite, person, personFirstName, personLastName, personLeadLocation, personLinkedin, personPhoneNumber, personPosition, personTwitter, tags);
         }
 
         /// <summary>
@@ -595,6 +616,12 @@ namespace Reacon.Sdk.Model
                     writer.WriteString("company_founded_on", updateLeadRequest.CompanyFoundedOn);
                 else
                     writer.WriteNull("company_founded_on");
+
+            if (updateLeadRequest.CompanyIdOption.IsSet)
+                if (updateLeadRequest.CompanyIdOption.Value != null)
+                    writer.WriteString("company_id", updateLeadRequest.CompanyIdOption.Value!.Value);
+                else
+                    writer.WriteNull("company_id");
 
             if (updateLeadRequest.CompanyIndustryOption.IsSet)
                 if (updateLeadRequest.CompanyIndustryOption.Value != null)

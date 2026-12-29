@@ -540,6 +540,7 @@ src/Reacon.Sdk/Model/ProductConnectedAppPushInput.cs
 src/Reacon.Sdk/Model/ProductConnectedAppPushOutput.cs
 src/Reacon.Sdk/Model/ProductConnectedAppsExecution.cs
 src/Reacon.Sdk/Model/ProductConnectedAppsOutput.cs
+src/Reacon.Sdk/Model/ProductCreatedLead.cs
 src/Reacon.Sdk/Model/ProductCustomAttribute.cs
 src/Reacon.Sdk/Model/ProductCustomAttributeCreateExecution.cs
 src/Reacon.Sdk/Model/ProductCustomAttributeCreateInput.cs

@@ -26,7 +26,7 @@ using Reacon.Sdk.Client;
 namespace Reacon.Sdk.Model
 {
     /// <summary>
-    /// MailContactRecordVerification
+    /// Our newest check result, if the team paid for one of this address in any month; otherwise only the status the team brought itself.
     /// </summary>
     public partial class MailContactRecordVerification : IValidatableObject
     {

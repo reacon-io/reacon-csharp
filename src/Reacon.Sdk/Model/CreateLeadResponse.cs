@@ -34,10 +34,12 @@ namespace Reacon.Sdk.Model
         /// Initializes a new instance of the <see cref="CreateLeadResponse" /> class.
         /// </summary>
         /// <param name="lead">lead</param>
+        /// <param name="created">false when the team already had a lead with this email: that lead is returned unchanged and the submitted details are not saved.</param>
         [JsonConstructor]
-        public CreateLeadResponse(CreateLeadResponseLead lead)
+        public CreateLeadResponse(CreateLeadResponseLead lead, Option<bool?> created = default)
         {
             Lead = lead;
+            CreatedOption = created;
             OnCreated();
         }
 
@@ -48,6 +50,20 @@ namespace Reacon.Sdk.Model
         /// </summary>
         [JsonPropertyName("lead")]
         public CreateLeadResponseLead Lead { get; set; }
+
+        /// <summary>
+        /// Used to track the state of Created
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> CreatedOption { get; private set; }
+
+        /// <summary>
+        /// false when the team already had a lead with this email: that lead is returned unchanged and the submitted details are not saved.
+        /// </summary>
+        /// <value>false when the team already had a lead with this email: that lead is returned unchanged and the submitted details are not saved.</value>
+        [JsonPropertyName("created")]
+        public bool? Created { get { return this.CreatedOption.Value; } set { this.CreatedOption = new(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -64,6 +80,7 @@ namespace Reacon.Sdk.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class CreateLeadResponse {\n");
             sb.Append("  Lead: ").Append(Lead).Append("\n");
+            sb.Append("  Created: ").Append(Created).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -114,6 +131,7 @@ namespace Reacon.Sdk.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<CreateLeadResponseLead?> lead = default;
+            Option<bool?> created = default;
 
             while (utf8JsonReader.Read())
             {
@@ -133,6 +151,9 @@ namespace Reacon.Sdk.Model
                         case "lead":
                             lead = new Option<CreateLeadResponseLead?>(JsonSerializer.Deserialize<CreateLeadResponseLead>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
+                        case "created":
+                            created = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
                         default:
                             using (var reaconUnknownValue = JsonDocument.ParseValue(ref utf8JsonReader))
                                 additionalProperties[localVarJsonPropertyName!] = reaconUnknownValue.RootElement.Clone();
@@ -147,7 +168,10 @@ namespace Reacon.Sdk.Model
             if (lead.IsSet && lead.Value == null)
                 throw new ArgumentNullException(nameof(lead), "Property is not nullable for class CreateLeadResponse.");
 
-            var reaconModelResult = new CreateLeadResponse(lead.Value!);
+            if (created.IsSet && created.Value == null)
+                throw new ArgumentNullException(nameof(created), "Property is not nullable for class CreateLeadResponse.");
+
+            var reaconModelResult = new CreateLeadResponse(lead.Value!, created);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -181,10 +205,12 @@ namespace Reacon.Sdk.Model
 
             writer.WritePropertyName("lead");
             JsonSerializer.Serialize(writer, createLeadResponse.Lead, jsonSerializerOptions);
+            if (createLeadResponse.CreatedOption.IsSet)
+                writer.WriteBoolean("created", createLeadResponse.CreatedOption.Value!.Value);
 
             foreach (var property in createLeadResponse.AdditionalProperties)
             {
-                if (property.Key == "lead") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "lead" || property.Key == "created") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }

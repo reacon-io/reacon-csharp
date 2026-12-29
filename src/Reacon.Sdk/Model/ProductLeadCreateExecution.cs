@@ -38,7 +38,7 @@ namespace Reacon.Sdk.Model
         /// <param name="replay">replay</param>
         /// <param name="tool">tool</param>
         [JsonConstructor]
-        public ProductLeadCreateExecution(Guid executionId, ProductLeadWithAttributes output, bool replay, ToolEnum tool)
+        public ProductLeadCreateExecution(Guid executionId, ProductCreatedLead output, bool replay, ToolEnum tool)
         {
             ExecutionId = executionId;
             Output = output;
@@ -117,7 +117,7 @@ namespace Reacon.Sdk.Model
         /// Gets or Sets Output
         /// </summary>
         [JsonPropertyName("output")]
-        public ProductLeadWithAttributes Output { get; set; }
+        public ProductCreatedLead Output { get; set; }
 
         /// <summary>
         /// Gets or Sets Replay
@@ -193,7 +193,7 @@ namespace Reacon.Sdk.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<Guid?> executionId = default;
-            Option<ProductLeadWithAttributes?> output = default;
+            Option<ProductCreatedLead?> output = default;
             Option<bool?> replay = default;
             Option<ProductLeadCreateExecution.ToolEnum?> tool = default;
 
@@ -216,7 +216,7 @@ namespace Reacon.Sdk.Model
                             executionId = new Option<Guid?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (Guid?)null : utf8JsonReader.GetGuid());
                             break;
                         case "output":
-                            output = new Option<ProductLeadWithAttributes?>(JsonSerializer.Deserialize<ProductLeadWithAttributes>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            output = new Option<ProductCreatedLead?>(JsonSerializer.Deserialize<ProductCreatedLead>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "replay":
                             replay = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
