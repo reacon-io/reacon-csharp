@@ -35,13 +35,15 @@ namespace Reacon.Sdk.Model
         /// </summary>
         /// <param name="email">email</param>
         /// <param name="company">company</param>
+        /// <param name="companyId">A company of the shared directory (see the companies list). Without it, and without company details, the company is found from the email domain. An unknown id is refused with INVALID_COMPANY_ID.</param>
         /// <param name="person">person</param>
         /// <param name="tags">tags</param>
         [JsonConstructor]
-        public CreateLeadRequest(string email, Option<CreateLeadRequestCompany?> company = default, Option<CreateLeadRequestPerson?> person = default, Option<List<string>?> tags = default)
+        public CreateLeadRequest(string email, Option<CreateLeadRequestCompany?> company = default, Option<Guid?> companyId = default, Option<CreateLeadRequestPerson?> person = default, Option<List<string>?> tags = default)
         {
             Email = email;
             CompanyOption = company;
+            CompanyIdOption = companyId;
             PersonOption = person;
             TagsOption = tags;
             OnCreated();
@@ -67,6 +69,20 @@ namespace Reacon.Sdk.Model
         /// </summary>
         [JsonPropertyName("company")]
         public CreateLeadRequestCompany? Company { get { return this.CompanyOption.Value; } set { this.CompanyOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of CompanyId
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<Guid?> CompanyIdOption { get; private set; }
+
+        /// <summary>
+        /// A company of the shared directory (see the companies list). Without it, and without company details, the company is found from the email domain. An unknown id is refused with INVALID_COMPANY_ID.
+        /// </summary>
+        /// <value>A company of the shared directory (see the companies list). Without it, and without company details, the company is found from the email domain. An unknown id is refused with INVALID_COMPANY_ID.</value>
+        [JsonPropertyName("company_id")]
+        public Guid? CompanyId { get { return this.CompanyIdOption.Value; } set { this.CompanyIdOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of Person
@@ -104,6 +120,7 @@ namespace Reacon.Sdk.Model
             sb.Append("class CreateLeadRequest {\n");
             sb.Append("  Email: ").Append(Email).Append("\n");
             sb.Append("  Company: ").Append(Company).Append("\n");
+            sb.Append("  CompanyId: ").Append(CompanyId).Append("\n");
             sb.Append("  Person: ").Append(Person).Append("\n");
             sb.Append("  Tags: ").Append(Tags).Append("\n");
             sb.Append("}\n");
@@ -155,6 +172,7 @@ namespace Reacon.Sdk.Model
 
             Option<string?> email = default;
             Option<CreateLeadRequestCompany?> company = default;
+            Option<Guid?> companyId = default;
             Option<CreateLeadRequestPerson?> person = default;
             Option<List<string>?> tags = default;
 
@@ -178,6 +196,9 @@ namespace Reacon.Sdk.Model
                             break;
                         case "company":
                             company = new Option<CreateLeadRequestCompany?>(JsonSerializer.Deserialize<CreateLeadRequestCompany>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "company_id":
+                            companyId = new Option<Guid?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (Guid?)null : utf8JsonReader.GetGuid());
                             break;
                         case "person":
                             person = new Option<CreateLeadRequestPerson?>(JsonSerializer.Deserialize<CreateLeadRequestPerson>(ref utf8JsonReader, jsonSerializerOptions)!);
@@ -206,7 +227,7 @@ namespace Reacon.Sdk.Model
             if (tags.IsSet && tags.Value == null)
                 throw new ArgumentNullException(nameof(tags), "Property is not nullable for class CreateLeadRequest.");
 
-            return new CreateLeadRequest(email.Value!, company, person, tags);
+            return new CreateLeadRequest(email.Value!, company, companyId, person, tags);
         }
 
         /// <summary>
@@ -252,6 +273,12 @@ namespace Reacon.Sdk.Model
                 writer.WritePropertyName("company");
                 JsonSerializer.Serialize(writer, createLeadRequest.Company, jsonSerializerOptions);
             }
+            if (createLeadRequest.CompanyIdOption.IsSet)
+                if (createLeadRequest.CompanyIdOption.Value != null)
+                    writer.WriteString("company_id", createLeadRequest.CompanyIdOption.Value!.Value);
+                else
+                    writer.WriteNull("company_id");
+
             if (createLeadRequest.PersonOption.IsSet)
             {
                 writer.WritePropertyName("person");

@@ -537,6 +537,7 @@ namespace Reacon.Sdk.Client
             _jsonOptions.Converters.Add(new ProductConnectedAppPushOutputJsonConverter());
             _jsonOptions.Converters.Add(new ProductConnectedAppsExecutionJsonConverter());
             _jsonOptions.Converters.Add(new ProductConnectedAppsOutputJsonConverter());
+            _jsonOptions.Converters.Add(new ProductCreatedLeadJsonConverter());
             _jsonOptions.Converters.Add(new ProductCustomAttributeJsonConverter());
             _jsonOptions.Converters.Add(new ProductCustomAttributeCreateExecutionJsonConverter());
             _jsonOptions.Converters.Add(new ProductCustomAttributeCreateInputJsonConverter());
