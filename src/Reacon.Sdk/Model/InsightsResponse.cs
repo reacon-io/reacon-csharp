@@ -38,14 +38,16 @@ namespace Reacon.Sdk.Model
         /// <param name="platforms">platforms</param>
         /// <param name="platformScan">platformScan</param>
         /// <param name="accounts">accounts</param>
+        /// <param name="fetchedAt">Since when your team has this result (UTC). Present only when you ask again for an email your team already has.</param>
         [JsonConstructor]
-        public InsightsResponse(string email, List<InsightMention> mentions, List<string> platforms, InsightPlatformScan platformScan, Option<InsightAccounts?> accounts = default)
+        public InsightsResponse(string email, List<InsightMention> mentions, List<string> platforms, InsightPlatformScan platformScan, Option<InsightAccounts?> accounts = default, Option<DateTimeOffset?> fetchedAt = default)
         {
             Email = email;
             Mentions = mentions;
             Platforms = platforms;
             PlatformScan = platformScan;
             AccountsOption = accounts;
+            FetchedAtOption = fetchedAt;
             OnCreated();
         }
 
@@ -89,6 +91,20 @@ namespace Reacon.Sdk.Model
         public InsightAccounts? Accounts { get { return this.AccountsOption.Value; } set { this.AccountsOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of FetchedAt
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<DateTimeOffset?> FetchedAtOption { get; private set; }
+
+        /// <summary>
+        /// Since when your team has this result (UTC). Present only when you ask again for an email your team already has.
+        /// </summary>
+        /// <value>Since when your team has this result (UTC). Present only when you ask again for an email your team already has.</value>
+        [JsonPropertyName("fetchedAt")]
+        public DateTimeOffset? FetchedAt { get { return this.FetchedAtOption.Value; } set { this.FetchedAtOption = new(value); } }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -107,6 +123,7 @@ namespace Reacon.Sdk.Model
             sb.Append("  Platforms: ").Append(Platforms).Append("\n");
             sb.Append("  PlatformScan: ").Append(PlatformScan).Append("\n");
             sb.Append("  Accounts: ").Append(Accounts).Append("\n");
+            sb.Append("  FetchedAt: ").Append(FetchedAt).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -139,6 +156,11 @@ namespace Reacon.Sdk.Model
         }
 
         /// <summary>
+        /// The format to use to serialize FetchedAt
+        /// </summary>
+        public string FetchedAtFormat { get; private set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
+
+        /// <summary>
         /// Deserializes json to <see cref="InsightsResponse" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
@@ -161,6 +183,7 @@ namespace Reacon.Sdk.Model
             Option<List<string>?> platforms = default;
             Option<InsightPlatformScan?> platformScan = default;
             Option<InsightAccounts?> accounts = default;
+            Option<DateTimeOffset?> fetchedAt = default;
 
             while (utf8JsonReader.Read())
             {
@@ -191,6 +214,9 @@ namespace Reacon.Sdk.Model
                             break;
                         case "accounts":
                             accounts = new Option<InsightAccounts?>(JsonSerializer.Deserialize<InsightAccounts>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "fetchedAt":
+                            fetchedAt = new Option<DateTimeOffset?>(JsonSerializer.Deserialize<DateTimeOffset>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         default:
                             using (var reaconUnknownValue = JsonDocument.ParseValue(ref utf8JsonReader))
@@ -227,7 +253,10 @@ namespace Reacon.Sdk.Model
             if (accounts.IsSet && accounts.Value == null)
                 throw new ArgumentNullException(nameof(accounts), "Property is not nullable for class InsightsResponse.");
 
-            var reaconModelResult = new InsightsResponse(email.Value!, mentions.Value!, platforms.Value!, platformScan.Value!, accounts);
+            if (fetchedAt.IsSet && fetchedAt.Value == null)
+                throw new ArgumentNullException(nameof(fetchedAt), "Property is not nullable for class InsightsResponse.");
+
+            var reaconModelResult = new InsightsResponse(email.Value!, mentions.Value!, platforms.Value!, platformScan.Value!, accounts, fetchedAt);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -284,10 +313,12 @@ namespace Reacon.Sdk.Model
                 writer.WritePropertyName("accounts");
                 JsonSerializer.Serialize(writer, insightsResponse.Accounts, jsonSerializerOptions);
             }
+            if (insightsResponse.FetchedAtOption.IsSet)
+                writer.WriteString("fetchedAt", insightsResponse.FetchedAtOption.Value!.Value.ToString(FetchedAtFormat));
 
             foreach (var property in insightsResponse.AdditionalProperties)
             {
-                if (property.Key == "email" || property.Key == "mentions" || property.Key == "platforms" || property.Key == "platformScan" || property.Key == "accounts") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "email" || property.Key == "mentions" || property.Key == "platforms" || property.Key == "platformScan" || property.Key == "accounts" || property.Key == "fetchedAt") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }
