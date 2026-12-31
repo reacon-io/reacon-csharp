@@ -65,7 +65,7 @@ namespace Reacon.Sdk.Api
         /// Get company context for a domain
         /// </summary>
         /// <remarks>
-        /// Returns the normalized company context and up to ten jobs. company is null when no company context exists.
+        /// Returns the normalized company context and up to ten jobs. company is null when no company context exists. accounts holds the platforms where email addresses of the domain are known to have an account, from the last 30 days, with their groups: never which address. It is given only when enough addresses have one, so that it does not point to a person, and absent otherwise.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="domain"></param>
@@ -77,7 +77,7 @@ namespace Reacon.Sdk.Api
         /// Get company context for a domain
         /// </summary>
         /// <remarks>
-        /// Returns the normalized company context and up to ten jobs. company is null when no company context exists.
+        /// Returns the normalized company context and up to ten jobs. company is null when no company context exists. accounts holds the platforms where email addresses of the domain are known to have an account, from the last 30 days, with their groups: never which address. It is given only when enough addresses have one, so that it does not point to a person, and absent otherwise.
         /// </remarks>
         /// <param name="domain"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -982,7 +982,7 @@ namespace Reacon.Sdk.Api
         partial void OnErrorGetDomainCompanyContext(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string domain);
 
         /// <summary>
-        /// Get company context for a domain Returns the normalized company context and up to ten jobs. company is null when no company context exists.
+        /// Get company context for a domain Returns the normalized company context and up to ten jobs. company is null when no company context exists. accounts holds the platforms where email addresses of the domain are known to have an account, from the last 30 days, with their groups: never which address. It is given only when enough addresses have one, so that it does not point to a person, and absent otherwise.
         /// </summary>
         /// <param name="domain"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1000,7 +1000,7 @@ namespace Reacon.Sdk.Api
         }
 
         /// <summary>
-        /// Get company context for a domain Returns the normalized company context and up to ten jobs. company is null when no company context exists.
+        /// Get company context for a domain Returns the normalized company context and up to ten jobs. company is null when no company context exists. accounts holds the platforms where email addresses of the domain are known to have an account, from the last 30 days, with their groups: never which address. It is given only when enough addresses have one, so that it does not point to a person, and absent otherwise.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="domain"></param>

@@ -33,7 +33,7 @@ namespace Reacon.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="MailPostDeliverabilityMailboxesByMailboxIdPauseRequest" /> class.
         /// </summary>
-        /// <param name="reason">reason</param>
+        /// <param name="reason">Additional server validation applies; this structural schema does not express every contextual or cross-field rule.</param>
         [JsonConstructor]
         public MailPostDeliverabilityMailboxesByMailboxIdPauseRequest(Option<string?> reason = default)
         {
@@ -51,8 +51,9 @@ namespace Reacon.Sdk.Model
         public Option<string?> ReasonOption { get; private set; }
 
         /// <summary>
-        /// Gets or Sets Reason
+        /// Additional server validation applies; this structural schema does not express every contextual or cross-field rule.
         /// </summary>
+        /// <value>Additional server validation applies; this structural schema does not express every contextual or cross-field rule.</value>
         [JsonPropertyName("reason")]
         public string? Reason { get { return this.ReasonOption.Value; } set { this.ReasonOption = new(value); } }
 
