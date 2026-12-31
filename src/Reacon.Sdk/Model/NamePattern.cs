@@ -35,11 +35,13 @@ namespace Reacon.Sdk.Model
         /// </summary>
         /// <param name="pattern">pattern</param>
         /// <param name="score">score</param>
+        /// <param name="seen">seen</param>
         [JsonConstructor]
-        public NamePattern(string pattern, decimal score)
+        public NamePattern(string pattern, decimal score, Option<int?> seen = default)
         {
             Pattern = pattern;
             Score = score;
+            SeenOption = seen;
             OnCreated();
         }
 
@@ -58,6 +60,19 @@ namespace Reacon.Sdk.Model
         public decimal Score { get; set; }
 
         /// <summary>
+        /// Used to track the state of Seen
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<int?> SeenOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets Seen
+        /// </summary>
+        [JsonPropertyName("seen")]
+        public int? Seen { get { return this.SeenOption.Value; } set { this.SeenOption = new(value); } }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -73,6 +88,7 @@ namespace Reacon.Sdk.Model
             sb.Append("class NamePattern {\n");
             sb.Append("  Pattern: ").Append(Pattern).Append("\n");
             sb.Append("  Score: ").Append(Score).Append("\n");
+            sb.Append("  Seen: ").Append(Seen).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -124,6 +140,7 @@ namespace Reacon.Sdk.Model
 
             Option<string?> pattern = default;
             Option<decimal?> score = default;
+            Option<int?> seen = default;
 
             while (utf8JsonReader.Read())
             {
@@ -146,6 +163,9 @@ namespace Reacon.Sdk.Model
                         case "score":
                             score = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
                             break;
+                        case "seen":
+                            seen = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
+                            break;
                         default:
                             using (var reaconUnknownValue = JsonDocument.ParseValue(ref utf8JsonReader))
                                 additionalProperties[localVarJsonPropertyName!] = reaconUnknownValue.RootElement.Clone();
@@ -166,7 +186,10 @@ namespace Reacon.Sdk.Model
             if (score.IsSet && score.Value == null)
                 throw new ArgumentNullException(nameof(score), "Property is not nullable for class NamePattern.");
 
-            var reaconModelResult = new NamePattern(pattern.Value!, score.Value!.Value!);
+            if (seen.IsSet && seen.Value == null)
+                throw new ArgumentNullException(nameof(seen), "Property is not nullable for class NamePattern.");
+
+            var reaconModelResult = new NamePattern(pattern.Value!, score.Value!.Value!, seen);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -202,9 +225,12 @@ namespace Reacon.Sdk.Model
 
             writer.WriteNumber("score", namePattern.Score);
 
+            if (namePattern.SeenOption.IsSet)
+                writer.WriteNumber("seen", namePattern.SeenOption.Value!.Value);
+
             foreach (var property in namePattern.AdditionalProperties)
             {
-                if (property.Key == "pattern" || property.Key == "score") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "pattern" || property.Key == "score" || property.Key == "seen") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }

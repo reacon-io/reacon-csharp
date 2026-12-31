@@ -37,13 +37,15 @@ namespace Reacon.Sdk.Model
         /// <param name="email">email</param>
         /// <param name="freshness">freshness</param>
         /// <param name="status">status</param>
+        /// <param name="checkedAt">The day of the check behind the status, as midnight UTC. Missing when it is not known.</param>
         [JsonConstructor]
-        public CapabilityEmailFound(decimal confidence, string email, string freshness, string status)
+        public CapabilityEmailFound(decimal confidence, string email, string freshness, string status, Option<DateTimeOffset?> checkedAt = default)
         {
             Confidence = confidence;
             Email = email;
             Freshness = freshness;
             Status = status;
+            CheckedAtOption = checkedAt;
             OnCreated();
         }
 
@@ -74,6 +76,20 @@ namespace Reacon.Sdk.Model
         public string Status { get; set; }
 
         /// <summary>
+        /// Used to track the state of CheckedAt
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<DateTimeOffset?> CheckedAtOption { get; private set; }
+
+        /// <summary>
+        /// The day of the check behind the status, as midnight UTC. Missing when it is not known.
+        /// </summary>
+        /// <value>The day of the check behind the status, as midnight UTC. Missing when it is not known.</value>
+        [JsonPropertyName("checkedAt")]
+        public DateTimeOffset? CheckedAt { get { return this.CheckedAtOption.Value; } set { this.CheckedAtOption = new(value); } }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -91,6 +107,7 @@ namespace Reacon.Sdk.Model
             sb.Append("  Email: ").Append(Email).Append("\n");
             sb.Append("  Freshness: ").Append(Freshness).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
+            sb.Append("  CheckedAt: ").Append(CheckedAt).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -123,6 +140,11 @@ namespace Reacon.Sdk.Model
         }
 
         /// <summary>
+        /// The format to use to serialize CheckedAt
+        /// </summary>
+        public string CheckedAtFormat { get; private set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
+
+        /// <summary>
         /// Deserializes json to <see cref="CapabilityEmailFound" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
@@ -144,6 +166,7 @@ namespace Reacon.Sdk.Model
             Option<string?> email = default;
             Option<string?> freshness = default;
             Option<string?> status = default;
+            Option<DateTimeOffset?> checkedAt = default;
 
             while (utf8JsonReader.Read())
             {
@@ -171,6 +194,9 @@ namespace Reacon.Sdk.Model
                             break;
                         case "status":
                             status = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "checkedAt":
+                            checkedAt = new Option<DateTimeOffset?>(JsonSerializer.Deserialize<DateTimeOffset>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         default:
                             using (var reaconUnknownValue = JsonDocument.ParseValue(ref utf8JsonReader))
@@ -204,7 +230,10 @@ namespace Reacon.Sdk.Model
             if (status.IsSet && status.Value == null)
                 throw new ArgumentNullException(nameof(status), "Property is not nullable for class CapabilityEmailFound.");
 
-            var reaconModelResult = new CapabilityEmailFound(confidence.Value!.Value!, email.Value!, freshness.Value!, status.Value!);
+            if (checkedAt.IsSet && checkedAt.Value == null)
+                throw new ArgumentNullException(nameof(checkedAt), "Property is not nullable for class CapabilityEmailFound.");
+
+            var reaconModelResult = new CapabilityEmailFound(confidence.Value!.Value!, email.Value!, freshness.Value!, status.Value!, checkedAt);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -250,9 +279,12 @@ namespace Reacon.Sdk.Model
 
             writer.WriteString("status", capabilityEmailFound.Status);
 
+            if (capabilityEmailFound.CheckedAtOption.IsSet)
+                writer.WriteString("checkedAt", capabilityEmailFound.CheckedAtOption.Value!.Value.ToString(CheckedAtFormat));
+
             foreach (var property in capabilityEmailFound.AdditionalProperties)
             {
-                if (property.Key == "confidence" || property.Key == "email" || property.Key == "freshness" || property.Key == "status") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "confidence" || property.Key == "email" || property.Key == "freshness" || property.Key == "status" || property.Key == "checkedAt") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }

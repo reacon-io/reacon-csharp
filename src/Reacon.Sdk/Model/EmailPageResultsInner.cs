@@ -54,8 +54,9 @@ namespace Reacon.Sdk.Model
         /// <param name="positionKnown">positionKnown</param>
         /// <param name="sources">Always an empty list. Use listEmailMentions for the sources.</param>
         /// <param name="sourcesNextCursor">Always null.</param>
+        /// <param name="statusCheckedAt">statusCheckedAt</param>
         [JsonConstructor]
-        public EmailPageResultsInner(string createdAt, string domain, string firstSeen, string id, string lastSeen, bool revealed, decimal score, string status, string updatedAt, Option<int?> activeSources = default, Option<string?> category = default, Option<string?> email = default, Option<string?> firstName = default, Option<string?> fullName = default, Option<string?> lastName = default, Option<string?> linkedin = default, Option<bool?> linkedinKnown = default, Option<string?> position = default, Option<bool?> positionKnown = default, Option<List<EmailPageResultsInnerSourcesInner>?> sources = default, Option<string?> sourcesNextCursor = default)
+        public EmailPageResultsInner(string createdAt, string domain, string firstSeen, string id, string lastSeen, bool revealed, decimal score, string status, string updatedAt, Option<int?> activeSources = default, Option<string?> category = default, Option<string?> email = default, Option<string?> firstName = default, Option<string?> fullName = default, Option<string?> lastName = default, Option<string?> linkedin = default, Option<bool?> linkedinKnown = default, Option<string?> position = default, Option<bool?> positionKnown = default, Option<List<EmailPageResultsInnerSourcesInner>?> sources = default, Option<string?> sourcesNextCursor = default, Option<string?> statusCheckedAt = default)
         {
             CreatedAt = createdAt;
             Domain = domain;
@@ -78,6 +79,7 @@ namespace Reacon.Sdk.Model
             PositionKnownOption = positionKnown;
             SourcesOption = sources;
             SourcesNextCursorOption = sourcesNextCursor;
+            StatusCheckedAtOption = statusCheckedAt;
             OnCreated();
         }
 
@@ -299,6 +301,19 @@ namespace Reacon.Sdk.Model
         public string? SourcesNextCursor { get { return this.SourcesNextCursorOption.Value; } set { this.SourcesNextCursorOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of StatusCheckedAt
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> StatusCheckedAtOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets StatusCheckedAt
+        /// </summary>
+        [JsonPropertyName("status_checked_at")]
+        public string? StatusCheckedAt { get { return this.StatusCheckedAtOption.Value; } set { this.StatusCheckedAtOption = new(value); } }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -333,6 +348,7 @@ namespace Reacon.Sdk.Model
             sb.Append("  PositionKnown: ").Append(PositionKnown).Append("\n");
             sb.Append("  Sources: ").Append(Sources).Append("\n");
             sb.Append("  SourcesNextCursor: ").Append(SourcesNextCursor).Append("\n");
+            sb.Append("  StatusCheckedAt: ").Append(StatusCheckedAt).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -403,6 +419,7 @@ namespace Reacon.Sdk.Model
             Option<bool?> positionKnown = default;
             Option<List<EmailPageResultsInnerSourcesInner>?> sources = default;
             Option<string?> sourcesNextCursor = default;
+            Option<string?> statusCheckedAt = default;
 
             while (utf8JsonReader.Read())
             {
@@ -482,6 +499,9 @@ namespace Reacon.Sdk.Model
                         case "sourcesNextCursor":
                             sourcesNextCursor = new Option<string?>(utf8JsonReader.GetString());
                             break;
+                        case "status_checked_at":
+                            statusCheckedAt = new Option<string?>(utf8JsonReader.GetString());
+                            break;
                         default:
                             using (var reaconUnknownValue = JsonDocument.ParseValue(ref utf8JsonReader))
                                 additionalProperties[localVarJsonPropertyName!] = reaconUnknownValue.RootElement.Clone();
@@ -553,7 +573,7 @@ namespace Reacon.Sdk.Model
             if (sources.IsSet && sources.Value == null)
                 throw new ArgumentNullException(nameof(sources), "Property is not nullable for class EmailPageResultsInner.");
 
-            var reaconModelResult = new EmailPageResultsInner(createdAt.Value!, domain.Value!, firstSeen.Value!, id.Value!, lastSeen.Value!, revealed.Value!.Value!, score.Value!.Value!, status.Value!, updatedAt.Value!, activeSources, category, email, firstName, fullName, lastName, linkedin, linkedinKnown, position, positionKnown, sources, sourcesNextCursor);
+            var reaconModelResult = new EmailPageResultsInner(createdAt.Value!, domain.Value!, firstSeen.Value!, id.Value!, lastSeen.Value!, revealed.Value!.Value!, score.Value!.Value!, status.Value!, updatedAt.Value!, activeSources, category, email, firstName, fullName, lastName, linkedin, linkedinKnown, position, positionKnown, sources, sourcesNextCursor, statusCheckedAt);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -689,9 +709,15 @@ namespace Reacon.Sdk.Model
                 else
                     writer.WriteNull("sourcesNextCursor");
 
+            if (emailPageResultsInner.StatusCheckedAtOption.IsSet)
+                if (emailPageResultsInner.StatusCheckedAtOption.Value != null)
+                    writer.WriteString("status_checked_at", emailPageResultsInner.StatusCheckedAt);
+                else
+                    writer.WriteNull("status_checked_at");
+
             foreach (var property in emailPageResultsInner.AdditionalProperties)
             {
-                if (property.Key == "created_at" || property.Key == "domain" || property.Key == "first_seen" || property.Key == "id" || property.Key == "last_seen" || property.Key == "revealed" || property.Key == "score" || property.Key == "status" || property.Key == "updated_at" || property.Key == "active_sources" || property.Key == "category" || property.Key == "email" || property.Key == "first_name" || property.Key == "full_name" || property.Key == "last_name" || property.Key == "linkedin" || property.Key == "linkedin_known" || property.Key == "position" || property.Key == "position_known" || property.Key == "sources" || property.Key == "sourcesNextCursor") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "created_at" || property.Key == "domain" || property.Key == "first_seen" || property.Key == "id" || property.Key == "last_seen" || property.Key == "revealed" || property.Key == "score" || property.Key == "status" || property.Key == "updated_at" || property.Key == "active_sources" || property.Key == "category" || property.Key == "email" || property.Key == "first_name" || property.Key == "full_name" || property.Key == "last_name" || property.Key == "linkedin" || property.Key == "linkedin_known" || property.Key == "position" || property.Key == "position_known" || property.Key == "sources" || property.Key == "sourcesNextCursor" || property.Key == "status_checked_at") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }

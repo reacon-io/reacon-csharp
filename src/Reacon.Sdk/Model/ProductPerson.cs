@@ -42,9 +42,10 @@ namespace Reacon.Sdk.Model
         /// <param name="location">location</param>
         /// <param name="phone">phone</param>
         /// <param name="position">position</param>
+        /// <param name="verificationCheckedAt">The day of the check behind verificationStatus, as midnight UTC. Check an address again when it is older than 30 days.</param>
         /// <param name="verificationStatus">verificationStatus</param>
         [JsonConstructor]
-        public ProductPerson(string email, Guid id, decimal? confidence = default, string? firstName = default, string? lastName = default, string? linkedin = default, string? location = default, string? phone = default, string? position = default, string? verificationStatus = default)
+        public ProductPerson(string email, Guid id, decimal? confidence = default, string? firstName = default, string? lastName = default, string? linkedin = default, string? location = default, string? phone = default, string? position = default, Option<DateTimeOffset?> verificationCheckedAt = default, string? verificationStatus = default)
         {
             Email = email;
             Id = id;
@@ -55,6 +56,7 @@ namespace Reacon.Sdk.Model
             Location = location;
             Phone = phone;
             Position = position;
+            VerificationCheckedAtOption = verificationCheckedAt;
             VerificationStatus = verificationStatus;
             OnCreated();
         }
@@ -116,6 +118,20 @@ namespace Reacon.Sdk.Model
         public string? Position { get; set; }
 
         /// <summary>
+        /// Used to track the state of VerificationCheckedAt
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<DateTimeOffset?> VerificationCheckedAtOption { get; private set; }
+
+        /// <summary>
+        /// The day of the check behind verificationStatus, as midnight UTC. Check an address again when it is older than 30 days.
+        /// </summary>
+        /// <value>The day of the check behind verificationStatus, as midnight UTC. Check an address again when it is older than 30 days.</value>
+        [JsonPropertyName("verificationCheckedAt")]
+        public DateTimeOffset? VerificationCheckedAt { get { return this.VerificationCheckedAtOption.Value; } set { this.VerificationCheckedAtOption = new(value); } }
+
+        /// <summary>
         /// Gets or Sets VerificationStatus
         /// </summary>
         [JsonPropertyName("verificationStatus")]
@@ -144,6 +160,7 @@ namespace Reacon.Sdk.Model
             sb.Append("  Location: ").Append(Location).Append("\n");
             sb.Append("  Phone: ").Append(Phone).Append("\n");
             sb.Append("  Position: ").Append(Position).Append("\n");
+            sb.Append("  VerificationCheckedAt: ").Append(VerificationCheckedAt).Append("\n");
             sb.Append("  VerificationStatus: ").Append(VerificationStatus).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
@@ -177,6 +194,11 @@ namespace Reacon.Sdk.Model
         }
 
         /// <summary>
+        /// The format to use to serialize VerificationCheckedAt
+        /// </summary>
+        public string VerificationCheckedAtFormat { get; private set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
+
+        /// <summary>
         /// Deserializes json to <see cref="ProductPerson" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
@@ -203,6 +225,7 @@ namespace Reacon.Sdk.Model
             Option<string?> location = default;
             Option<string?> phone = default;
             Option<string?> position = default;
+            Option<DateTimeOffset?> verificationCheckedAt = default;
             Option<string?> verificationStatus = default;
 
             while (utf8JsonReader.Read())
@@ -246,6 +269,9 @@ namespace Reacon.Sdk.Model
                             break;
                         case "position":
                             position = new Option<string?>(utf8JsonReader.GetString());
+                            break;
+                        case "verificationCheckedAt":
+                            verificationCheckedAt = new Option<DateTimeOffset?>(JsonSerializer.Deserialize<DateTimeOffset?>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "verificationStatus":
                             verificationStatus = new Option<string?>(utf8JsonReader.GetString());
@@ -294,7 +320,7 @@ namespace Reacon.Sdk.Model
             if (id.IsSet && id.Value == null)
                 throw new ArgumentNullException(nameof(id), "Property is not nullable for class ProductPerson.");
 
-            var reaconModelResult = new ProductPerson(email.Value!, id.Value!.Value!, confidence.Value!, firstName.Value!, lastName.Value!, linkedin.Value!, location.Value!, phone.Value!, position.Value!, verificationStatus.Value!);
+            var reaconModelResult = new ProductPerson(email.Value!, id.Value!.Value!, confidence.Value!, firstName.Value!, lastName.Value!, linkedin.Value!, location.Value!, phone.Value!, position.Value!, verificationCheckedAt, verificationStatus.Value!);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -365,6 +391,12 @@ namespace Reacon.Sdk.Model
             else
                 writer.WriteNull("position");
 
+            if (productPerson.VerificationCheckedAtOption.IsSet)
+                if (productPerson.VerificationCheckedAtOption.Value != null)
+                    writer.WriteString("verificationCheckedAt", productPerson.VerificationCheckedAtOption.Value!.Value.ToString(VerificationCheckedAtFormat));
+                else
+                    writer.WriteNull("verificationCheckedAt");
+
             if (productPerson.VerificationStatus != null)
                 writer.WriteString("verificationStatus", productPerson.VerificationStatus);
             else
@@ -372,7 +404,7 @@ namespace Reacon.Sdk.Model
 
             foreach (var property in productPerson.AdditionalProperties)
             {
-                if (property.Key == "email" || property.Key == "id" || property.Key == "confidence" || property.Key == "firstName" || property.Key == "lastName" || property.Key == "linkedin" || property.Key == "location" || property.Key == "phone" || property.Key == "position" || property.Key == "verificationStatus") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "email" || property.Key == "id" || property.Key == "confidence" || property.Key == "firstName" || property.Key == "lastName" || property.Key == "linkedin" || property.Key == "location" || property.Key == "phone" || property.Key == "position" || property.Key == "verificationCheckedAt" || property.Key == "verificationStatus") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }

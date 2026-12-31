@@ -42,7 +42,7 @@ namespace Reacon.Sdk.Api
         /// Verify a batch of email addresses
         /// </summary>
         /// <remarks>
-        /// Processes email addresses sequentially. A successful HTTP 200 response contains per-item results or errors. Do not replay the whole batch when only one item fails. This operation may consume credits.
+        /// Checks a list of email addresses. A successful HTTP 200 response contains a result, pending or error per item, in the order sent. Items with pending have no result yet and are not charged. Send only those again. Every address counts for the limit per minute; in a longer list the addresses beyond that limit are not checked and get the item error RATE_LIMITED. Lists of up to 100 are answered in about 20 seconds, any list within a minute: an address that is not finished by then has the item error REQUEST_TIMEOUT. This operation may consume credits. An item with the error REQUEST_TIMEOUT was not finished in time: a check that has begun goes on, and is charged once when it ends with a clear answer. Send the address again to read the result; within the same calendar month (UTC) that is free. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then each item has the error PHONE_VERIFICATION_REQUIRED, and nothing is charged.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="batchVerificationRequest"></param>
@@ -54,7 +54,7 @@ namespace Reacon.Sdk.Api
         /// Verify a batch of email addresses
         /// </summary>
         /// <remarks>
-        /// Processes email addresses sequentially. A successful HTTP 200 response contains per-item results or errors. Do not replay the whole batch when only one item fails. This operation may consume credits.
+        /// Checks a list of email addresses. A successful HTTP 200 response contains a result, pending or error per item, in the order sent. Items with pending have no result yet and are not charged. Send only those again. Every address counts for the limit per minute; in a longer list the addresses beyond that limit are not checked and get the item error RATE_LIMITED. Lists of up to 100 are answered in about 20 seconds, any list within a minute: an address that is not finished by then has the item error REQUEST_TIMEOUT. This operation may consume credits. An item with the error REQUEST_TIMEOUT was not finished in time: a check that has begun goes on, and is charged once when it ends with a clear answer. Send the address again to read the result; within the same calendar month (UTC) that is free. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then each item has the error PHONE_VERIFICATION_REQUIRED, and nothing is charged.
         /// </remarks>
         /// <param name="batchVerificationRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -65,7 +65,7 @@ namespace Reacon.Sdk.Api
         /// Verify an email address
         /// </summary>
         /// <remarks>
-        /// Returns a final JSON aggregate by default. Accept: text/event-stream selects a finite stream of unnamed data events. Events carry a stage, state, result or error; there is no kind field or [DONE] marker on this endpoint. A result or error is terminal. Verification may consume credits and must not be automatically retried or reconnected.
+        /// Returns a final JSON aggregate by default. Accept: text/event-stream selects a finite stream of unnamed data events. Events carry a stage, state, result or error; there is no kind field or [DONE] marker on this endpoint. A result or error is terminal. When the mail server has not answered after about 20 seconds, JSON returns HTTP 202 with state and retryAfterSeconds: the check goes on, and the same request sent again after that time joins it. Always look at the HTTP status: the result in a 202 is not final. It says risky and unresolved only because nothing is known yet, so do not store it. It is never charged and never saved to a lead. An address costs 1 credit at most once per team and calendar month (UTC), whoever asks. An answer that is not clear costs nothing, and neither does an address at a company whose server accepts every address. A stream ends after 45 minutes at the latest, with the error REQUEST_TIMEOUT. HTTP 429 and 503 carry Retry-After: RATE_LIMITED (at least 10 requests per second and 300 addresses per minute are accepted per API key), QUEUE_FULL, and MAILBOX_CHECKS_OFF while mailbox checks are switched off. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then the answer is 403 with code PHONE_VERIFICATION_REQUIRED, and nothing is charged.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="email"></param>
@@ -79,7 +79,7 @@ namespace Reacon.Sdk.Api
         /// Verify an email address
         /// </summary>
         /// <remarks>
-        /// Returns a final JSON aggregate by default. Accept: text/event-stream selects a finite stream of unnamed data events. Events carry a stage, state, result or error; there is no kind field or [DONE] marker on this endpoint. A result or error is terminal. Verification may consume credits and must not be automatically retried or reconnected.
+        /// Returns a final JSON aggregate by default. Accept: text/event-stream selects a finite stream of unnamed data events. Events carry a stage, state, result or error; there is no kind field or [DONE] marker on this endpoint. A result or error is terminal. When the mail server has not answered after about 20 seconds, JSON returns HTTP 202 with state and retryAfterSeconds: the check goes on, and the same request sent again after that time joins it. Always look at the HTTP status: the result in a 202 is not final. It says risky and unresolved only because nothing is known yet, so do not store it. It is never charged and never saved to a lead. An address costs 1 credit at most once per team and calendar month (UTC), whoever asks. An answer that is not clear costs nothing, and neither does an address at a company whose server accepts every address. A stream ends after 45 minutes at the latest, with the error REQUEST_TIMEOUT. HTTP 429 and 503 carry Retry-After: RATE_LIMITED (at least 10 requests per second and 300 addresses per minute are accepted per API key), QUEUE_FULL, and MAILBOX_CHECKS_OFF while mailbox checks are switched off. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then the answer is 403 with code PHONE_VERIFICATION_REQUIRED, and nothing is charged.
         /// </remarks>
         /// <param name="email"></param>
         /// <param name="cacheMaxAge"> (optional)</param>
@@ -92,7 +92,7 @@ namespace Reacon.Sdk.Api
     /// <summary>
     /// The <see cref="IVerifyBatchApiResponse"/>
     /// </summary>
-    public interface IVerifyBatchApiResponse : Reacon.Sdk.Client.IApiResponse, IOk<Reacon.Sdk.Model.BatchVerificationResponse?>, IBadRequest<Reacon.Sdk.Model.ApiError?>, IUnauthorized<Reacon.Sdk.Model.ApiError?>, ITooManyRequests<Reacon.Sdk.Model.ApiError?>, IInternalServerError<Reacon.Sdk.Model.ApiError?>, IDefault<Reacon.Sdk.Model.ApiError?>
+    public interface IVerifyBatchApiResponse : Reacon.Sdk.Client.IApiResponse, IOk<Reacon.Sdk.Model.BatchVerificationResponse?>, IBadRequest<Reacon.Sdk.Model.ApiError?>, IUnauthorized<Reacon.Sdk.Model.ApiError?>, ITooManyRequests<Reacon.Sdk.Model.ApiError?>, IInternalServerError<Reacon.Sdk.Model.ApiError?>, IServiceUnavailable<Reacon.Sdk.Model.ApiError?>, IDefault<Reacon.Sdk.Model.ApiError?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -125,6 +125,12 @@ namespace Reacon.Sdk.Api
         bool IsInternalServerError { get; }
 
         /// <summary>
+        /// Returns true if the response is 503 ServiceUnavailable
+        /// </summary>
+        /// <returns></returns>
+        bool IsServiceUnavailable { get; }
+
+        /// <summary>
         /// Returns true if the response is the default response type
         /// </summary>
         /// <returns></returns>
@@ -134,13 +140,19 @@ namespace Reacon.Sdk.Api
     /// <summary>
     /// The <see cref="IVerifyEmailApiResponse"/>
     /// </summary>
-    public interface IVerifyEmailApiResponse : Reacon.Sdk.Client.IApiResponse, IOk<Reacon.Sdk.Model.VerificationResponse?>, IBadRequest<Reacon.Sdk.Model.ApiError?>, IUnauthorized<Reacon.Sdk.Model.ApiError?>, IPaymentRequired<Reacon.Sdk.Model.ApiError?>, IUnprocessableContent<Reacon.Sdk.Model.ApiError?>, ITooManyRequests<Reacon.Sdk.Model.ApiError?>, IInternalServerError<Reacon.Sdk.Model.ApiError?>, IGatewayTimeout<Reacon.Sdk.Model.ApiError?>, IDefault<Reacon.Sdk.Model.ApiError?>
+    public interface IVerifyEmailApiResponse : Reacon.Sdk.Client.IApiResponse, IOk<Reacon.Sdk.Model.VerificationResponse?>, IAccepted<Reacon.Sdk.Model.VerificationResponse?>, IBadRequest<Reacon.Sdk.Model.ApiError?>, IUnauthorized<Reacon.Sdk.Model.ApiError?>, IPaymentRequired<Reacon.Sdk.Model.ApiError?>, IForbidden<Reacon.Sdk.Model.ApiError?>, IUnprocessableContent<Reacon.Sdk.Model.ApiError?>, ITooManyRequests<Reacon.Sdk.Model.ApiError?>, IInternalServerError<Reacon.Sdk.Model.ApiError?>, IBadGateway<Reacon.Sdk.Model.ApiError?>, IServiceUnavailable<Reacon.Sdk.Model.ApiError?>, IGatewayTimeout<Reacon.Sdk.Model.ApiError?>, IDefault<Reacon.Sdk.Model.ApiError?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
         /// </summary>
         /// <returns></returns>
         bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 202 Accepted
+        /// </summary>
+        /// <returns></returns>
+        bool IsAccepted { get; }
 
         /// <summary>
         /// Returns true if the response is 400 BadRequest
@@ -161,6 +173,12 @@ namespace Reacon.Sdk.Api
         bool IsPaymentRequired { get; }
 
         /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
         /// Returns true if the response is 422 UnprocessableContent
         /// </summary>
         /// <returns></returns>
@@ -177,6 +195,18 @@ namespace Reacon.Sdk.Api
         /// </summary>
         /// <returns></returns>
         bool IsInternalServerError { get; }
+
+        /// <summary>
+        /// Returns true if the response is 502 BadGateway
+        /// </summary>
+        /// <returns></returns>
+        bool IsBadGateway { get; }
+
+        /// <summary>
+        /// Returns true if the response is 503 ServiceUnavailable
+        /// </summary>
+        /// <returns></returns>
+        bool IsServiceUnavailable { get; }
 
         /// <summary>
         /// Returns true if the response is 504 GatewayTimeout
@@ -345,7 +375,7 @@ namespace Reacon.Sdk.Api
         partial void OnErrorVerifyBatch(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, BatchVerificationRequest batchVerificationRequest);
 
         /// <summary>
-        /// Verify a batch of email addresses Processes email addresses sequentially. A successful HTTP 200 response contains per-item results or errors. Do not replay the whole batch when only one item fails. This operation may consume credits.
+        /// Verify a batch of email addresses Checks a list of email addresses. A successful HTTP 200 response contains a result, pending or error per item, in the order sent. Items with pending have no result yet and are not charged. Send only those again. Every address counts for the limit per minute; in a longer list the addresses beyond that limit are not checked and get the item error RATE_LIMITED. Lists of up to 100 are answered in about 20 seconds, any list within a minute: an address that is not finished by then has the item error REQUEST_TIMEOUT. This operation may consume credits. An item with the error REQUEST_TIMEOUT was not finished in time: a check that has begun goes on, and is charged once when it ends with a clear answer. Send the address again to read the result; within the same calendar month (UTC) that is free. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then each item has the error PHONE_VERIFICATION_REQUIRED, and nothing is charged.
         /// </summary>
         /// <param name="batchVerificationRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -363,7 +393,7 @@ namespace Reacon.Sdk.Api
         }
 
         /// <summary>
-        /// Verify a batch of email addresses Processes email addresses sequentially. A successful HTTP 200 response contains per-item results or errors. Do not replay the whole batch when only one item fails. This operation may consume credits.
+        /// Verify a batch of email addresses Checks a list of email addresses. A successful HTTP 200 response contains a result, pending or error per item, in the order sent. Items with pending have no result yet and are not charged. Send only those again. Every address counts for the limit per minute; in a longer list the addresses beyond that limit are not checked and get the item error RATE_LIMITED. Lists of up to 100 are answered in about 20 seconds, any list within a minute: an address that is not finished by then has the item error REQUEST_TIMEOUT. This operation may consume credits. An item with the error REQUEST_TIMEOUT was not finished in time: a check that has begun goes on, and is charged once when it ends with a clear answer. Send the address again to read the result; within the same calendar month (UTC) that is free. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then each item has the error PHONE_VERIFICATION_REQUIRED, and nothing is charged.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="batchVerificationRequest"></param>
@@ -749,10 +779,60 @@ namespace Reacon.Sdk.Api
             }
 
             /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public bool IsServiceUnavailable => 503 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public Reacon.Sdk.Model.ApiError? ServiceUnavailable()
+            {
+                bool suppressDefault = false;
+                Reacon.Sdk.Model.ApiError? result = null;
+                OnServiceUnavailable(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultServiceUnavailable();
+                return result;
+            }
+
+            private Reacon.Sdk.Model.ApiError? DefaultServiceUnavailable()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsServiceUnavailable
+                    ? System.Text.Json.JsonSerializer.Deserialize<Reacon.Sdk.Model.ApiError>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnServiceUnavailable(ref bool suppressDefault, ref Reacon.Sdk.Model.ApiError? result);
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryServiceUnavailable([NotNullWhen(true)]out Reacon.Sdk.Model.ApiError? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ServiceUnavailable();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)503);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
             /// Returns true if the response is the default response type
             /// </summary>
             /// <returns></returns>
-            public bool IsDefault => !IsOk && !IsBadRequest && !IsUnauthorized && !IsTooManyRequests && !IsInternalServerError;
+            public bool IsDefault => !IsOk && !IsBadRequest && !IsUnauthorized && !IsTooManyRequests && !IsInternalServerError && !IsServiceUnavailable;
 
             /// <summary>
             /// Deserializes the response if the response is 0 Default
@@ -885,7 +965,7 @@ namespace Reacon.Sdk.Api
         partial void OnErrorVerifyEmail(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string email, Option<string> cacheMaxAge, Option<string> onlyIfFree);
 
         /// <summary>
-        /// Verify an email address Returns a final JSON aggregate by default. Accept: text/event-stream selects a finite stream of unnamed data events. Events carry a stage, state, result or error; there is no kind field or [DONE] marker on this endpoint. A result or error is terminal. Verification may consume credits and must not be automatically retried or reconnected.
+        /// Verify an email address Returns a final JSON aggregate by default. Accept: text/event-stream selects a finite stream of unnamed data events. Events carry a stage, state, result or error; there is no kind field or [DONE] marker on this endpoint. A result or error is terminal. When the mail server has not answered after about 20 seconds, JSON returns HTTP 202 with state and retryAfterSeconds: the check goes on, and the same request sent again after that time joins it. Always look at the HTTP status: the result in a 202 is not final. It says risky and unresolved only because nothing is known yet, so do not store it. It is never charged and never saved to a lead. An address costs 1 credit at most once per team and calendar month (UTC), whoever asks. An answer that is not clear costs nothing, and neither does an address at a company whose server accepts every address. A stream ends after 45 minutes at the latest, with the error REQUEST_TIMEOUT. HTTP 429 and 503 carry Retry-After: RATE_LIMITED (at least 10 requests per second and 300 addresses per minute are accepted per API key), QUEUE_FULL, and MAILBOX_CHECKS_OFF while mailbox checks are switched off. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then the answer is 403 with code PHONE_VERIFICATION_REQUIRED, and nothing is charged.
         /// </summary>
         /// <param name="email"></param>
         /// <param name="cacheMaxAge"> (optional)</param>
@@ -905,7 +985,7 @@ namespace Reacon.Sdk.Api
         }
 
         /// <summary>
-        /// Verify an email address Returns a final JSON aggregate by default. Accept: text/event-stream selects a finite stream of unnamed data events. Events carry a stage, state, result or error; there is no kind field or [DONE] marker on this endpoint. A result or error is terminal. Verification may consume credits and must not be automatically retried or reconnected.
+        /// Verify an email address Returns a final JSON aggregate by default. Accept: text/event-stream selects a finite stream of unnamed data events. Events carry a stage, state, result or error; there is no kind field or [DONE] marker on this endpoint. A result or error is terminal. When the mail server has not answered after about 20 seconds, JSON returns HTTP 202 with state and retryAfterSeconds: the check goes on, and the same request sent again after that time joins it. Always look at the HTTP status: the result in a 202 is not final. It says risky and unresolved only because nothing is known yet, so do not store it. It is never charged and never saved to a lead. An address costs 1 credit at most once per team and calendar month (UTC), whoever asks. An answer that is not clear costs nothing, and neither does an address at a company whose server accepts every address. A stream ends after 45 minutes at the latest, with the error REQUEST_TIMEOUT. HTTP 429 and 503 carry Retry-After: RATE_LIMITED (at least 10 requests per second and 300 addresses per minute are accepted per API key), QUEUE_FULL, and MAILBOX_CHECKS_OFF while mailbox checks are switched off. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then the answer is 403 with code PHONE_VERIFICATION_REQUIRED, and nothing is charged.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="email"></param>
@@ -1092,6 +1172,56 @@ namespace Reacon.Sdk.Api
             }
 
             /// <summary>
+            /// Returns true if the response is 202 Accepted
+            /// </summary>
+            /// <returns></returns>
+            public bool IsAccepted => 202 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 202 Accepted
+            /// </summary>
+            /// <returns></returns>
+            public Reacon.Sdk.Model.VerificationResponse? Accepted()
+            {
+                bool suppressDefault = false;
+                Reacon.Sdk.Model.VerificationResponse? result = null;
+                OnAccepted(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultAccepted();
+                return result;
+            }
+
+            private Reacon.Sdk.Model.VerificationResponse? DefaultAccepted()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsAccepted
+                    ? System.Text.Json.JsonSerializer.Deserialize<Reacon.Sdk.Model.VerificationResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnAccepted(ref bool suppressDefault, ref Reacon.Sdk.Model.VerificationResponse? result);
+
+            /// <summary>
+            /// Returns true if the response is 202 Accepted and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryAccepted([NotNullWhen(true)]out Reacon.Sdk.Model.VerificationResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Accepted();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)202);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
             /// Returns true if the response is 400 BadRequest
             /// </summary>
             /// <returns></returns>
@@ -1236,6 +1366,56 @@ namespace Reacon.Sdk.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)402);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public Reacon.Sdk.Model.ApiError? Forbidden()
+            {
+                bool suppressDefault = false;
+                Reacon.Sdk.Model.ApiError? result = null;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private Reacon.Sdk.Model.ApiError? DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<Reacon.Sdk.Model.ApiError>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref Reacon.Sdk.Model.ApiError? result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden([NotNullWhen(true)]out Reacon.Sdk.Model.ApiError? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
                 }
 
                 return result != null;
@@ -1392,6 +1572,106 @@ namespace Reacon.Sdk.Api
             }
 
             /// <summary>
+            /// Returns true if the response is 502 BadGateway
+            /// </summary>
+            /// <returns></returns>
+            public bool IsBadGateway => 502 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 502 BadGateway
+            /// </summary>
+            /// <returns></returns>
+            public Reacon.Sdk.Model.ApiError? BadGateway()
+            {
+                bool suppressDefault = false;
+                Reacon.Sdk.Model.ApiError? result = null;
+                OnBadGateway(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultBadGateway();
+                return result;
+            }
+
+            private Reacon.Sdk.Model.ApiError? DefaultBadGateway()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsBadGateway
+                    ? System.Text.Json.JsonSerializer.Deserialize<Reacon.Sdk.Model.ApiError>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnBadGateway(ref bool suppressDefault, ref Reacon.Sdk.Model.ApiError? result);
+
+            /// <summary>
+            /// Returns true if the response is 502 BadGateway and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryBadGateway([NotNullWhen(true)]out Reacon.Sdk.Model.ApiError? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = BadGateway();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)502);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public bool IsServiceUnavailable => 503 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public Reacon.Sdk.Model.ApiError? ServiceUnavailable()
+            {
+                bool suppressDefault = false;
+                Reacon.Sdk.Model.ApiError? result = null;
+                OnServiceUnavailable(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultServiceUnavailable();
+                return result;
+            }
+
+            private Reacon.Sdk.Model.ApiError? DefaultServiceUnavailable()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsServiceUnavailable
+                    ? System.Text.Json.JsonSerializer.Deserialize<Reacon.Sdk.Model.ApiError>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnServiceUnavailable(ref bool suppressDefault, ref Reacon.Sdk.Model.ApiError? result);
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryServiceUnavailable([NotNullWhen(true)]out Reacon.Sdk.Model.ApiError? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ServiceUnavailable();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)503);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
             /// Returns true if the response is 504 GatewayTimeout
             /// </summary>
             /// <returns></returns>
@@ -1445,7 +1725,7 @@ namespace Reacon.Sdk.Api
             /// Returns true if the response is the default response type
             /// </summary>
             /// <returns></returns>
-            public bool IsDefault => !IsOk && !IsBadRequest && !IsUnauthorized && !IsPaymentRequired && !IsUnprocessableContent && !IsTooManyRequests && !IsInternalServerError && !IsGatewayTimeout;
+            public bool IsDefault => !IsOk && !IsAccepted && !IsBadRequest && !IsUnauthorized && !IsPaymentRequired && !IsForbidden && !IsUnprocessableContent && !IsTooManyRequests && !IsInternalServerError && !IsBadGateway && !IsServiceUnavailable && !IsGatewayTimeout;
 
             /// <summary>
             /// Deserializes the response if the response is 0 Default

@@ -36,12 +36,20 @@ namespace Reacon.Sdk.Model
         /// <param name="result">result</param>
         /// <param name="stages">stages</param>
         /// <param name="updatedAt">updatedAt</param>
+        /// <param name="message">message</param>
+        /// <param name="nextRetryAt">When the mail server is asked again, if it said \&quot;later\&quot;.</param>
+        /// <param name="retryAfterSeconds">Seconds to wait before sending the request again; the same as the Retry-After header.</param>
+        /// <param name="state">Only while the check is not finished: queued or processing. Clients preserve future values.</param>
         [JsonConstructor]
-        public VerificationResponse(VerificationResult result, List<VerificationStage> stages, DateTimeOffset updatedAt)
+        public VerificationResponse(VerificationResult result, List<VerificationStage> stages, DateTimeOffset updatedAt, Option<string?> message = default, Option<DateTimeOffset?> nextRetryAt = default, Option<int?> retryAfterSeconds = default, Option<string?> state = default)
         {
             Result = result;
             Stages = stages;
             UpdatedAt = updatedAt;
+            MessageOption = message;
+            NextRetryAtOption = nextRetryAt;
+            RetryAfterSecondsOption = retryAfterSeconds;
+            StateOption = state;
             OnCreated();
         }
 
@@ -66,6 +74,61 @@ namespace Reacon.Sdk.Model
         public DateTimeOffset UpdatedAt { get; set; }
 
         /// <summary>
+        /// Used to track the state of Message
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> MessageOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets Message
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string? Message { get { return this.MessageOption.Value; } set { this.MessageOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of NextRetryAt
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<DateTimeOffset?> NextRetryAtOption { get; private set; }
+
+        /// <summary>
+        /// When the mail server is asked again, if it said \&quot;later\&quot;.
+        /// </summary>
+        /// <value>When the mail server is asked again, if it said \&quot;later\&quot;.</value>
+        [JsonPropertyName("nextRetryAt")]
+        public DateTimeOffset? NextRetryAt { get { return this.NextRetryAtOption.Value; } set { this.NextRetryAtOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of RetryAfterSeconds
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<int?> RetryAfterSecondsOption { get; private set; }
+
+        /// <summary>
+        /// Seconds to wait before sending the request again; the same as the Retry-After header.
+        /// </summary>
+        /// <value>Seconds to wait before sending the request again; the same as the Retry-After header.</value>
+        [JsonPropertyName("retryAfterSeconds")]
+        public int? RetryAfterSeconds { get { return this.RetryAfterSecondsOption.Value; } set { this.RetryAfterSecondsOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of State
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> StateOption { get; private set; }
+
+        /// <summary>
+        /// Only while the check is not finished: queued or processing. Clients preserve future values.
+        /// </summary>
+        /// <value>Only while the check is not finished: queued or processing. Clients preserve future values.</value>
+        [JsonPropertyName("state")]
+        public string? State { get { return this.StateOption.Value; } set { this.StateOption = new(value); } }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -82,6 +145,10 @@ namespace Reacon.Sdk.Model
             sb.Append("  Result: ").Append(Result).Append("\n");
             sb.Append("  Stages: ").Append(Stages).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
+            sb.Append("  Message: ").Append(Message).Append("\n");
+            sb.Append("  NextRetryAt: ").Append(NextRetryAt).Append("\n");
+            sb.Append("  RetryAfterSeconds: ").Append(RetryAfterSeconds).Append("\n");
+            sb.Append("  State: ").Append(State).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -94,6 +161,12 @@ namespace Reacon.Sdk.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // RetryAfterSeconds (int) minimum
+            if (this.RetryAfterSecondsOption.IsSet && this.RetryAfterSecondsOption.Value < (int)1)
+            {
+                yield return new ValidationResult("Invalid value for RetryAfterSeconds, must be a value greater than or equal to 1.", new [] { "RetryAfterSeconds" });
+            }
+
             yield break;
         }
     }
@@ -119,6 +192,11 @@ namespace Reacon.Sdk.Model
         public string UpdatedAtFormat { get; private set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
 
         /// <summary>
+        /// The format to use to serialize NextRetryAt
+        /// </summary>
+        public string NextRetryAtFormat { get; private set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
+
+        /// <summary>
         /// Deserializes json to <see cref="VerificationResponse" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
@@ -139,6 +217,10 @@ namespace Reacon.Sdk.Model
             Option<VerificationResult?> result = default;
             Option<List<VerificationStage>?> stages = default;
             Option<DateTimeOffset?> updatedAt = default;
+            Option<string?> message = default;
+            Option<DateTimeOffset?> nextRetryAt = default;
+            Option<int?> retryAfterSeconds = default;
+            Option<string?> state = default;
 
             while (utf8JsonReader.Read())
             {
@@ -163,6 +245,18 @@ namespace Reacon.Sdk.Model
                             break;
                         case "updatedAt":
                             updatedAt = new Option<DateTimeOffset?>(JsonSerializer.Deserialize<DateTimeOffset>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "message":
+                            message = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "nextRetryAt":
+                            nextRetryAt = new Option<DateTimeOffset?>(JsonSerializer.Deserialize<DateTimeOffset>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "retryAfterSeconds":
+                            retryAfterSeconds = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
+                            break;
+                        case "state":
+                            state = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         default:
                             using (var reaconUnknownValue = JsonDocument.ParseValue(ref utf8JsonReader))
@@ -190,7 +284,19 @@ namespace Reacon.Sdk.Model
             if (updatedAt.IsSet && updatedAt.Value == null)
                 throw new ArgumentNullException(nameof(updatedAt), "Property is not nullable for class VerificationResponse.");
 
-            var reaconModelResult = new VerificationResponse(result.Value!, stages.Value!, updatedAt.Value!.Value!);
+            if (message.IsSet && message.Value == null)
+                throw new ArgumentNullException(nameof(message), "Property is not nullable for class VerificationResponse.");
+
+            if (nextRetryAt.IsSet && nextRetryAt.Value == null)
+                throw new ArgumentNullException(nameof(nextRetryAt), "Property is not nullable for class VerificationResponse.");
+
+            if (retryAfterSeconds.IsSet && retryAfterSeconds.Value == null)
+                throw new ArgumentNullException(nameof(retryAfterSeconds), "Property is not nullable for class VerificationResponse.");
+
+            if (state.IsSet && state.Value == null)
+                throw new ArgumentNullException(nameof(state), "Property is not nullable for class VerificationResponse.");
+
+            var reaconModelResult = new VerificationResponse(result.Value!, stages.Value!, updatedAt.Value!.Value!, message, nextRetryAt, retryAfterSeconds, state);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -225,15 +331,33 @@ namespace Reacon.Sdk.Model
             if (verificationResponse.Stages == null)
                 throw new ArgumentNullException(nameof(verificationResponse.Stages), "Property is required for class VerificationResponse.");
 
+            if (verificationResponse.MessageOption.IsSet && verificationResponse.Message == null)
+                throw new ArgumentNullException(nameof(verificationResponse.Message), "Property is required for class VerificationResponse.");
+
+            if (verificationResponse.StateOption.IsSet && verificationResponse.State == null)
+                throw new ArgumentNullException(nameof(verificationResponse.State), "Property is required for class VerificationResponse.");
+
             writer.WritePropertyName("result");
             JsonSerializer.Serialize(writer, verificationResponse.Result, jsonSerializerOptions);
             writer.WritePropertyName("stages");
             JsonSerializer.Serialize(writer, verificationResponse.Stages, jsonSerializerOptions);
             writer.WriteString("updatedAt", verificationResponse.UpdatedAt.ToString(UpdatedAtFormat));
 
+            if (verificationResponse.MessageOption.IsSet)
+                writer.WriteString("message", verificationResponse.Message);
+
+            if (verificationResponse.NextRetryAtOption.IsSet)
+                writer.WriteString("nextRetryAt", verificationResponse.NextRetryAtOption.Value!.Value.ToString(NextRetryAtFormat));
+
+            if (verificationResponse.RetryAfterSecondsOption.IsSet)
+                writer.WriteNumber("retryAfterSeconds", verificationResponse.RetryAfterSecondsOption.Value!.Value);
+
+            if (verificationResponse.StateOption.IsSet)
+                writer.WriteString("state", verificationResponse.State);
+
             foreach (var property in verificationResponse.AdditionalProperties)
             {
-                if (property.Key == "result" || property.Key == "stages" || property.Key == "updatedAt") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "result" || property.Key == "stages" || property.Key == "updatedAt" || property.Key == "message" || property.Key == "nextRetryAt" || property.Key == "retryAfterSeconds" || property.Key == "state") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }
