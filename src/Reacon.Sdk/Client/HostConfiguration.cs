@@ -190,6 +190,7 @@ namespace Reacon.Sdk.Client
             _jsonOptions.Converters.Add(new IntegrationProviderListProvidersInnerJsonConverter());
             _jsonOptions.Converters.Add(new IntegrationProviderListProvidersInnerConnectabilityJsonConverter());
             _jsonOptions.Converters.Add(new IntegrationProviderListProvidersInnerReadinessJsonConverter());
+            _jsonOptions.Converters.Add(new LastClearResultJsonConverter());
             _jsonOptions.Converters.Add(new LeadExportInnerJsonConverter());
             _jsonOptions.Converters.Add(new LeadExportInnerCompanyJsonConverter());
             _jsonOptions.Converters.Add(new LeadExportInnerPersonJsonConverter());
@@ -690,6 +691,7 @@ namespace Reacon.Sdk.Client
             _jsonOptions.Converters.Add(new UpdateLeadResponseLeadJsonConverter());
             _jsonOptions.Converters.Add(new UpdateSheetWorkflowStateRequestJsonConverter());
             _jsonOptions.Converters.Add(new VerificationFinalJsonConverter());
+            _jsonOptions.Converters.Add(new VerificationPendingJsonConverter());
             _jsonOptions.Converters.Add(new VerificationProgressJsonConverter());
             _jsonOptions.Converters.Add(new VerificationResponseJsonConverter());
             _jsonOptions.Converters.Add(new VerificationResultJsonConverter());

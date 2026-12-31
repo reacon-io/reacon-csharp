@@ -36,14 +36,18 @@ namespace Reacon.Sdk.Model
         /// <param name="code">code</param>
         /// <param name="message">message</param>
         /// <param name="updatedAt">updatedAt</param>
+        /// <param name="lastClear">lastClear</param>
         /// <param name="remainingCredits">remainingCredits</param>
+        /// <param name="retryAfterSeconds">Seconds to wait before sending the request again; the same as the Retry-After header.</param>
         [JsonConstructor]
-        public BatchVerificationError(string code, string message, DateTimeOffset updatedAt, Option<decimal?> remainingCredits = default)
+        public BatchVerificationError(string code, string message, DateTimeOffset updatedAt, Option<LastClearResult?> lastClear = default, Option<decimal?> remainingCredits = default, Option<int?> retryAfterSeconds = default)
         {
             Code = code;
             Message = message;
             UpdatedAt = updatedAt;
+            LastClearOption = lastClear;
             RemainingCreditsOption = remainingCredits;
+            RetryAfterSecondsOption = retryAfterSeconds;
             OnCreated();
         }
 
@@ -68,6 +72,19 @@ namespace Reacon.Sdk.Model
         public DateTimeOffset UpdatedAt { get; set; }
 
         /// <summary>
+        /// Used to track the state of LastClear
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<LastClearResult?> LastClearOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets LastClear
+        /// </summary>
+        [JsonPropertyName("lastClear")]
+        public LastClearResult? LastClear { get { return this.LastClearOption.Value; } set { this.LastClearOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of RemainingCredits
         /// </summary>
         [JsonIgnore]
@@ -79,6 +96,20 @@ namespace Reacon.Sdk.Model
         /// </summary>
         [JsonPropertyName("remainingCredits")]
         public decimal? RemainingCredits { get { return this.RemainingCreditsOption.Value; } set { this.RemainingCreditsOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of RetryAfterSeconds
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<int?> RetryAfterSecondsOption { get; private set; }
+
+        /// <summary>
+        /// Seconds to wait before sending the request again; the same as the Retry-After header.
+        /// </summary>
+        /// <value>Seconds to wait before sending the request again; the same as the Retry-After header.</value>
+        [JsonPropertyName("retryAfterSeconds")]
+        public int? RetryAfterSeconds { get { return this.RetryAfterSecondsOption.Value; } set { this.RetryAfterSecondsOption = new(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -97,7 +128,9 @@ namespace Reacon.Sdk.Model
             sb.Append("  Code: ").Append(Code).Append("\n");
             sb.Append("  Message: ").Append(Message).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
+            sb.Append("  LastClear: ").Append(LastClear).Append("\n");
             sb.Append("  RemainingCredits: ").Append(RemainingCredits).Append("\n");
+            sb.Append("  RetryAfterSeconds: ").Append(RetryAfterSeconds).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -110,6 +143,12 @@ namespace Reacon.Sdk.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // RetryAfterSeconds (int) minimum
+            if (this.RetryAfterSecondsOption.IsSet && this.RetryAfterSecondsOption.Value < (int)1)
+            {
+                yield return new ValidationResult("Invalid value for RetryAfterSeconds, must be a value greater than or equal to 1.", new [] { "RetryAfterSeconds" });
+            }
+
             yield break;
         }
     }
@@ -155,7 +194,9 @@ namespace Reacon.Sdk.Model
             Option<string?> code = default;
             Option<string?> message = default;
             Option<DateTimeOffset?> updatedAt = default;
+            Option<LastClearResult?> lastClear = default;
             Option<decimal?> remainingCredits = default;
+            Option<int?> retryAfterSeconds = default;
 
             while (utf8JsonReader.Read())
             {
@@ -181,8 +222,14 @@ namespace Reacon.Sdk.Model
                         case "updatedAt":
                             updatedAt = new Option<DateTimeOffset?>(JsonSerializer.Deserialize<DateTimeOffset>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
+                        case "lastClear":
+                            lastClear = new Option<LastClearResult?>(JsonSerializer.Deserialize<LastClearResult>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         case "remainingCredits":
                             remainingCredits = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
+                            break;
+                        case "retryAfterSeconds":
+                            retryAfterSeconds = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
                             break;
                         default:
                             using (var reaconUnknownValue = JsonDocument.ParseValue(ref utf8JsonReader))
@@ -210,10 +257,16 @@ namespace Reacon.Sdk.Model
             if (updatedAt.IsSet && updatedAt.Value == null)
                 throw new ArgumentNullException(nameof(updatedAt), "Property is not nullable for class BatchVerificationError.");
 
+            if (lastClear.IsSet && lastClear.Value == null)
+                throw new ArgumentNullException(nameof(lastClear), "Property is not nullable for class BatchVerificationError.");
+
             if (remainingCredits.IsSet && remainingCredits.Value == null)
                 throw new ArgumentNullException(nameof(remainingCredits), "Property is not nullable for class BatchVerificationError.");
 
-            var reaconModelResult = new BatchVerificationError(code.Value!, message.Value!, updatedAt.Value!.Value!, remainingCredits);
+            if (retryAfterSeconds.IsSet && retryAfterSeconds.Value == null)
+                throw new ArgumentNullException(nameof(retryAfterSeconds), "Property is not nullable for class BatchVerificationError.");
+
+            var reaconModelResult = new BatchVerificationError(code.Value!, message.Value!, updatedAt.Value!.Value!, lastClear, remainingCredits, retryAfterSeconds);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -248,18 +301,29 @@ namespace Reacon.Sdk.Model
             if (batchVerificationError.Message == null)
                 throw new ArgumentNullException(nameof(batchVerificationError.Message), "Property is required for class BatchVerificationError.");
 
+            if (batchVerificationError.LastClearOption.IsSet && batchVerificationError.LastClear == null)
+                throw new ArgumentNullException(nameof(batchVerificationError.LastClear), "Property is required for class BatchVerificationError.");
+
             writer.WriteString("code", batchVerificationError.Code);
 
             writer.WriteString("message", batchVerificationError.Message);
 
             writer.WriteString("updatedAt", batchVerificationError.UpdatedAt.ToString(UpdatedAtFormat));
 
+            if (batchVerificationError.LastClearOption.IsSet)
+            {
+                writer.WritePropertyName("lastClear");
+                JsonSerializer.Serialize(writer, batchVerificationError.LastClear, jsonSerializerOptions);
+            }
             if (batchVerificationError.RemainingCreditsOption.IsSet)
                 writer.WriteNumber("remainingCredits", batchVerificationError.RemainingCreditsOption.Value!.Value);
 
+            if (batchVerificationError.RetryAfterSecondsOption.IsSet)
+                writer.WriteNumber("retryAfterSeconds", batchVerificationError.RetryAfterSecondsOption.Value!.Value);
+
             foreach (var property in batchVerificationError.AdditionalProperties)
             {
-                if (property.Key == "code" || property.Key == "message" || property.Key == "updatedAt" || property.Key == "remainingCredits") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "code" || property.Key == "message" || property.Key == "updatedAt" || property.Key == "lastClear" || property.Key == "remainingCredits" || property.Key == "retryAfterSeconds") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }

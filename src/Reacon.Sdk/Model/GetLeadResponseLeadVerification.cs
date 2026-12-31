@@ -35,11 +35,13 @@ namespace Reacon.Sdk.Model
         /// </summary>
         /// <param name="confidenceScore">confidenceScore</param>
         /// <param name="status">status</param>
+        /// <param name="verifiedAt">verifiedAt</param>
         [JsonConstructor]
-        public GetLeadResponseLeadVerification(decimal? confidenceScore = default, string? status = default)
+        public GetLeadResponseLeadVerification(decimal? confidenceScore = default, string? status = default, Option<DateTimeOffset?> verifiedAt = default)
         {
             ConfidenceScore = confidenceScore;
             Status = status;
+            VerifiedAtOption = verifiedAt;
             OnCreated();
         }
 
@@ -58,6 +60,19 @@ namespace Reacon.Sdk.Model
         public string? Status { get; set; }
 
         /// <summary>
+        /// Used to track the state of VerifiedAt
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<DateTimeOffset?> VerifiedAtOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets VerifiedAt
+        /// </summary>
+        [JsonPropertyName("verified_at")]
+        public DateTimeOffset? VerifiedAt { get { return this.VerifiedAtOption.Value; } set { this.VerifiedAtOption = new(value); } }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -73,6 +88,7 @@ namespace Reacon.Sdk.Model
             sb.Append("class GetLeadResponseLeadVerification {\n");
             sb.Append("  ConfidenceScore: ").Append(ConfidenceScore).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
+            sb.Append("  VerifiedAt: ").Append(VerifiedAt).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -105,6 +121,11 @@ namespace Reacon.Sdk.Model
         }
 
         /// <summary>
+        /// The format to use to serialize VerifiedAt
+        /// </summary>
+        public string VerifiedAtFormat { get; private set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
+
+        /// <summary>
         /// Deserializes json to <see cref="GetLeadResponseLeadVerification" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
@@ -124,6 +145,7 @@ namespace Reacon.Sdk.Model
 
             Option<decimal?> confidenceScore = default;
             Option<string?> status = default;
+            Option<DateTimeOffset?> verifiedAt = default;
 
             while (utf8JsonReader.Read())
             {
@@ -146,6 +168,9 @@ namespace Reacon.Sdk.Model
                         case "status":
                             status = new Option<string?>(utf8JsonReader.GetString());
                             break;
+                        case "verified_at":
+                            verifiedAt = new Option<DateTimeOffset?>(JsonSerializer.Deserialize<DateTimeOffset?>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
                         default:
                             using (var reaconUnknownValue = JsonDocument.ParseValue(ref utf8JsonReader))
                                 additionalProperties[localVarJsonPropertyName!] = reaconUnknownValue.RootElement.Clone();
@@ -160,7 +185,7 @@ namespace Reacon.Sdk.Model
             if (!status.IsSet)
                 throw new ArgumentException("Property is required for class GetLeadResponseLeadVerification.", nameof(status));
 
-            var reaconModelResult = new GetLeadResponseLeadVerification(confidenceScore.Value!, status.Value!);
+            var reaconModelResult = new GetLeadResponseLeadVerification(confidenceScore.Value!, status.Value!, verifiedAt);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -199,9 +224,15 @@ namespace Reacon.Sdk.Model
             else
                 writer.WriteNull("status");
 
+            if (getLeadResponseLeadVerification.VerifiedAtOption.IsSet)
+                if (getLeadResponseLeadVerification.VerifiedAtOption.Value != null)
+                    writer.WriteString("verified_at", getLeadResponseLeadVerification.VerifiedAtOption.Value!.Value.ToString(VerifiedAtFormat));
+                else
+                    writer.WriteNull("verified_at");
+
             foreach (var property in getLeadResponseLeadVerification.AdditionalProperties)
             {
-                if (property.Key == "confidence_score" || property.Key == "status") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "confidence_score" || property.Key == "status" || property.Key == "verified_at") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }

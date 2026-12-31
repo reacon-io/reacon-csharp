@@ -26,7 +26,7 @@ using Reacon.Sdk.Client;
 namespace Reacon.Sdk.Model
 {
     /// <summary>
-    /// Each item has either result or error. An item failure does not change the batch HTTP 200 status.
+    /// Each item has one of result, pending or error. pending means the mail server has not answered yet: send that address again after retryAfterSeconds. An item failure does not change the batch HTTP 200 status.
     /// </summary>
     public partial class BatchVerificationItem : IValidatableObject
     {
@@ -36,13 +36,15 @@ namespace Reacon.Sdk.Model
         /// <param name="email">email</param>
         /// <param name="stages">stages</param>
         /// <param name="error">error</param>
+        /// <param name="pending">pending</param>
         /// <param name="result">result</param>
         [JsonConstructor]
-        public BatchVerificationItem(string email, List<VerificationStage> stages, Option<BatchVerificationError?> error = default, Option<VerificationResult?> result = default)
+        public BatchVerificationItem(string email, List<VerificationStage> stages, Option<BatchVerificationError?> error = default, Option<VerificationPending?> pending = default, Option<VerificationResult?> result = default)
         {
             Email = email;
             Stages = stages;
             ErrorOption = error;
+            PendingOption = pending;
             ResultOption = result;
             OnCreated();
         }
@@ -75,6 +77,19 @@ namespace Reacon.Sdk.Model
         public BatchVerificationError? Error { get { return this.ErrorOption.Value; } set { this.ErrorOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of Pending
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<VerificationPending?> PendingOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets Pending
+        /// </summary>
+        [JsonPropertyName("pending")]
+        public VerificationPending? Pending { get { return this.PendingOption.Value; } set { this.PendingOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of Result
         /// </summary>
         [JsonIgnore]
@@ -104,6 +119,7 @@ namespace Reacon.Sdk.Model
             sb.Append("  Email: ").Append(Email).Append("\n");
             sb.Append("  Stages: ").Append(Stages).Append("\n");
             sb.Append("  Error: ").Append(Error).Append("\n");
+            sb.Append("  Pending: ").Append(Pending).Append("\n");
             sb.Append("  Result: ").Append(Result).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
@@ -157,6 +173,7 @@ namespace Reacon.Sdk.Model
             Option<string?> email = default;
             Option<List<VerificationStage>?> stages = default;
             Option<BatchVerificationError?> error = default;
+            Option<VerificationPending?> pending = default;
             Option<VerificationResult?> result = default;
 
             while (utf8JsonReader.Read())
@@ -182,6 +199,9 @@ namespace Reacon.Sdk.Model
                             break;
                         case "error":
                             error = new Option<BatchVerificationError?>(JsonSerializer.Deserialize<BatchVerificationError>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "pending":
+                            pending = new Option<VerificationPending?>(JsonSerializer.Deserialize<VerificationPending>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "result":
                             result = new Option<VerificationResult?>(JsonSerializer.Deserialize<VerificationResult>(ref utf8JsonReader, jsonSerializerOptions)!);
@@ -209,10 +229,13 @@ namespace Reacon.Sdk.Model
             if (error.IsSet && error.Value == null)
                 throw new ArgumentNullException(nameof(error), "Property is not nullable for class BatchVerificationItem.");
 
+            if (pending.IsSet && pending.Value == null)
+                throw new ArgumentNullException(nameof(pending), "Property is not nullable for class BatchVerificationItem.");
+
             if (result.IsSet && result.Value == null)
                 throw new ArgumentNullException(nameof(result), "Property is not nullable for class BatchVerificationItem.");
 
-            var reaconModelResult = new BatchVerificationItem(email.Value!, stages.Value!, error, result);
+            var reaconModelResult = new BatchVerificationItem(email.Value!, stages.Value!, error, pending, result);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -250,6 +273,9 @@ namespace Reacon.Sdk.Model
             if (batchVerificationItem.ErrorOption.IsSet && batchVerificationItem.Error == null)
                 throw new ArgumentNullException(nameof(batchVerificationItem.Error), "Property is required for class BatchVerificationItem.");
 
+            if (batchVerificationItem.PendingOption.IsSet && batchVerificationItem.Pending == null)
+                throw new ArgumentNullException(nameof(batchVerificationItem.Pending), "Property is required for class BatchVerificationItem.");
+
             if (batchVerificationItem.ResultOption.IsSet && batchVerificationItem.Result == null)
                 throw new ArgumentNullException(nameof(batchVerificationItem.Result), "Property is required for class BatchVerificationItem.");
 
@@ -262,6 +288,11 @@ namespace Reacon.Sdk.Model
                 writer.WritePropertyName("error");
                 JsonSerializer.Serialize(writer, batchVerificationItem.Error, jsonSerializerOptions);
             }
+            if (batchVerificationItem.PendingOption.IsSet)
+            {
+                writer.WritePropertyName("pending");
+                JsonSerializer.Serialize(writer, batchVerificationItem.Pending, jsonSerializerOptions);
+            }
             if (batchVerificationItem.ResultOption.IsSet)
             {
                 writer.WritePropertyName("result");
@@ -270,7 +301,7 @@ namespace Reacon.Sdk.Model
 
             foreach (var property in batchVerificationItem.AdditionalProperties)
             {
-                if (property.Key == "email" || property.Key == "stages" || property.Key == "error" || property.Key == "result") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "email" || property.Key == "stages" || property.Key == "error" || property.Key == "pending" || property.Key == "result") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }

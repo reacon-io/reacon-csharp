@@ -37,21 +37,25 @@ namespace Reacon.Sdk.Model
         /// <param name="code">code</param>
         /// <param name="details">details</param>
         /// <param name="issues">issues</param>
+        /// <param name="lastClear">lastClear</param>
         /// <param name="message">message</param>
         /// <param name="remainingCredits">remainingCredits</param>
         /// <param name="requestId">requestId</param>
+        /// <param name="retryAfterSeconds">Seconds to wait before sending the request again; the same as the Retry-After header.</param>
         /// <param name="statusCode">statusCode</param>
         /// <param name="updatedAt">updatedAt</param>
         [JsonConstructor]
-        public ApiError(string error, Option<string?> code = default, Option<string?> details = default, Option<List<ApiValidationIssue>?> issues = default, Option<string?> message = default, Option<decimal?> remainingCredits = default, Option<string?> requestId = default, Option<int?> statusCode = default, Option<DateTimeOffset?> updatedAt = default)
+        public ApiError(string error, Option<string?> code = default, Option<string?> details = default, Option<List<ApiValidationIssue>?> issues = default, Option<LastClearResult?> lastClear = default, Option<string?> message = default, Option<decimal?> remainingCredits = default, Option<string?> requestId = default, Option<int?> retryAfterSeconds = default, Option<int?> statusCode = default, Option<DateTimeOffset?> updatedAt = default)
         {
             Error = error;
             CodeOption = code;
             DetailsOption = details;
             IssuesOption = issues;
+            LastClearOption = lastClear;
             MessageOption = message;
             RemainingCreditsOption = remainingCredits;
             RequestIdOption = requestId;
+            RetryAfterSecondsOption = retryAfterSeconds;
             StatusCodeOption = statusCode;
             UpdatedAtOption = updatedAt;
             OnCreated();
@@ -105,6 +109,19 @@ namespace Reacon.Sdk.Model
         public List<ApiValidationIssue>? Issues { get { return this.IssuesOption.Value; } set { this.IssuesOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of LastClear
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<LastClearResult?> LastClearOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets LastClear
+        /// </summary>
+        [JsonPropertyName("lastClear")]
+        public LastClearResult? LastClear { get { return this.LastClearOption.Value; } set { this.LastClearOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of Message
         /// </summary>
         [JsonIgnore]
@@ -142,6 +159,20 @@ namespace Reacon.Sdk.Model
         /// </summary>
         [JsonPropertyName("requestId")]
         public string? RequestId { get { return this.RequestIdOption.Value; } set { this.RequestIdOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of RetryAfterSeconds
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<int?> RetryAfterSecondsOption { get; private set; }
+
+        /// <summary>
+        /// Seconds to wait before sending the request again; the same as the Retry-After header.
+        /// </summary>
+        /// <value>Seconds to wait before sending the request again; the same as the Retry-After header.</value>
+        [JsonPropertyName("retryAfterSeconds")]
+        public int? RetryAfterSeconds { get { return this.RetryAfterSecondsOption.Value; } set { this.RetryAfterSecondsOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of StatusCode
@@ -187,9 +218,11 @@ namespace Reacon.Sdk.Model
             sb.Append("  Code: ").Append(Code).Append("\n");
             sb.Append("  Details: ").Append(Details).Append("\n");
             sb.Append("  Issues: ").Append(Issues).Append("\n");
+            sb.Append("  LastClear: ").Append(LastClear).Append("\n");
             sb.Append("  Message: ").Append(Message).Append("\n");
             sb.Append("  RemainingCredits: ").Append(RemainingCredits).Append("\n");
             sb.Append("  RequestId: ").Append(RequestId).Append("\n");
+            sb.Append("  RetryAfterSeconds: ").Append(RetryAfterSeconds).Append("\n");
             sb.Append("  StatusCode: ").Append(StatusCode).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
@@ -204,6 +237,12 @@ namespace Reacon.Sdk.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // RetryAfterSeconds (int) minimum
+            if (this.RetryAfterSecondsOption.IsSet && this.RetryAfterSecondsOption.Value < (int)1)
+            {
+                yield return new ValidationResult("Invalid value for RetryAfterSeconds, must be a value greater than or equal to 1.", new [] { "RetryAfterSeconds" });
+            }
+
             yield break;
         }
     }
@@ -250,9 +289,11 @@ namespace Reacon.Sdk.Model
             Option<string?> code = default;
             Option<string?> details = default;
             Option<List<ApiValidationIssue>?> issues = default;
+            Option<LastClearResult?> lastClear = default;
             Option<string?> message = default;
             Option<decimal?> remainingCredits = default;
             Option<string?> requestId = default;
+            Option<int?> retryAfterSeconds = default;
             Option<int?> statusCode = default;
             Option<DateTimeOffset?> updatedAt = default;
 
@@ -283,6 +324,9 @@ namespace Reacon.Sdk.Model
                         case "issues":
                             issues = new Option<List<ApiValidationIssue>?>(JsonSerializer.Deserialize<List<ApiValidationIssue>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
+                        case "lastClear":
+                            lastClear = new Option<LastClearResult?>(JsonSerializer.Deserialize<LastClearResult>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         case "message":
                             message = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
@@ -291,6 +335,9 @@ namespace Reacon.Sdk.Model
                             break;
                         case "requestId":
                             requestId = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "retryAfterSeconds":
+                            retryAfterSeconds = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
                             break;
                         case "statusCode":
                             statusCode = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
@@ -321,6 +368,9 @@ namespace Reacon.Sdk.Model
             if (issues.IsSet && issues.Value == null)
                 throw new ArgumentNullException(nameof(issues), "Property is not nullable for class ApiError.");
 
+            if (lastClear.IsSet && lastClear.Value == null)
+                throw new ArgumentNullException(nameof(lastClear), "Property is not nullable for class ApiError.");
+
             if (message.IsSet && message.Value == null)
                 throw new ArgumentNullException(nameof(message), "Property is not nullable for class ApiError.");
 
@@ -330,13 +380,16 @@ namespace Reacon.Sdk.Model
             if (requestId.IsSet && requestId.Value == null)
                 throw new ArgumentNullException(nameof(requestId), "Property is not nullable for class ApiError.");
 
+            if (retryAfterSeconds.IsSet && retryAfterSeconds.Value == null)
+                throw new ArgumentNullException(nameof(retryAfterSeconds), "Property is not nullable for class ApiError.");
+
             if (statusCode.IsSet && statusCode.Value == null)
                 throw new ArgumentNullException(nameof(statusCode), "Property is not nullable for class ApiError.");
 
             if (updatedAt.IsSet && updatedAt.Value == null)
                 throw new ArgumentNullException(nameof(updatedAt), "Property is not nullable for class ApiError.");
 
-            var reaconModelResult = new ApiError(error.Value!, code, details, issues, message, remainingCredits, requestId, statusCode, updatedAt);
+            var reaconModelResult = new ApiError(error.Value!, code, details, issues, lastClear, message, remainingCredits, requestId, retryAfterSeconds, statusCode, updatedAt);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -377,6 +430,9 @@ namespace Reacon.Sdk.Model
             if (apiError.IssuesOption.IsSet && apiError.Issues == null)
                 throw new ArgumentNullException(nameof(apiError.Issues), "Property is required for class ApiError.");
 
+            if (apiError.LastClearOption.IsSet && apiError.LastClear == null)
+                throw new ArgumentNullException(nameof(apiError.LastClear), "Property is required for class ApiError.");
+
             if (apiError.MessageOption.IsSet && apiError.Message == null)
                 throw new ArgumentNullException(nameof(apiError.Message), "Property is required for class ApiError.");
 
@@ -396,6 +452,11 @@ namespace Reacon.Sdk.Model
                 writer.WritePropertyName("issues");
                 JsonSerializer.Serialize(writer, apiError.Issues, jsonSerializerOptions);
             }
+            if (apiError.LastClearOption.IsSet)
+            {
+                writer.WritePropertyName("lastClear");
+                JsonSerializer.Serialize(writer, apiError.LastClear, jsonSerializerOptions);
+            }
             if (apiError.MessageOption.IsSet)
                 writer.WriteString("message", apiError.Message);
 
@@ -405,6 +466,9 @@ namespace Reacon.Sdk.Model
             if (apiError.RequestIdOption.IsSet)
                 writer.WriteString("requestId", apiError.RequestId);
 
+            if (apiError.RetryAfterSecondsOption.IsSet)
+                writer.WriteNumber("retryAfterSeconds", apiError.RetryAfterSecondsOption.Value!.Value);
+
             if (apiError.StatusCodeOption.IsSet)
                 writer.WriteNumber("statusCode", apiError.StatusCodeOption.Value!.Value);
 
@@ -413,7 +477,7 @@ namespace Reacon.Sdk.Model
 
             foreach (var property in apiError.AdditionalProperties)
             {
-                if (property.Key == "error" || property.Key == "code" || property.Key == "details" || property.Key == "issues" || property.Key == "message" || property.Key == "remainingCredits" || property.Key == "requestId" || property.Key == "statusCode" || property.Key == "updatedAt") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "error" || property.Key == "code" || property.Key == "details" || property.Key == "issues" || property.Key == "lastClear" || property.Key == "message" || property.Key == "remainingCredits" || property.Key == "requestId" || property.Key == "retryAfterSeconds" || property.Key == "statusCode" || property.Key == "updatedAt") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }

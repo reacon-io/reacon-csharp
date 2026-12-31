@@ -34,23 +34,31 @@ namespace Reacon.Sdk.Model
         /// Initializes a new instance of the <see cref="VerificationResult" /> class.
         /// </summary>
         /// <param name="catchAll">catchAll</param>
-        /// <param name="disposable">disposable</param>
+        /// <param name="disposable">Whether the domain is known for throwaway addresses. False also when that was not tested: read disposableChecked first.</param>
         /// <param name="status">Known values: deliverable, risky, undeliverable. Clients preserve future values.</param>
         /// <param name="acceptsAll">acceptsAll</param>
+        /// <param name="answer">What the mail server said about the address. Missing on older stored results. Known values: accepted, recipient_invalid, route_blocked, retryable, unresolved. Clients preserve future values.</param>
         /// <param name="cached">cached</param>
         /// <param name="cachePolicy">Known values: live, 1d, 1w, 1m. Clients preserve future values.</param>
+        /// <param name="checkedAt">When the mail server was asked. Earlier than the request when cached is true; only the day (midnight UTC) when it was not a check of your team.</param>
+        /// <param name="disposableChecked">Whether disposable was really tested. When it is false or missing, disposable says nothing.</param>
+        /// <param name="lastClear">lastClear</param>
         /// <param name="mxHost">mxHost</param>
         /// <param name="resolvedIp">resolvedIp</param>
         /// <param name="score">score</param>
         [JsonConstructor]
-        public VerificationResult(bool catchAll, bool disposable, string status, bool? acceptsAll = default, Option<bool?> cached = default, Option<string?> cachePolicy = default, Option<string?> mxHost = default, Option<string?> resolvedIp = default, Option<decimal?> score = default)
+        public VerificationResult(bool catchAll, bool disposable, string status, bool? acceptsAll = default, Option<string?> answer = default, Option<bool?> cached = default, Option<string?> cachePolicy = default, Option<DateTimeOffset?> checkedAt = default, Option<bool?> disposableChecked = default, Option<LastClearResult?> lastClear = default, Option<string?> mxHost = default, Option<string?> resolvedIp = default, Option<decimal?> score = default)
         {
             CatchAll = catchAll;
             Disposable = disposable;
             Status = status;
             AcceptsAll = acceptsAll;
+            AnswerOption = answer;
             CachedOption = cached;
             CachePolicyOption = cachePolicy;
+            CheckedAtOption = checkedAt;
+            DisposableCheckedOption = disposableChecked;
+            LastClearOption = lastClear;
             MxHostOption = mxHost;
             ResolvedIpOption = resolvedIp;
             ScoreOption = score;
@@ -66,8 +74,9 @@ namespace Reacon.Sdk.Model
         public bool CatchAll { get; set; }
 
         /// <summary>
-        /// Gets or Sets Disposable
+        /// Whether the domain is known for throwaway addresses. False also when that was not tested: read disposableChecked first.
         /// </summary>
+        /// <value>Whether the domain is known for throwaway addresses. False also when that was not tested: read disposableChecked first.</value>
         [JsonPropertyName("disposable")]
         public bool Disposable { get; set; }
 
@@ -83,6 +92,20 @@ namespace Reacon.Sdk.Model
         /// </summary>
         [JsonPropertyName("acceptsAll")]
         public bool? AcceptsAll { get; set; }
+
+        /// <summary>
+        /// Used to track the state of Answer
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> AnswerOption { get; private set; }
+
+        /// <summary>
+        /// What the mail server said about the address. Missing on older stored results. Known values: accepted, recipient_invalid, route_blocked, retryable, unresolved. Clients preserve future values.
+        /// </summary>
+        /// <value>What the mail server said about the address. Missing on older stored results. Known values: accepted, recipient_invalid, route_blocked, retryable, unresolved. Clients preserve future values.</value>
+        [JsonPropertyName("answer")]
+        public string? Answer { get { return this.AnswerOption.Value; } set { this.AnswerOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of Cached
@@ -110,6 +133,47 @@ namespace Reacon.Sdk.Model
         /// <value>Known values: live, 1d, 1w, 1m. Clients preserve future values.</value>
         [JsonPropertyName("cachePolicy")]
         public string? CachePolicy { get { return this.CachePolicyOption.Value; } set { this.CachePolicyOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of CheckedAt
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<DateTimeOffset?> CheckedAtOption { get; private set; }
+
+        /// <summary>
+        /// When the mail server was asked. Earlier than the request when cached is true; only the day (midnight UTC) when it was not a check of your team.
+        /// </summary>
+        /// <value>When the mail server was asked. Earlier than the request when cached is true; only the day (midnight UTC) when it was not a check of your team.</value>
+        [JsonPropertyName("checkedAt")]
+        public DateTimeOffset? CheckedAt { get { return this.CheckedAtOption.Value; } set { this.CheckedAtOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of DisposableChecked
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> DisposableCheckedOption { get; private set; }
+
+        /// <summary>
+        /// Whether disposable was really tested. When it is false or missing, disposable says nothing.
+        /// </summary>
+        /// <value>Whether disposable was really tested. When it is false or missing, disposable says nothing.</value>
+        [JsonPropertyName("disposableChecked")]
+        public bool? DisposableChecked { get { return this.DisposableCheckedOption.Value; } set { this.DisposableCheckedOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of LastClear
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<LastClearResult?> LastClearOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets LastClear
+        /// </summary>
+        [JsonPropertyName("lastClear")]
+        public LastClearResult? LastClear { get { return this.LastClearOption.Value; } set { this.LastClearOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of MxHost
@@ -168,8 +232,12 @@ namespace Reacon.Sdk.Model
             sb.Append("  Disposable: ").Append(Disposable).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  AcceptsAll: ").Append(AcceptsAll).Append("\n");
+            sb.Append("  Answer: ").Append(Answer).Append("\n");
             sb.Append("  Cached: ").Append(Cached).Append("\n");
             sb.Append("  CachePolicy: ").Append(CachePolicy).Append("\n");
+            sb.Append("  CheckedAt: ").Append(CheckedAt).Append("\n");
+            sb.Append("  DisposableChecked: ").Append(DisposableChecked).Append("\n");
+            sb.Append("  LastClear: ").Append(LastClear).Append("\n");
             sb.Append("  MxHost: ").Append(MxHost).Append("\n");
             sb.Append("  ResolvedIp: ").Append(ResolvedIp).Append("\n");
             sb.Append("  Score: ").Append(Score).Append("\n");
@@ -205,6 +273,11 @@ namespace Reacon.Sdk.Model
         }
 
         /// <summary>
+        /// The format to use to serialize CheckedAt
+        /// </summary>
+        public string CheckedAtFormat { get; private set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
+
+        /// <summary>
         /// Deserializes json to <see cref="VerificationResult" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
@@ -226,8 +299,12 @@ namespace Reacon.Sdk.Model
             Option<bool?> disposable = default;
             Option<string?> status = default;
             Option<bool?> acceptsAll = default;
+            Option<string?> answer = default;
             Option<bool?> cached = default;
             Option<string?> cachePolicy = default;
+            Option<DateTimeOffset?> checkedAt = default;
+            Option<bool?> disposableChecked = default;
+            Option<LastClearResult?> lastClear = default;
             Option<string?> mxHost = default;
             Option<string?> resolvedIp = default;
             Option<decimal?> score = default;
@@ -259,11 +336,23 @@ namespace Reacon.Sdk.Model
                         case "acceptsAll":
                             acceptsAll = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
+                        case "answer":
+                            answer = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         case "cached":
                             cached = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
                         case "cachePolicy":
                             cachePolicy = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "checkedAt":
+                            checkedAt = new Option<DateTimeOffset?>(JsonSerializer.Deserialize<DateTimeOffset>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "disposableChecked":
+                            disposableChecked = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
+                        case "lastClear":
+                            lastClear = new Option<LastClearResult?>(JsonSerializer.Deserialize<LastClearResult>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "mxHost":
                             mxHost = new Option<string?>(utf8JsonReader.GetString()!);
@@ -303,11 +392,23 @@ namespace Reacon.Sdk.Model
             if (status.IsSet && status.Value == null)
                 throw new ArgumentNullException(nameof(status), "Property is not nullable for class VerificationResult.");
 
+            if (answer.IsSet && answer.Value == null)
+                throw new ArgumentNullException(nameof(answer), "Property is not nullable for class VerificationResult.");
+
             if (cached.IsSet && cached.Value == null)
                 throw new ArgumentNullException(nameof(cached), "Property is not nullable for class VerificationResult.");
 
             if (cachePolicy.IsSet && cachePolicy.Value == null)
                 throw new ArgumentNullException(nameof(cachePolicy), "Property is not nullable for class VerificationResult.");
+
+            if (checkedAt.IsSet && checkedAt.Value == null)
+                throw new ArgumentNullException(nameof(checkedAt), "Property is not nullable for class VerificationResult.");
+
+            if (disposableChecked.IsSet && disposableChecked.Value == null)
+                throw new ArgumentNullException(nameof(disposableChecked), "Property is not nullable for class VerificationResult.");
+
+            if (lastClear.IsSet && lastClear.Value == null)
+                throw new ArgumentNullException(nameof(lastClear), "Property is not nullable for class VerificationResult.");
 
             if (mxHost.IsSet && mxHost.Value == null)
                 throw new ArgumentNullException(nameof(mxHost), "Property is not nullable for class VerificationResult.");
@@ -318,7 +419,7 @@ namespace Reacon.Sdk.Model
             if (score.IsSet && score.Value == null)
                 throw new ArgumentNullException(nameof(score), "Property is not nullable for class VerificationResult.");
 
-            var reaconModelResult = new VerificationResult(catchAll.Value!.Value!, disposable.Value!.Value!, status.Value!, acceptsAll.Value!, cached, cachePolicy, mxHost, resolvedIp, score);
+            var reaconModelResult = new VerificationResult(catchAll.Value!.Value!, disposable.Value!.Value!, status.Value!, acceptsAll.Value!, answer, cached, cachePolicy, checkedAt, disposableChecked, lastClear, mxHost, resolvedIp, score);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -350,8 +451,14 @@ namespace Reacon.Sdk.Model
             if (verificationResult.Status == null)
                 throw new ArgumentNullException(nameof(verificationResult.Status), "Property is required for class VerificationResult.");
 
+            if (verificationResult.AnswerOption.IsSet && verificationResult.Answer == null)
+                throw new ArgumentNullException(nameof(verificationResult.Answer), "Property is required for class VerificationResult.");
+
             if (verificationResult.CachePolicyOption.IsSet && verificationResult.CachePolicy == null)
                 throw new ArgumentNullException(nameof(verificationResult.CachePolicy), "Property is required for class VerificationResult.");
+
+            if (verificationResult.LastClearOption.IsSet && verificationResult.LastClear == null)
+                throw new ArgumentNullException(nameof(verificationResult.LastClear), "Property is required for class VerificationResult.");
 
             if (verificationResult.MxHostOption.IsSet && verificationResult.MxHost == null)
                 throw new ArgumentNullException(nameof(verificationResult.MxHost), "Property is required for class VerificationResult.");
@@ -370,12 +477,26 @@ namespace Reacon.Sdk.Model
             else
                 writer.WriteNull("acceptsAll");
 
+            if (verificationResult.AnswerOption.IsSet)
+                writer.WriteString("answer", verificationResult.Answer);
+
             if (verificationResult.CachedOption.IsSet)
                 writer.WriteBoolean("cached", verificationResult.CachedOption.Value!.Value);
 
             if (verificationResult.CachePolicyOption.IsSet)
                 writer.WriteString("cachePolicy", verificationResult.CachePolicy);
 
+            if (verificationResult.CheckedAtOption.IsSet)
+                writer.WriteString("checkedAt", verificationResult.CheckedAtOption.Value!.Value.ToString(CheckedAtFormat));
+
+            if (verificationResult.DisposableCheckedOption.IsSet)
+                writer.WriteBoolean("disposableChecked", verificationResult.DisposableCheckedOption.Value!.Value);
+
+            if (verificationResult.LastClearOption.IsSet)
+            {
+                writer.WritePropertyName("lastClear");
+                JsonSerializer.Serialize(writer, verificationResult.LastClear, jsonSerializerOptions);
+            }
             if (verificationResult.MxHostOption.IsSet)
                 writer.WriteString("mxHost", verificationResult.MxHost);
 
@@ -387,7 +508,7 @@ namespace Reacon.Sdk.Model
 
             foreach (var property in verificationResult.AdditionalProperties)
             {
-                if (property.Key == "catchAll" || property.Key == "disposable" || property.Key == "status" || property.Key == "acceptsAll" || property.Key == "cached" || property.Key == "cachePolicy" || property.Key == "mxHost" || property.Key == "resolvedIp" || property.Key == "score") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "catchAll" || property.Key == "disposable" || property.Key == "status" || property.Key == "acceptsAll" || property.Key == "answer" || property.Key == "cached" || property.Key == "cachePolicy" || property.Key == "checkedAt" || property.Key == "disposableChecked" || property.Key == "lastClear" || property.Key == "mxHost" || property.Key == "resolvedIp" || property.Key == "score") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }

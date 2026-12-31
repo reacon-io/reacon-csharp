@@ -42,7 +42,7 @@ namespace Reacon.Sdk.Api
         /// List supported email name patterns
         /// </summary>
         /// <remarks>
-        /// Returns name patterns ranked by score. domain is required and validated; optional first and last query fields do not alter this static pattern list.
+        /// Returns the address patterns of this company, most likely first. seen is how many of its known addresses use the pattern. domain is required and validated; optional first and last query fields do not alter the list.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="domain"></param>
@@ -56,7 +56,7 @@ namespace Reacon.Sdk.Api
         /// List supported email name patterns
         /// </summary>
         /// <remarks>
-        /// Returns name patterns ranked by score. domain is required and validated; optional first and last query fields do not alter this static pattern list.
+        /// Returns the address patterns of this company, most likely first. seen is how many of its known addresses use the pattern. domain is required and validated; optional first and last query fields do not alter the list.
         /// </remarks>
         /// <param name="domain"></param>
         /// <param name="first"> (optional)</param>
@@ -69,7 +69,7 @@ namespace Reacon.Sdk.Api
         /// Verify name-based email patterns
         /// </summary>
         /// <remarks>
-        /// Verifies candidate addresses built from sanitized first and last names. JSON returns patterns, globalStages and results. With Accept: text/event-stream, events contain stages or individual pattern verdicts; ordinary completion is clean EOF, with no aggregate final marker. When no candidates can be built, the stream instead emits a result envelope and ends. Errors can describe individual candidates; an error event is not universally terminal. The operation may consume credits; never reconnect or replay automatically.
+        /// Checks up to 6 likely addresses of one person, in the order the company usually writes its addresses. It costs 1 credit when an address is confirmed (verdict deliverable), at most once per team and calendar month (UTC), and nothing otherwise. accepts_all means the company takes every address, so none can be confirmed; unknown means no clear answer. JSON returns patterns, globalStages and results. When the mail server has not answered after about 20 seconds, JSON returns HTTP 202 with state and retryAfterSeconds, and every verdict unknown: always look at the HTTP status, because these results are not final: do not store them, and send the same request again to join the check. A 202 is never charged. HTTP 429 and 503 carry Retry-After; at least 15 requests per second and 500 per minute are accepted per API key. With Accept: text/event-stream, events contain stages or individual pattern verdicts; ordinary completion is clean EOF, with no aggregate final marker. When no candidates can be built, the stream instead emits a result envelope and ends. An error event ends the stream. The operation may consume credits; never reconnect or replay automatically. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then the answer is 403 with code PHONE_VERIFICATION_REQUIRED, and nothing is charged.
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="domain"></param>
@@ -85,7 +85,7 @@ namespace Reacon.Sdk.Api
         /// Verify name-based email patterns
         /// </summary>
         /// <remarks>
-        /// Verifies candidate addresses built from sanitized first and last names. JSON returns patterns, globalStages and results. With Accept: text/event-stream, events contain stages or individual pattern verdicts; ordinary completion is clean EOF, with no aggregate final marker. When no candidates can be built, the stream instead emits a result envelope and ends. Errors can describe individual candidates; an error event is not universally terminal. The operation may consume credits; never reconnect or replay automatically.
+        /// Checks up to 6 likely addresses of one person, in the order the company usually writes its addresses. It costs 1 credit when an address is confirmed (verdict deliverable), at most once per team and calendar month (UTC), and nothing otherwise. accepts_all means the company takes every address, so none can be confirmed; unknown means no clear answer. JSON returns patterns, globalStages and results. When the mail server has not answered after about 20 seconds, JSON returns HTTP 202 with state and retryAfterSeconds, and every verdict unknown: always look at the HTTP status, because these results are not final: do not store them, and send the same request again to join the check. A 202 is never charged. HTTP 429 and 503 carry Retry-After; at least 15 requests per second and 500 per minute are accepted per API key. With Accept: text/event-stream, events contain stages or individual pattern verdicts; ordinary completion is clean EOF, with no aggregate final marker. When no candidates can be built, the stream instead emits a result envelope and ends. An error event ends the stream. The operation may consume credits; never reconnect or replay automatically. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then the answer is 403 with code PHONE_VERIFICATION_REQUIRED, and nothing is charged.
         /// </remarks>
         /// <param name="domain"></param>
         /// <param name="first"> (optional)</param>
@@ -148,13 +148,19 @@ namespace Reacon.Sdk.Api
     /// <summary>
     /// The <see cref="IVerifyNameApiResponse"/>
     /// </summary>
-    public interface IVerifyNameApiResponse : Reacon.Sdk.Client.IApiResponse, IOk<Reacon.Sdk.Model.NameVerificationResponse?>, IBadRequest<Reacon.Sdk.Model.ApiError?>, IUnauthorized<Reacon.Sdk.Model.ApiError?>, IPaymentRequired<Reacon.Sdk.Model.ApiError?>, IForbidden<Reacon.Sdk.Model.ApiError?>, IUnprocessableContent<Reacon.Sdk.Model.ApiError?>, ITooManyRequests<Reacon.Sdk.Model.ApiError?>, IInternalServerError<Reacon.Sdk.Model.ApiError?>, IDefault<Reacon.Sdk.Model.ApiError?>
+    public interface IVerifyNameApiResponse : Reacon.Sdk.Client.IApiResponse, IOk<Reacon.Sdk.Model.NameVerificationResponse?>, IAccepted<Reacon.Sdk.Model.NameVerificationResponse?>, IBadRequest<Reacon.Sdk.Model.ApiError?>, IUnauthorized<Reacon.Sdk.Model.ApiError?>, IPaymentRequired<Reacon.Sdk.Model.ApiError?>, IForbidden<Reacon.Sdk.Model.ApiError?>, IUnprocessableContent<Reacon.Sdk.Model.ApiError?>, ITooManyRequests<Reacon.Sdk.Model.ApiError?>, IInternalServerError<Reacon.Sdk.Model.ApiError?>, IServiceUnavailable<Reacon.Sdk.Model.ApiError?>, IDefault<Reacon.Sdk.Model.ApiError?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
         /// </summary>
         /// <returns></returns>
         bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 202 Accepted
+        /// </summary>
+        /// <returns></returns>
+        bool IsAccepted { get; }
 
         /// <summary>
         /// Returns true if the response is 400 BadRequest
@@ -197,6 +203,12 @@ namespace Reacon.Sdk.Api
         /// </summary>
         /// <returns></returns>
         bool IsInternalServerError { get; }
+
+        /// <summary>
+        /// Returns true if the response is 503 ServiceUnavailable
+        /// </summary>
+        /// <returns></returns>
+        bool IsServiceUnavailable { get; }
 
         /// <summary>
         /// Returns true if the response is the default response type
@@ -375,7 +387,7 @@ namespace Reacon.Sdk.Api
         partial void OnErrorListNamePatterns(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string domain, Option<string> first, Option<string> last);
 
         /// <summary>
-        /// List supported email name patterns Returns name patterns ranked by score. domain is required and validated; optional first and last query fields do not alter this static pattern list.
+        /// List supported email name patterns Returns the address patterns of this company, most likely first. seen is how many of its known addresses use the pattern. domain is required and validated; optional first and last query fields do not alter the list.
         /// </summary>
         /// <param name="domain"></param>
         /// <param name="first"> (optional)</param>
@@ -395,7 +407,7 @@ namespace Reacon.Sdk.Api
         }
 
         /// <summary>
-        /// List supported email name patterns Returns name patterns ranked by score. domain is required and validated; optional first and last query fields do not alter this static pattern list.
+        /// List supported email name patterns Returns the address patterns of this company, most likely first. seen is how many of its known addresses use the pattern. domain is required and validated; optional first and last query fields do not alter the list.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="domain"></param>
@@ -984,7 +996,7 @@ namespace Reacon.Sdk.Api
         partial void OnErrorVerifyName(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string domain, Option<string> first, Option<string> last, Option<string> cacheMaxAge, Option<string> onlyIfFree);
 
         /// <summary>
-        /// Verify name-based email patterns Verifies candidate addresses built from sanitized first and last names. JSON returns patterns, globalStages and results. With Accept: text/event-stream, events contain stages or individual pattern verdicts; ordinary completion is clean EOF, with no aggregate final marker. When no candidates can be built, the stream instead emits a result envelope and ends. Errors can describe individual candidates; an error event is not universally terminal. The operation may consume credits; never reconnect or replay automatically.
+        /// Verify name-based email patterns Checks up to 6 likely addresses of one person, in the order the company usually writes its addresses. It costs 1 credit when an address is confirmed (verdict deliverable), at most once per team and calendar month (UTC), and nothing otherwise. accepts_all means the company takes every address, so none can be confirmed; unknown means no clear answer. JSON returns patterns, globalStages and results. When the mail server has not answered after about 20 seconds, JSON returns HTTP 202 with state and retryAfterSeconds, and every verdict unknown: always look at the HTTP status, because these results are not final: do not store them, and send the same request again to join the check. A 202 is never charged. HTTP 429 and 503 carry Retry-After; at least 15 requests per second and 500 per minute are accepted per API key. With Accept: text/event-stream, events contain stages or individual pattern verdicts; ordinary completion is clean EOF, with no aggregate final marker. When no candidates can be built, the stream instead emits a result envelope and ends. An error event ends the stream. The operation may consume credits; never reconnect or replay automatically. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then the answer is 403 with code PHONE_VERIFICATION_REQUIRED, and nothing is charged.
         /// </summary>
         /// <param name="domain"></param>
         /// <param name="first"> (optional)</param>
@@ -1006,7 +1018,7 @@ namespace Reacon.Sdk.Api
         }
 
         /// <summary>
-        /// Verify name-based email patterns Verifies candidate addresses built from sanitized first and last names. JSON returns patterns, globalStages and results. With Accept: text/event-stream, events contain stages or individual pattern verdicts; ordinary completion is clean EOF, with no aggregate final marker. When no candidates can be built, the stream instead emits a result envelope and ends. Errors can describe individual candidates; an error event is not universally terminal. The operation may consume credits; never reconnect or replay automatically.
+        /// Verify name-based email patterns Checks up to 6 likely addresses of one person, in the order the company usually writes its addresses. It costs 1 credit when an address is confirmed (verdict deliverable), at most once per team and calendar month (UTC), and nothing otherwise. accepts_all means the company takes every address, so none can be confirmed; unknown means no clear answer. JSON returns patterns, globalStages and results. When the mail server has not answered after about 20 seconds, JSON returns HTTP 202 with state and retryAfterSeconds, and every verdict unknown: always look at the HTTP status, because these results are not final: do not store them, and send the same request again to join the check. A 202 is never charged. HTTP 429 and 503 carry Retry-After; at least 15 requests per second and 500 per minute are accepted per API key. With Accept: text/event-stream, events contain stages or individual pattern verdicts; ordinary completion is clean EOF, with no aggregate final marker. When no candidates can be built, the stream instead emits a result envelope and ends. An error event ends the stream. The operation may consume credits; never reconnect or replay automatically. Without a running paid plan or paid credits, the person who owns the API key may first have to verify a phone number: then the answer is 403 with code PHONE_VERIFICATION_REQUIRED, and nothing is charged.
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="domain"></param>
@@ -1195,6 +1207,56 @@ namespace Reacon.Sdk.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 202 Accepted
+            /// </summary>
+            /// <returns></returns>
+            public bool IsAccepted => 202 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 202 Accepted
+            /// </summary>
+            /// <returns></returns>
+            public Reacon.Sdk.Model.NameVerificationResponse? Accepted()
+            {
+                bool suppressDefault = false;
+                Reacon.Sdk.Model.NameVerificationResponse? result = null;
+                OnAccepted(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultAccepted();
+                return result;
+            }
+
+            private Reacon.Sdk.Model.NameVerificationResponse? DefaultAccepted()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsAccepted
+                    ? System.Text.Json.JsonSerializer.Deserialize<Reacon.Sdk.Model.NameVerificationResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnAccepted(ref bool suppressDefault, ref Reacon.Sdk.Model.NameVerificationResponse? result);
+
+            /// <summary>
+            /// Returns true if the response is 202 Accepted and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryAccepted([NotNullWhen(true)]out Reacon.Sdk.Model.NameVerificationResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Accepted();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)202);
                 }
 
                 return result != null;
@@ -1551,10 +1613,60 @@ namespace Reacon.Sdk.Api
             }
 
             /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public bool IsServiceUnavailable => 503 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public Reacon.Sdk.Model.ApiError? ServiceUnavailable()
+            {
+                bool suppressDefault = false;
+                Reacon.Sdk.Model.ApiError? result = null;
+                OnServiceUnavailable(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultServiceUnavailable();
+                return result;
+            }
+
+            private Reacon.Sdk.Model.ApiError? DefaultServiceUnavailable()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsServiceUnavailable
+                    ? System.Text.Json.JsonSerializer.Deserialize<Reacon.Sdk.Model.ApiError>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnServiceUnavailable(ref bool suppressDefault, ref Reacon.Sdk.Model.ApiError? result);
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryServiceUnavailable([NotNullWhen(true)]out Reacon.Sdk.Model.ApiError? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ServiceUnavailable();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)503);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
             /// Returns true if the response is the default response type
             /// </summary>
             /// <returns></returns>
-            public bool IsDefault => !IsOk && !IsBadRequest && !IsUnauthorized && !IsPaymentRequired && !IsForbidden && !IsUnprocessableContent && !IsTooManyRequests && !IsInternalServerError;
+            public bool IsDefault => !IsOk && !IsAccepted && !IsBadRequest && !IsUnauthorized && !IsPaymentRequired && !IsForbidden && !IsUnprocessableContent && !IsTooManyRequests && !IsInternalServerError && !IsServiceUnavailable;
 
             /// <summary>
             /// Deserializes the response if the response is 0 Default

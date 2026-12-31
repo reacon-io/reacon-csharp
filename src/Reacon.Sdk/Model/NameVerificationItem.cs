@@ -35,14 +35,18 @@ namespace Reacon.Sdk.Model
         /// </summary>
         /// <param name="id">id</param>
         /// <param name="updatedAt">updatedAt</param>
-        /// <param name="verdict">Known values: deliverable, undeliverable. Clients preserve future values.</param>
-        /// <param name="error">error</param>
+        /// <param name="verdict">Known values: deliverable, undeliverable, accepts_all, unknown. Clients preserve future values.</param>
+        /// <param name="checkedAt">checkedAt</param>
+        /// <param name="email">email</param>
+        /// <param name="error">No longer sent: verdict unknown says that an address could not be checked.</param>
         [JsonConstructor]
-        public NameVerificationItem(string id, DateTimeOffset updatedAt, string verdict, Option<string?> error = default)
+        public NameVerificationItem(string id, DateTimeOffset updatedAt, string verdict, Option<DateTimeOffset?> checkedAt = default, Option<string?> email = default, Option<string?> error = default)
         {
             Id = id;
             UpdatedAt = updatedAt;
             Verdict = verdict;
+            CheckedAtOption = checkedAt;
+            EmailOption = email;
             ErrorOption = error;
             OnCreated();
         }
@@ -62,11 +66,37 @@ namespace Reacon.Sdk.Model
         public DateTimeOffset UpdatedAt { get; set; }
 
         /// <summary>
-        /// Known values: deliverable, undeliverable. Clients preserve future values.
+        /// Known values: deliverable, undeliverable, accepts_all, unknown. Clients preserve future values.
         /// </summary>
-        /// <value>Known values: deliverable, undeliverable. Clients preserve future values.</value>
+        /// <value>Known values: deliverable, undeliverable, accepts_all, unknown. Clients preserve future values.</value>
         [JsonPropertyName("verdict")]
         public string Verdict { get; set; }
+
+        /// <summary>
+        /// Used to track the state of CheckedAt
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<DateTimeOffset?> CheckedAtOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets CheckedAt
+        /// </summary>
+        [JsonPropertyName("checkedAt")]
+        public DateTimeOffset? CheckedAt { get { return this.CheckedAtOption.Value; } set { this.CheckedAtOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of Email
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> EmailOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets Email
+        /// </summary>
+        [JsonPropertyName("email")]
+        public string? Email { get { return this.EmailOption.Value; } set { this.EmailOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of Error
@@ -76,9 +106,11 @@ namespace Reacon.Sdk.Model
         public Option<string?> ErrorOption { get; private set; }
 
         /// <summary>
-        /// Gets or Sets Error
+        /// No longer sent: verdict unknown says that an address could not be checked.
         /// </summary>
+        /// <value>No longer sent: verdict unknown says that an address could not be checked.</value>
         [JsonPropertyName("error")]
+        [Obsolete]
         public string? Error { get { return this.ErrorOption.Value; } set { this.ErrorOption = new(value); } }
 
         /// <summary>
@@ -98,6 +130,8 @@ namespace Reacon.Sdk.Model
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
             sb.Append("  Verdict: ").Append(Verdict).Append("\n");
+            sb.Append("  CheckedAt: ").Append(CheckedAt).Append("\n");
+            sb.Append("  Email: ").Append(Email).Append("\n");
             sb.Append("  Error: ").Append(Error).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
@@ -136,6 +170,11 @@ namespace Reacon.Sdk.Model
         public string UpdatedAtFormat { get; private set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
 
         /// <summary>
+        /// The format to use to serialize CheckedAt
+        /// </summary>
+        public string CheckedAtFormat { get; private set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
+
+        /// <summary>
         /// Deserializes json to <see cref="NameVerificationItem" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
@@ -156,6 +195,8 @@ namespace Reacon.Sdk.Model
             Option<string?> id = default;
             Option<DateTimeOffset?> updatedAt = default;
             Option<string?> verdict = default;
+            Option<DateTimeOffset?> checkedAt = default;
+            Option<string?> email = default;
             Option<string?> error = default;
 
             while (utf8JsonReader.Read())
@@ -181,6 +222,12 @@ namespace Reacon.Sdk.Model
                             break;
                         case "verdict":
                             verdict = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "checkedAt":
+                            checkedAt = new Option<DateTimeOffset?>(JsonSerializer.Deserialize<DateTimeOffset>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "email":
+                            email = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "error":
                             error = new Option<string?>(utf8JsonReader.GetString()!);
@@ -211,10 +258,16 @@ namespace Reacon.Sdk.Model
             if (verdict.IsSet && verdict.Value == null)
                 throw new ArgumentNullException(nameof(verdict), "Property is not nullable for class NameVerificationItem.");
 
+            if (checkedAt.IsSet && checkedAt.Value == null)
+                throw new ArgumentNullException(nameof(checkedAt), "Property is not nullable for class NameVerificationItem.");
+
+            if (email.IsSet && email.Value == null)
+                throw new ArgumentNullException(nameof(email), "Property is not nullable for class NameVerificationItem.");
+
             if (error.IsSet && error.Value == null)
                 throw new ArgumentNullException(nameof(error), "Property is not nullable for class NameVerificationItem.");
 
-            var reaconModelResult = new NameVerificationItem(id.Value!, updatedAt.Value!.Value!, verdict.Value!, error);
+            var reaconModelResult = new NameVerificationItem(id.Value!, updatedAt.Value!.Value!, verdict.Value!, checkedAt, email, error);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -249,6 +302,9 @@ namespace Reacon.Sdk.Model
             if (nameVerificationItem.Verdict == null)
                 throw new ArgumentNullException(nameof(nameVerificationItem.Verdict), "Property is required for class NameVerificationItem.");
 
+            if (nameVerificationItem.EmailOption.IsSet && nameVerificationItem.Email == null)
+                throw new ArgumentNullException(nameof(nameVerificationItem.Email), "Property is required for class NameVerificationItem.");
+
             if (nameVerificationItem.ErrorOption.IsSet && nameVerificationItem.Error == null)
                 throw new ArgumentNullException(nameof(nameVerificationItem.Error), "Property is required for class NameVerificationItem.");
 
@@ -258,12 +314,18 @@ namespace Reacon.Sdk.Model
 
             writer.WriteString("verdict", nameVerificationItem.Verdict);
 
+            if (nameVerificationItem.CheckedAtOption.IsSet)
+                writer.WriteString("checkedAt", nameVerificationItem.CheckedAtOption.Value!.Value.ToString(CheckedAtFormat));
+
+            if (nameVerificationItem.EmailOption.IsSet)
+                writer.WriteString("email", nameVerificationItem.Email);
+
             if (nameVerificationItem.ErrorOption.IsSet)
                 writer.WriteString("error", nameVerificationItem.Error);
 
             foreach (var property in nameVerificationItem.AdditionalProperties)
             {
-                if (property.Key == "id" || property.Key == "updatedAt" || property.Key == "verdict" || property.Key == "error") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "id" || property.Key == "updatedAt" || property.Key == "verdict" || property.Key == "checkedAt" || property.Key == "email" || property.Key == "error") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }

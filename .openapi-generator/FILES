@@ -193,6 +193,7 @@ src/Reacon.Sdk/Model/IntegrationProviderList.cs
 src/Reacon.Sdk/Model/IntegrationProviderListProvidersInner.cs
 src/Reacon.Sdk/Model/IntegrationProviderListProvidersInnerConnectability.cs
 src/Reacon.Sdk/Model/IntegrationProviderListProvidersInnerReadiness.cs
+src/Reacon.Sdk/Model/LastClearResult.cs
 src/Reacon.Sdk/Model/LeadExportInner.cs
 src/Reacon.Sdk/Model/LeadExportInnerCompany.cs
 src/Reacon.Sdk/Model/LeadExportInnerPerson.cs
@@ -693,6 +694,7 @@ src/Reacon.Sdk/Model/UpdateLeadResponse.cs
 src/Reacon.Sdk/Model/UpdateLeadResponseLead.cs
 src/Reacon.Sdk/Model/UpdateSheetWorkflowStateRequest.cs
 src/Reacon.Sdk/Model/VerificationFinal.cs
+src/Reacon.Sdk/Model/VerificationPending.cs
 src/Reacon.Sdk/Model/VerificationProgress.cs
 src/Reacon.Sdk/Model/VerificationResponse.cs
 src/Reacon.Sdk/Model/VerificationResult.cs

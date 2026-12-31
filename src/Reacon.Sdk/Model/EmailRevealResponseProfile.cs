@@ -48,9 +48,10 @@ namespace Reacon.Sdk.Model
         /// <param name="lastName">lastName</param>
         /// <param name="linkedin">linkedin</param>
         /// <param name="position">position</param>
+        /// <param name="statusCheckedAt">statusCheckedAt</param>
         /// <param name="updatedAt">updatedAt</param>
         [JsonConstructor]
-        public EmailRevealResponseProfile(string domain, string email, string firstSeen, string id, string lastSeen, decimal score, string status, Option<int?> activeSources = default, Option<string?> category = default, Option<string?> createdAt = default, Option<string?> firstName = default, Option<string?> fullName = default, Option<string?> lastName = default, Option<string?> linkedin = default, Option<string?> position = default, Option<string?> updatedAt = default)
+        public EmailRevealResponseProfile(string domain, string email, string firstSeen, string id, string lastSeen, decimal score, string status, Option<int?> activeSources = default, Option<string?> category = default, Option<string?> createdAt = default, Option<string?> firstName = default, Option<string?> fullName = default, Option<string?> lastName = default, Option<string?> linkedin = default, Option<string?> position = default, Option<string?> statusCheckedAt = default, Option<string?> updatedAt = default)
         {
             Domain = domain;
             Email = email;
@@ -67,6 +68,7 @@ namespace Reacon.Sdk.Model
             LastNameOption = lastName;
             LinkedinOption = linkedin;
             PositionOption = position;
+            StatusCheckedAtOption = statusCheckedAt;
             UpdatedAtOption = updatedAt;
             OnCreated();
         }
@@ -221,6 +223,19 @@ namespace Reacon.Sdk.Model
         public string? Position { get { return this.PositionOption.Value; } set { this.PositionOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of StatusCheckedAt
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> StatusCheckedAtOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets StatusCheckedAt
+        /// </summary>
+        [JsonPropertyName("status_checked_at")]
+        public string? StatusCheckedAt { get { return this.StatusCheckedAtOption.Value; } set { this.StatusCheckedAtOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of UpdatedAt
         /// </summary>
         [JsonIgnore]
@@ -262,6 +277,7 @@ namespace Reacon.Sdk.Model
             sb.Append("  LastName: ").Append(LastName).Append("\n");
             sb.Append("  Linkedin: ").Append(Linkedin).Append("\n");
             sb.Append("  Position: ").Append(Position).Append("\n");
+            sb.Append("  StatusCheckedAt: ").Append(StatusCheckedAt).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
@@ -327,6 +343,7 @@ namespace Reacon.Sdk.Model
             Option<string?> lastName = default;
             Option<string?> linkedin = default;
             Option<string?> position = default;
+            Option<string?> statusCheckedAt = default;
             Option<string?> updatedAt = default;
 
             while (utf8JsonReader.Read())
@@ -389,6 +406,9 @@ namespace Reacon.Sdk.Model
                         case "position":
                             position = new Option<string?>(utf8JsonReader.GetString());
                             break;
+                        case "status_checked_at":
+                            statusCheckedAt = new Option<string?>(utf8JsonReader.GetString());
+                            break;
                         case "updated_at":
                             updatedAt = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
@@ -448,7 +468,7 @@ namespace Reacon.Sdk.Model
             if (updatedAt.IsSet && updatedAt.Value == null)
                 throw new ArgumentNullException(nameof(updatedAt), "Property is not nullable for class EmailRevealResponseProfile.");
 
-            var reaconModelResult = new EmailRevealResponseProfile(domain.Value!, email.Value!, firstSeen.Value!, id.Value!, lastSeen.Value!, score.Value!.Value!, status.Value!, activeSources, category, createdAt, firstName, fullName, lastName, linkedin, position, updatedAt);
+            var reaconModelResult = new EmailRevealResponseProfile(domain.Value!, email.Value!, firstSeen.Value!, id.Value!, lastSeen.Value!, score.Value!.Value!, status.Value!, activeSources, category, createdAt, firstName, fullName, lastName, linkedin, position, statusCheckedAt, updatedAt);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -560,12 +580,18 @@ namespace Reacon.Sdk.Model
                 else
                     writer.WriteNull("position");
 
+            if (emailRevealResponseProfile.StatusCheckedAtOption.IsSet)
+                if (emailRevealResponseProfile.StatusCheckedAtOption.Value != null)
+                    writer.WriteString("status_checked_at", emailRevealResponseProfile.StatusCheckedAt);
+                else
+                    writer.WriteNull("status_checked_at");
+
             if (emailRevealResponseProfile.UpdatedAtOption.IsSet)
                 writer.WriteString("updated_at", emailRevealResponseProfile.UpdatedAt);
 
             foreach (var property in emailRevealResponseProfile.AdditionalProperties)
             {
-                if (property.Key == "domain" || property.Key == "email" || property.Key == "first_seen" || property.Key == "id" || property.Key == "last_seen" || property.Key == "score" || property.Key == "status" || property.Key == "active_sources" || property.Key == "category" || property.Key == "created_at" || property.Key == "first_name" || property.Key == "full_name" || property.Key == "last_name" || property.Key == "linkedin" || property.Key == "position" || property.Key == "updated_at") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "domain" || property.Key == "email" || property.Key == "first_seen" || property.Key == "id" || property.Key == "last_seen" || property.Key == "score" || property.Key == "status" || property.Key == "active_sources" || property.Key == "category" || property.Key == "created_at" || property.Key == "first_name" || property.Key == "full_name" || property.Key == "last_name" || property.Key == "linkedin" || property.Key == "position" || property.Key == "status_checked_at" || property.Key == "updated_at") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }
