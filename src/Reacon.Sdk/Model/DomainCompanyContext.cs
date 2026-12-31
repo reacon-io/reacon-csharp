@@ -34,11 +34,13 @@ namespace Reacon.Sdk.Model
         /// Initializes a new instance of the <see cref="DomainCompanyContext" /> class.
         /// </summary>
         /// <param name="domain">domain</param>
+        /// <param name="accounts">accounts</param>
         /// <param name="company">company</param>
         [JsonConstructor]
-        public DomainCompanyContext(string domain, DomainCompanyContextCompany? company = default)
+        public DomainCompanyContext(string domain, Option<InsightAccounts?> accounts = default, DomainCompanyContextCompany? company = default)
         {
             Domain = domain;
+            AccountsOption = accounts;
             Company = company;
             OnCreated();
         }
@@ -50,6 +52,19 @@ namespace Reacon.Sdk.Model
         /// </summary>
         [JsonPropertyName("domain")]
         public string Domain { get; set; }
+
+        /// <summary>
+        /// Used to track the state of Accounts
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<InsightAccounts?> AccountsOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets Accounts
+        /// </summary>
+        [JsonPropertyName("accounts")]
+        public InsightAccounts? Accounts { get { return this.AccountsOption.Value; } set { this.AccountsOption = new(value); } }
 
         /// <summary>
         /// Gets or Sets Company
@@ -72,6 +87,7 @@ namespace Reacon.Sdk.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class DomainCompanyContext {\n");
             sb.Append("  Domain: ").Append(Domain).Append("\n");
+            sb.Append("  Accounts: ").Append(Accounts).Append("\n");
             sb.Append("  Company: ").Append(Company).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
@@ -123,6 +139,7 @@ namespace Reacon.Sdk.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<string?> domain = default;
+            Option<InsightAccounts?> accounts = default;
             Option<DomainCompanyContextCompany?> company = default;
 
             while (utf8JsonReader.Read())
@@ -142,6 +159,9 @@ namespace Reacon.Sdk.Model
                     {
                         case "domain":
                             domain = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "accounts":
+                            accounts = new Option<InsightAccounts?>(JsonSerializer.Deserialize<InsightAccounts>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "company":
                             company = new Option<DomainCompanyContextCompany?>(JsonSerializer.Deserialize<DomainCompanyContextCompany>(ref utf8JsonReader, jsonSerializerOptions));
@@ -163,7 +183,10 @@ namespace Reacon.Sdk.Model
             if (domain.IsSet && domain.Value == null)
                 throw new ArgumentNullException(nameof(domain), "Property is not nullable for class DomainCompanyContext.");
 
-            var reaconModelResult = new DomainCompanyContext(domain.Value!, company.Value!);
+            if (accounts.IsSet && accounts.Value == null)
+                throw new ArgumentNullException(nameof(accounts), "Property is not nullable for class DomainCompanyContext.");
+
+            var reaconModelResult = new DomainCompanyContext(domain.Value!, accounts, company.Value!);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -195,8 +218,16 @@ namespace Reacon.Sdk.Model
             if (domainCompanyContext.Domain == null)
                 throw new ArgumentNullException(nameof(domainCompanyContext.Domain), "Property is required for class DomainCompanyContext.");
 
+            if (domainCompanyContext.AccountsOption.IsSet && domainCompanyContext.Accounts == null)
+                throw new ArgumentNullException(nameof(domainCompanyContext.Accounts), "Property is required for class DomainCompanyContext.");
+
             writer.WriteString("domain", domainCompanyContext.Domain);
 
+            if (domainCompanyContext.AccountsOption.IsSet)
+            {
+                writer.WritePropertyName("accounts");
+                JsonSerializer.Serialize(writer, domainCompanyContext.Accounts, jsonSerializerOptions);
+            }
             if (domainCompanyContext.Company != null)
             {
                 writer.WritePropertyName("company");
@@ -207,7 +238,7 @@ namespace Reacon.Sdk.Model
 
             foreach (var property in domainCompanyContext.AdditionalProperties)
             {
-                if (property.Key == "domain" || property.Key == "company") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "domain" || property.Key == "accounts" || property.Key == "company") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }

@@ -47,6 +47,7 @@ namespace Reacon.Sdk.Model
         /// <param name="email">email</param>
         /// <param name="firstName">firstName</param>
         /// <param name="fullName">fullName</param>
+        /// <param name="hasAccounts">Whether this email is known to have an account on a platform, from the last 30 days. Web insights says where. false: none is known.</param>
         /// <param name="lastName">lastName</param>
         /// <param name="linkedin">linkedin</param>
         /// <param name="linkedinKnown">linkedinKnown</param>
@@ -56,7 +57,7 @@ namespace Reacon.Sdk.Model
         /// <param name="sourcesNextCursor">Always null.</param>
         /// <param name="statusCheckedAt">statusCheckedAt</param>
         [JsonConstructor]
-        public EmailPageResultsInner(string createdAt, string domain, string firstSeen, string id, string lastSeen, bool revealed, decimal score, string status, string updatedAt, Option<int?> activeSources = default, Option<string?> category = default, Option<string?> email = default, Option<string?> firstName = default, Option<string?> fullName = default, Option<string?> lastName = default, Option<string?> linkedin = default, Option<bool?> linkedinKnown = default, Option<string?> position = default, Option<bool?> positionKnown = default, Option<List<EmailPageResultsInnerSourcesInner>?> sources = default, Option<string?> sourcesNextCursor = default, Option<string?> statusCheckedAt = default)
+        public EmailPageResultsInner(string createdAt, string domain, string firstSeen, string id, string lastSeen, bool revealed, decimal score, string status, string updatedAt, Option<int?> activeSources = default, Option<string?> category = default, Option<string?> email = default, Option<string?> firstName = default, Option<string?> fullName = default, Option<bool?> hasAccounts = default, Option<string?> lastName = default, Option<string?> linkedin = default, Option<bool?> linkedinKnown = default, Option<string?> position = default, Option<bool?> positionKnown = default, Option<List<EmailPageResultsInnerSourcesInner>?> sources = default, Option<string?> sourcesNextCursor = default, Option<string?> statusCheckedAt = default)
         {
             CreatedAt = createdAt;
             Domain = domain;
@@ -72,6 +73,7 @@ namespace Reacon.Sdk.Model
             EmailOption = email;
             FirstNameOption = firstName;
             FullNameOption = fullName;
+            HasAccountsOption = hasAccounts;
             LastNameOption = lastName;
             LinkedinOption = linkedin;
             LinkedinKnownOption = linkedinKnown;
@@ -204,6 +206,20 @@ namespace Reacon.Sdk.Model
         /// </summary>
         [JsonPropertyName("full_name")]
         public string? FullName { get { return this.FullNameOption.Value; } set { this.FullNameOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of HasAccounts
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> HasAccountsOption { get; private set; }
+
+        /// <summary>
+        /// Whether this email is known to have an account on a platform, from the last 30 days. Web insights says where. false: none is known.
+        /// </summary>
+        /// <value>Whether this email is known to have an account on a platform, from the last 30 days. Web insights says where. false: none is known.</value>
+        [JsonPropertyName("has_accounts")]
+        public bool? HasAccounts { get { return this.HasAccountsOption.Value; } set { this.HasAccountsOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of LastName
@@ -341,6 +357,7 @@ namespace Reacon.Sdk.Model
             sb.Append("  Email: ").Append(Email).Append("\n");
             sb.Append("  FirstName: ").Append(FirstName).Append("\n");
             sb.Append("  FullName: ").Append(FullName).Append("\n");
+            sb.Append("  HasAccounts: ").Append(HasAccounts).Append("\n");
             sb.Append("  LastName: ").Append(LastName).Append("\n");
             sb.Append("  Linkedin: ").Append(Linkedin).Append("\n");
             sb.Append("  LinkedinKnown: ").Append(LinkedinKnown).Append("\n");
@@ -412,6 +429,7 @@ namespace Reacon.Sdk.Model
             Option<string?> email = default;
             Option<string?> firstName = default;
             Option<string?> fullName = default;
+            Option<bool?> hasAccounts = default;
             Option<string?> lastName = default;
             Option<string?> linkedin = default;
             Option<bool?> linkedinKnown = default;
@@ -477,6 +495,9 @@ namespace Reacon.Sdk.Model
                             break;
                         case "full_name":
                             fullName = new Option<string?>(utf8JsonReader.GetString());
+                            break;
+                        case "has_accounts":
+                            hasAccounts = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
                         case "last_name":
                             lastName = new Option<string?>(utf8JsonReader.GetString());
@@ -564,6 +585,9 @@ namespace Reacon.Sdk.Model
             if (updatedAt.IsSet && updatedAt.Value == null)
                 throw new ArgumentNullException(nameof(updatedAt), "Property is not nullable for class EmailPageResultsInner.");
 
+            if (hasAccounts.IsSet && hasAccounts.Value == null)
+                throw new ArgumentNullException(nameof(hasAccounts), "Property is not nullable for class EmailPageResultsInner.");
+
             if (linkedinKnown.IsSet && linkedinKnown.Value == null)
                 throw new ArgumentNullException(nameof(linkedinKnown), "Property is not nullable for class EmailPageResultsInner.");
 
@@ -573,7 +597,7 @@ namespace Reacon.Sdk.Model
             if (sources.IsSet && sources.Value == null)
                 throw new ArgumentNullException(nameof(sources), "Property is not nullable for class EmailPageResultsInner.");
 
-            var reaconModelResult = new EmailPageResultsInner(createdAt.Value!, domain.Value!, firstSeen.Value!, id.Value!, lastSeen.Value!, revealed.Value!.Value!, score.Value!.Value!, status.Value!, updatedAt.Value!, activeSources, category, email, firstName, fullName, lastName, linkedin, linkedinKnown, position, positionKnown, sources, sourcesNextCursor, statusCheckedAt);
+            var reaconModelResult = new EmailPageResultsInner(createdAt.Value!, domain.Value!, firstSeen.Value!, id.Value!, lastSeen.Value!, revealed.Value!.Value!, score.Value!.Value!, status.Value!, updatedAt.Value!, activeSources, category, email, firstName, fullName, hasAccounts, lastName, linkedin, linkedinKnown, position, positionKnown, sources, sourcesNextCursor, statusCheckedAt);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -674,6 +698,9 @@ namespace Reacon.Sdk.Model
                 else
                     writer.WriteNull("full_name");
 
+            if (emailPageResultsInner.HasAccountsOption.IsSet)
+                writer.WriteBoolean("has_accounts", emailPageResultsInner.HasAccountsOption.Value!.Value);
+
             if (emailPageResultsInner.LastNameOption.IsSet)
                 if (emailPageResultsInner.LastNameOption.Value != null)
                     writer.WriteString("last_name", emailPageResultsInner.LastName);
@@ -717,7 +744,7 @@ namespace Reacon.Sdk.Model
 
             foreach (var property in emailPageResultsInner.AdditionalProperties)
             {
-                if (property.Key == "created_at" || property.Key == "domain" || property.Key == "first_seen" || property.Key == "id" || property.Key == "last_seen" || property.Key == "revealed" || property.Key == "score" || property.Key == "status" || property.Key == "updated_at" || property.Key == "active_sources" || property.Key == "category" || property.Key == "email" || property.Key == "first_name" || property.Key == "full_name" || property.Key == "last_name" || property.Key == "linkedin" || property.Key == "linkedin_known" || property.Key == "position" || property.Key == "position_known" || property.Key == "sources" || property.Key == "sourcesNextCursor" || property.Key == "status_checked_at") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "created_at" || property.Key == "domain" || property.Key == "first_seen" || property.Key == "id" || property.Key == "last_seen" || property.Key == "revealed" || property.Key == "score" || property.Key == "status" || property.Key == "updated_at" || property.Key == "active_sources" || property.Key == "category" || property.Key == "email" || property.Key == "first_name" || property.Key == "full_name" || property.Key == "has_accounts" || property.Key == "last_name" || property.Key == "linkedin" || property.Key == "linkedin_known" || property.Key == "position" || property.Key == "position_known" || property.Key == "sources" || property.Key == "sourcesNextCursor" || property.Key == "status_checked_at") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }
