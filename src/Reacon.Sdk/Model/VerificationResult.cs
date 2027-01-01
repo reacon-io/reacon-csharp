@@ -43,11 +43,12 @@ namespace Reacon.Sdk.Model
         /// <param name="checkedAt">When the mail server was asked. Earlier than the request when cached is true; only the day (midnight UTC) when it was not a check of your team.</param>
         /// <param name="disposableChecked">Whether disposable was really tested. When it is false or missing, disposable says nothing.</param>
         /// <param name="lastClear">lastClear</param>
+        /// <param name="mailboxFull">Sent as true when the mailbox exists but is full: it takes no mail right now. status is then risky and answer is retryable, and the check is free. Try again in a week. Missing means that nothing is known about it.</param>
         /// <param name="mxHost">mxHost</param>
         /// <param name="resolvedIp">resolvedIp</param>
         /// <param name="score">score</param>
         [JsonConstructor]
-        public VerificationResult(bool catchAll, bool disposable, string status, bool? acceptsAll = default, Option<string?> answer = default, Option<bool?> cached = default, Option<string?> cachePolicy = default, Option<DateTimeOffset?> checkedAt = default, Option<bool?> disposableChecked = default, Option<LastClearResult?> lastClear = default, Option<string?> mxHost = default, Option<string?> resolvedIp = default, Option<decimal?> score = default)
+        public VerificationResult(bool catchAll, bool disposable, string status, bool? acceptsAll = default, Option<string?> answer = default, Option<bool?> cached = default, Option<string?> cachePolicy = default, Option<DateTimeOffset?> checkedAt = default, Option<bool?> disposableChecked = default, Option<LastClearResult?> lastClear = default, Option<bool?> mailboxFull = default, Option<string?> mxHost = default, Option<string?> resolvedIp = default, Option<decimal?> score = default)
         {
             CatchAll = catchAll;
             Disposable = disposable;
@@ -59,6 +60,7 @@ namespace Reacon.Sdk.Model
             CheckedAtOption = checkedAt;
             DisposableCheckedOption = disposableChecked;
             LastClearOption = lastClear;
+            MailboxFullOption = mailboxFull;
             MxHostOption = mxHost;
             ResolvedIpOption = resolvedIp;
             ScoreOption = score;
@@ -176,6 +178,20 @@ namespace Reacon.Sdk.Model
         public LastClearResult? LastClear { get { return this.LastClearOption.Value; } set { this.LastClearOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of MailboxFull
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> MailboxFullOption { get; private set; }
+
+        /// <summary>
+        /// Sent as true when the mailbox exists but is full: it takes no mail right now. status is then risky and answer is retryable, and the check is free. Try again in a week. Missing means that nothing is known about it.
+        /// </summary>
+        /// <value>Sent as true when the mailbox exists but is full: it takes no mail right now. status is then risky and answer is retryable, and the check is free. Try again in a week. Missing means that nothing is known about it.</value>
+        [JsonPropertyName("mailboxFull")]
+        public bool? MailboxFull { get { return this.MailboxFullOption.Value; } set { this.MailboxFullOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of MxHost
         /// </summary>
         [JsonIgnore]
@@ -238,6 +254,7 @@ namespace Reacon.Sdk.Model
             sb.Append("  CheckedAt: ").Append(CheckedAt).Append("\n");
             sb.Append("  DisposableChecked: ").Append(DisposableChecked).Append("\n");
             sb.Append("  LastClear: ").Append(LastClear).Append("\n");
+            sb.Append("  MailboxFull: ").Append(MailboxFull).Append("\n");
             sb.Append("  MxHost: ").Append(MxHost).Append("\n");
             sb.Append("  ResolvedIp: ").Append(ResolvedIp).Append("\n");
             sb.Append("  Score: ").Append(Score).Append("\n");
@@ -305,6 +322,7 @@ namespace Reacon.Sdk.Model
             Option<DateTimeOffset?> checkedAt = default;
             Option<bool?> disposableChecked = default;
             Option<LastClearResult?> lastClear = default;
+            Option<bool?> mailboxFull = default;
             Option<string?> mxHost = default;
             Option<string?> resolvedIp = default;
             Option<decimal?> score = default;
@@ -353,6 +371,9 @@ namespace Reacon.Sdk.Model
                             break;
                         case "lastClear":
                             lastClear = new Option<LastClearResult?>(JsonSerializer.Deserialize<LastClearResult>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "mailboxFull":
+                            mailboxFull = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
                         case "mxHost":
                             mxHost = new Option<string?>(utf8JsonReader.GetString()!);
@@ -410,6 +431,9 @@ namespace Reacon.Sdk.Model
             if (lastClear.IsSet && lastClear.Value == null)
                 throw new ArgumentNullException(nameof(lastClear), "Property is not nullable for class VerificationResult.");
 
+            if (mailboxFull.IsSet && mailboxFull.Value == null)
+                throw new ArgumentNullException(nameof(mailboxFull), "Property is not nullable for class VerificationResult.");
+
             if (mxHost.IsSet && mxHost.Value == null)
                 throw new ArgumentNullException(nameof(mxHost), "Property is not nullable for class VerificationResult.");
 
@@ -419,7 +443,7 @@ namespace Reacon.Sdk.Model
             if (score.IsSet && score.Value == null)
                 throw new ArgumentNullException(nameof(score), "Property is not nullable for class VerificationResult.");
 
-            var reaconModelResult = new VerificationResult(catchAll.Value!.Value!, disposable.Value!.Value!, status.Value!, acceptsAll.Value!, answer, cached, cachePolicy, checkedAt, disposableChecked, lastClear, mxHost, resolvedIp, score);
+            var reaconModelResult = new VerificationResult(catchAll.Value!.Value!, disposable.Value!.Value!, status.Value!, acceptsAll.Value!, answer, cached, cachePolicy, checkedAt, disposableChecked, lastClear, mailboxFull, mxHost, resolvedIp, score);
             foreach (var property in additionalProperties) reaconModelResult.AdditionalProperties[property.Key] = property.Value;
             return reaconModelResult;
         }
@@ -497,6 +521,9 @@ namespace Reacon.Sdk.Model
                 writer.WritePropertyName("lastClear");
                 JsonSerializer.Serialize(writer, verificationResult.LastClear, jsonSerializerOptions);
             }
+            if (verificationResult.MailboxFullOption.IsSet)
+                writer.WriteBoolean("mailboxFull", verificationResult.MailboxFullOption.Value!.Value);
+
             if (verificationResult.MxHostOption.IsSet)
                 writer.WriteString("mxHost", verificationResult.MxHost);
 
@@ -508,7 +535,7 @@ namespace Reacon.Sdk.Model
 
             foreach (var property in verificationResult.AdditionalProperties)
             {
-                if (property.Key == "catchAll" || property.Key == "disposable" || property.Key == "status" || property.Key == "acceptsAll" || property.Key == "answer" || property.Key == "cached" || property.Key == "cachePolicy" || property.Key == "checkedAt" || property.Key == "disposableChecked" || property.Key == "lastClear" || property.Key == "mxHost" || property.Key == "resolvedIp" || property.Key == "score") throw new JsonException("Additional properties cannot override declared properties");
+                if (property.Key == "catchAll" || property.Key == "disposable" || property.Key == "status" || property.Key == "acceptsAll" || property.Key == "answer" || property.Key == "cached" || property.Key == "cachePolicy" || property.Key == "checkedAt" || property.Key == "disposableChecked" || property.Key == "lastClear" || property.Key == "mailboxFull" || property.Key == "mxHost" || property.Key == "resolvedIp" || property.Key == "score") throw new JsonException("Additional properties cannot override declared properties");
                 writer.WritePropertyName(property.Key);
                 property.Value.WriteTo(writer);
             }
